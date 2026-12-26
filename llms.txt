@@ -20,3 +20,9 @@
 - https://saimahitvaddadi.github.io/work/
 - https://saimahitvaddadi.github.io/research/
 - https://saimahitvaddadi.github.io/resume/
+- https://saimahitvaddadi.github.io/research/chemprop-caching/
+- https://saimahitvaddadi.github.io/research/fastchem/
+- https://saimahitvaddadi.github.io/research/chemllm/
+- https://saimahitvaddadi.github.io/research/few-shot-chemistry/
+- https://saimahitvaddadi.github.io/research/gin-rummy/
+- https://saimahitvaddadi.github.io/research/github-mirror/
