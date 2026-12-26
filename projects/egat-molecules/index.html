@@ -36,6 +36,55 @@ a{color:#007273}a:hover{color:#122323}
 .m-pulse{animation:mPulse 2.2s ease-in-out infinite}
 .m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
 .m-rise{animation:mRise .9s ease-out both}
+.fx{margin-top:72px;scroll-margin-top:24px}
+.fx-h{display:flex;flex-wrap:wrap;gap:16px 64px}
+.fx-h>.fx-l{flex:1 1 200px;margin:0;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F;display:flex;align-items:center;gap:8px;align-self:flex-start}
+.fx-h>.fx-l span{display:inline-block;width:18px;height:3px;background:#F6B84D}
+.fx-c{flex:999 1 620px;min-width:0;max-width:720px;font-size:17.5px;line-height:1.62}
+.fx-c h2{margin:0 0 12px;font:720 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.015em}
+.fx-c h3{margin:0 0 10px;font:700 21px/1.25 'Bricolage Grotesque',sans-serif}
+.fx-c p{margin:0 0 16px}
+.fx-c ul{margin:0 0 16px;padding-left:22px}.fx-c li{margin:0 0 10px}
+.fx-f{margin:20px 0 28px}
+.fx-f img{display:block;width:100%;height:auto;background:#FFFFFF;border:1px solid #C5D5D5;border-radius:6px;box-sizing:border-box}
+.fx-f figcaption{margin-top:12px;font-size:15.5px;line-height:1.5}
+.fx-f figcaption b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px}
+.fx-f figcaption a{white-space:nowrap}
+.fx-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;align-items:start}
+.fx-2 .fx-f{margin:20px 0 0}
+.si{margin-top:28px;border-bottom:1px solid #C5D5D5}
+.si>p{margin:0 0 10px;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si details{border-top:1px solid #C5D5D5}
+.si summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:92px minmax(0,1fr) 20px;gap:4px 14px;align-items:baseline;padding:13px 4px}
+.si summary::-webkit-details-marker{display:none}
+.si summary::after{content:"+";font:600 20px/1 'Bricolage Grotesque',sans-serif;color:#007273;text-align:right;grid-column:3;grid-row:1}
+.si details[open]>summary::after{content:"\2212"}
+.si summary:hover b{color:#007273}
+.si summary:focus-visible{outline:2px solid #AF7100;outline-offset:2px}
+.si summary i{font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si summary b{font:600 16.5px/1.35 'Bricolage Grotesque',sans-serif}
+.si summary small{grid-column:2;font-size:15px;line-height:1.45;color:#4D5F5F}
+.si-b{padding:4px 4px 26px;font-size:16.5px;line-height:1.55}
+.si-b p{margin:0 0 14px;max-width:720px}
+.si-b .fx-f{margin:6px 0 0}
+.si-b .fx-n{max-width:300px}
+.si-t{overflow-x:auto;max-width:100%}
+.si-t table{border-collapse:collapse;font-size:15px;line-height:1.4;background:#FFFFFF;min-width:min(100%,420px)}
+.si-t caption{text-align:left;font-size:15.5px;padding:0 0 8px}
+.si-t th,.si-t td{border:1px solid #C5D5D5;padding:7px 12px;text-align:left;vertical-align:top}
+.si-t th{font:600 14px 'Bricolage Grotesque',sans-serif;background:#DFEDED}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.fm a{display:block;padding:12px 16px;border-radius:6px;border:1px solid #C5D5D5;background:#FFFFFF;color:#122323;text-decoration:none}
+.fm a:hover{border-color:#007273}
+.fm span{display:block;font:500 12.5px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.fm b{display:block;margin-top:2px;font:700 16px/1.3 'Bricolage Grotesque',sans-serif}
+@media (max-width:560px){.si summary{grid-template-columns:minmax(0,1fr) 20px}.si summary i,.si summary b,.si summary small{grid-column:1}.si-t th,.si-t td{padding:6px 8px;font-size:14px}}
+.si-b .fx-2{gap:26px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.si-b .fx-2 .fx-f{margin:0}
+.fx-w{overflow-x:auto;border-radius:6px}
+@media (max-width:760px){.fx-w img{width:auto;max-width:none;height:auto;min-width:640px}}
+
+.fx-c figure{margin-left:0}
+
 @media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
 </style>
 <noscript><style>header nav[data-mn]>div{display:flex!important}.mn{display:none!important}</style></noscript>
@@ -62,7 +111,7 @@ a{color:#007273}a:hover{color:#122323}
     </nav>
   </header>
 
-    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
       <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="Glyph: a benzene-like ring with three property read-outs" style="flex: none">
         <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 26 58 36v22L40 68 22 58V36z"></path><path d="M58 47h20"></path></g>
@@ -103,78 +152,517 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Data</h3>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Experimental, single-task:</b> ESOL (solubility), FreeSolv (hydration free energy, 641 molecules), Lipophilicity (log D) and the larger Heid-SAMPL log P set compiled by Greenman and co-workers.</li><li style="margin: 0 0 10px"><b>Computed:</b> PCQMv2 HOMO–LUMO gaps (single-task, by far the largest set) and the 12 QM9 properties (multi-task). QM9, PCQMv2 and Heid-SAMPL use the splits from the Chemprop paper (Heid et al.); the MoleculeNet sets use in-house random 80/10/10 splits.</li><li style="margin: 0 0 10px"><b>Global:</b> the union of everything, keeping molecules with missing labels, split 80/10/10 within bins of how many datasets each molecule appears in. QM8 excitation energies were added to test transfer to properties the model had not seen.</li><li style="margin: 0 0 10px"><b>Pre-training (thesis ch. 6):</b> Savoie-Auto3D, about 12 million PubChem molecules with Auto3D geometries and 23 properties from GFN2-xTB or PubChem.</li></ul>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Model</h3>
-        <p style="margin: 0 0 16px">Molecular graph → stacked EGAT layers → pooling → feed-forward predictor, with integer-coded atom features where Chemprop uses one-hot vectors. On top of the base model I tested residual connections in several places (nodes, edges, specific layer passes and an activation-gated final residual), layer normalisation for multi-task runs, and two multi-task heads: one shared feed-forward stack (<b>FFNN</b>) or a small separate head per property on a shared fingerprint (<b>SubNet</b>). Missing labels are masked out of the loss and the loss is rescaled by the number of labels present.</p>
-        <p style="margin: 0 0 16px">All models are five-model ensembles, trained with an MAE loss, warm-up then cosine decay and early stopping; the ensemble standard deviation is the uncertainty. Chemprop baselines use their published settings. Beyond MAE, comparisons use paired statistics: per-molecule win rates, McNemar’s test and Tukey HSD intervals.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Where the error lives</h3>
-        <p style="margin: 0 0 16px">For each test set I binned molecules by target value, counted how many molecules fall in each bin, and plotted the bin’s mean error and mean uncertainty against that local density. This is the analysis I would keep from the whole project.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Large property model</h3>
-        <p style="margin: 0 0 16px">For chapter 6 the EGAT encoder was pre-trained on Savoie-Auto3D (and, for comparison, a 40k subset and QM8), then frozen; only the predictor head was fine-tuned on ESOL, with training sets from 400 molecules down to 5. BERT- and GPT-style language models were run on the same tasks.</p>
+    <nav aria-label="The work, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The work, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>The tasks</b></a><a href="#fig-2"><span>Fig. 2</span><b>The model</b></a><a href="#fig-3"><span>Fig. 3</span><b>Small sets</b></a><a href="#fig-4"><span>Fig. 4</span><b>Millions</b></a><a href="#fig-5"><span>Fig. 5</span><b>Twelve at once</b></a><a href="#fig-6"><span>Fig. 6</span><b>All at once</b></a><a href="#fig-7"><span>Fig. 7</span><b>Pre-training</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · The tasks</p>
+        <div class="fx-c">
+          <h2>Which properties, and learned how?</h2>
+          <p>Solubility, lipophilicity and electronic structure, learned one at a time, together, or all pooled.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig1_phone.webp" width="900" height="3116"><img src="../../assets/img/egatmol_fig1.webp" width="1600" height="845" loading="lazy" alt="Overview of graph-to-property prediction: a molecular graph goes through the EGAT encoder to solvation, lipophilicity and electronic-structure properties; models are trained single-task, multi-task or globally."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Tasks and workflows covered: (A) one graph in, a property out. (B) One property at a time, many properties of the same molecules, or every dataset pooled with gaps left in.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          
+        </div>
+      </div>
+      <div class="si">
+        <p>Data</p>
+        <details>
+          <summary><i>Method</i><b>What went in</b><small>Four experimental sets, two computed ones, a global union and a pre-training set.</small></summary>
+          <div class="si-b">
+        <ul><li><b>Experimental, single-task:</b> ESOL (solubility), FreeSolv (hydration free energy, 641 molecules), Lipophilicity (log D) and the larger Heid-SAMPL log P set compiled by Greenman and co-workers.</li><li><b>Computed:</b> PCQMv2 HOMO–LUMO gaps (single-task, by far the largest set) and the 12 QM9 properties (multi-task). QM9, PCQMv2 and Heid-SAMPL use the splits from the Chemprop paper (Heid et al.); the MoleculeNet sets use in-house random 80/10/10 splits.</li><li><b>Global:</b> the union of everything, keeping molecules with missing labels, split 80/10/10 within bins of how many datasets each molecule appears in. QM8 excitation energies were added to test transfer to properties the model had not seen.</li><li><b>Pre-training (thesis ch. 6):</b> Savoie-Auto3D, about 12 million PubChem molecules with Auto3D geometries and 23 properties from GFN2-xTB or PubChem.</li></ul>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.1</i><b>The datasets</b><small>From 642 molecules to 3.45 million.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.1.</b> The datasets.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Molecules</th><th scope="col">Source</th><th scope="col">Method</th><th scope="col">Quantity</th></tr></thead><tbody><tr><td>FreeSolv</td><td>~642</td><td>Experiment and molecular dynamics</td><td>Alchemical MD (GAFF/AM1-BCC)</td><td>Hydration free energy (kcal/mol)</td></tr><tr><td>ESOL</td><td>1,128</td><td>Experiment</td><td>–</td><td>Solubility (log mol/L)</td></tr><tr><td>Lipophilicity</td><td>4,300</td><td>Experiment</td><td>–</td><td>Octanol–water log D</td></tr><tr><td>Heid-SAMPL</td><td>23,469</td><td>Autonomous synthesis and experiment</td><td>HPLC</td><td>log P</td></tr><tr><td>QM9</td><td>133,885</td><td>DFT</td><td>B3LYP/6-31G(2df,p)</td><td>Twelve quantum properties</td></tr><tr><td>PCQMv2</td><td>3,452,151</td><td>PubChemQC, by DFT</td><td>Likely B3LYP/6-31G*; not confirmed</td><td>HOMO–LUMO gap (eV)</td></tr></tbody></table></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Set-up</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig1_720.webp" srcset="/assets/img/egatmol_fig1_720.webp 720w, /assets/img/egatmol_fig1.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="845" loading="lazy" alt="Overview of graph-to-property prediction: the target properties covered and the workflows — direct training, multi-task learning, and mixing in existing or RDKit properties." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Tasks and workflows covered: direct, multi-task and mixed-in descriptors.</figcaption>
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · The model</p>
+        <div class="fx-c">
+          <h2>How does EGAT read a molecule?</h2>
+          <p>One encoder. Only the head changes between one property and many.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig2_phone.webp" width="900" height="2052"><img src="../../assets/img/egatmol_fig2.webp" width="1600" height="896" loading="lazy" alt="Architecture: molecular graph, EGAT layers with residual options, pooling, and either a shared feed-forward head or per-task subnetworks."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Architecture, with the residual and multi-task head variants. (A) Single-task. (B) Multi-task, with one shared head (FFNN) or one small head per property (SubNet).</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig2_720.webp" srcset="/assets/img/egatmol_fig2_720.webp 720w, /assets/img/egatmol_fig2.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="896" loading="lazy" alt="Architecture: molecular graph, EGAT layers with residual options, pooling, and either a shared feed-forward head or per-task subnetworks." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Architecture, with the residual and multi-task head variants.</figcaption>
-        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <p>Molecular graph → stacked EGAT layers → pooling → feed-forward predictor, with integer-coded atom features where Chemprop uses one-hot vectors.</p>
+          <p>On top of the base model I tested residual connections in several places (nodes, edges, specific layer passes and an activation-gated final residual), layer normalisation for multi-task runs, and two multi-task heads: one shared feed-forward stack (<b>FFNN</b>) or a small separate head per property on a shared fingerprint (<b>SubNet</b>).</p>
+          <p>Missing labels are masked out of the loss and the loss is rescaled by the number of labels present.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods and supporting information</p>
+        <details>
+          <summary><i>Method</i><b>How every model was trained</b><small>Five-model ensembles, compared with paired statistics.</small></summary>
+          <div class="si-b">
+        <p>All models are five-model ensembles, trained with an MAE loss, warm-up then cosine decay and early stopping; the ensemble standard deviation is the uncertainty. Chemprop baselines use their published settings. Beyond MAE, comparisons use paired statistics: per-molecule win rates, McNemar’s test and Tukey HSD intervals.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.2</i><b>EGAT settings</b><small>Tuned separately for each dataset.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.2.</b> The best EGAT architecture for each dataset.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Heads</th><th scope="col">EGAT passes</th><th scope="col">Nodes per head</th></tr></thead><tbody><tr><td>FreeSolv</td><td>4</td><td>2</td><td>64</td></tr><tr><td>ESOL</td><td>32</td><td>2</td><td>128</td></tr><tr><td>Lipophilicity</td><td>16</td><td>1</td><td>128</td></tr><tr><td>Heid-SAMPL</td><td>32</td><td>7</td><td>64</td></tr><tr><td>QM9 (α)</td><td>16</td><td>4</td><td>128</td></tr><tr><td>QM9 (C<sub>v</sub>)</td><td>16</td><td>2</td><td>128</td></tr><tr><td>QM9 (HOMO)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (LUMO)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (μ)</td><td>16</td><td>2</td><td>128</td></tr><tr><td>QM9 (R²)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (U<sub>0 K</sub>)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (U<sub>298 K</sub>)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (ZPVE)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (SubNetwork)</td><td>10</td><td>3</td><td>128</td></tr><tr><td>QM9 (Full Network)</td><td>8</td><td>5</td><td>128</td></tr><tr><td>PCQMv2</td><td>4</td><td>5</td><td>64</td></tr><tr><td>Global</td><td>10</td><td>4</td><td>128</td></tr></tbody></table></div>
+          <p style="margin-top: 12px">Passes are repeats of the second EGAT layer.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.3</i><b>Chemprop settings</b><small>Also tuned for each dataset.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.3.</b> The best Chemprop architecture for each dataset, with the column names used in the thesis.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Samples</th><th scope="col">Layers</th><th scope="col">Heads</th><th scope="col">Dimension</th></tr></thead><tbody><tr><td>QM9 (α)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (C<sub>v</sub>)</td><td>300</td><td>4</td><td>2</td><td>300</td></tr><tr><td>QM9 (G<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (gap)</td><td>2400</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (H<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (HOMO)</td><td>2400</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (LUMO)</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (μ)</td><td>1900</td><td>5</td><td>1</td><td>300</td></tr><tr><td>QM9 (R²)</td><td>2300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (U<sub>0 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (U<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (ZPVE)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>ESOL</td><td>2200</td><td>3</td><td>2</td><td>300</td></tr><tr><td>Lipophilicity</td><td>600</td><td>4</td><td>2</td><td>300</td></tr><tr><td>Heid-SAMPL</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>PCQM</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>FreeSolv</td><td>1100</td><td>4</td><td>2</td><td>300</td></tr></tbody></table></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Small experimental sets: residuals close the gap</h3>
-        <p style="margin: 0 0 16px">Bigger datasets give lower normalised error, and the smallest shows the clearest overfitting: on FreeSolv the test error is 2.6 times the training error, against 1.2–1.4 for the others. Base EGAT is worse than Chemprop on ESOL (0.55 against 0.45 log units), but adding residual connections brings it level (0.45). Chemprop still has the highest per-molecule win rates on FreeSolv and ESOL. Residuals help everywhere, most on FreeSolv.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Large computed set: Chemprop is more accurate</h3>
-        <p style="margin: 0 0 16px">On PCQMv2, Chemprop’s test MAE is lower by 0.036 eV, and it wins 65% of test molecules. EGAT’s training and test errors sit much closer together, so it overfits less, but it is less accurate.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">QM9 multi-task: mixed at best</h3>
-        <p style="margin: 0 0 16px">In the manuscript’s own win-rate panel, single- and multi-task Chemprop take the most per-molecule wins (about 39% and 34%), shared-head multi-task EGAT about 21%, and single-task EGAT and the SubNet variant under 5%. Multi-task training helped EGAT relative to single-task EGAT on the collective properties (polarisability, heat capacity, spatial extent). Errors concentrate on molecules that are extreme in several properties at once.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Error and uncertainty follow local data density</h3>
-        <p style="margin: 0 0 16px">This is the result I trust most. Across datasets and both architectures, a molecule’s error and its ensemble uncertainty both fall roughly as a power law in how many training molecules share its region of property space, with diminishing returns above about 10<sup>4</sup> per bin. Ensemble uncertainty ranks error usefully. The practical consequence: past a point, more of the same data barely helps, and new data should go to the sparse, high-uncertainty tail.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">The global model is limited by overlap</h3>
-        <p style="margin: 0 0 16px">Training one model on every dataset at once works about as well as the separate models where labels are dense, and badly where they are sparse; error falls steadily as the fraction of non-missing labels rises. About 98% of molecules carry one label, so there is little shared signal to learn from. On unseen QM8 properties the global model gets the first two excitation energies roughly right, but oscillator strengths collapse towards the mean.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Pre-training helps a little; few-shot does not work</h3>
-        <p style="margin: 0 0 16px">With a frozen Auto3D-pretrained encoder, a per-property SubNet head fine-tunes slightly better on ESOL than a shared head. With 20 or fewer training molecules every variant’s error is around 1 log unit or worse, and the language models did no better: none of these networks is a few-shot learner as trained.</p>
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Experimental sets</p>
+        <div class="fx-c">
+          <h2>How does it do on small experimental sets?</h2>
+          <p>Does more data help, do residual connections help, and where is the model unsure?</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig3_phone.webp" width="900" height="1914"><img src="../../assets/img/egatmol_fig3.webp" width="1600" height="363" loading="lazy" alt="Three panels: normalised MAE falling with dataset size across four experimental sets; ESOL MAE for EGAT with residuals, base EGAT and Chemprop; uncertainty falling with the number of molecules per bin in Heid-SAMPL."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Experimental sets: (A) error against dataset size, (B) the ESOL comparison with 95% intervals, and (C) uncertainty against local density for Heid-SAMPL.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Small experimental sets: residuals close the gap</h3>
+          <p>Bigger datasets give lower normalised error, and the smallest shows the clearest overfitting: on FreeSolv the test error is 2.6 times the training error, against 1.2–1.4 for the others. Base EGAT is worse than Chemprop on ESOL (0.55 against 0.45 log units), but adding residual connections brings it level (0.45).</p>
+          <p>Chemprop still has the highest per-molecule win rates on FreeSolv and ESOL. Residuals help everywhere, most on FreeSolv.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.1</i><b>Does error fall as datasets grow?</b><small>Only loosely: four datasets are few, and the fit is weak.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b1.webp" width="1080" height="615" loading="lazy" alt="A scatter of error against dataset size with a shallow falling line, R squared 0.08, and box plots of training and test error for four datasets."></div>
+          <figcaption><b>Fig. B.1</b> · Normalised error against dataset size (A), and box plots of normalised (B) and absolute (C) error for each set. Dots lie beyond 1.5 times the interquartile range.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.2–B.4</i><b>Do residuals help on the other sets?</b><small>They beat base EGAT on all four. Chemprop stays ahead on FreeSolv and Lipophilicity.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b2.webp" width="1600" height="348" loading="lazy" alt="Interval plots. FreeSolv: Chemprop lowest, then EGAT with residuals, then EGAT. Lipophilicity: the same order. Heid-SAMPL: EGAT with residuals and Chemprop overlap, both below EGAT."></div>
+          <figcaption><b>Fig. B.2</b> · Error with 95% intervals for FreeSolv (A), Lipophilicity (B) and Heid-SAMPL (C).</figcaption>
+        </figure><div style="height: 26px"></div><div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b3.webp" width="1080" height="576" loading="lazy" alt="Four bar charts of error by data split. Residual variants sit below base EGAT in every one."></div>
+          <figcaption><b>Fig. B.3</b> · Training, validation and test error of EGAT, its three best residual variants and Chemprop on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b4.webp" width="1080" height="1911" loading="lazy" alt="Four bar charts of win rates. Chemprop has the highest test win rate on ESOL, FreeSolv and Lipophilicity; a residual EGAT variant leads on Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.4</b> · Share of molecules each model predicts best, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.5, B.6</i><b>How the base model learns</b><small>Validation error settles about 40% of the way through training.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b5.webp" width="1080" height="644" loading="lazy" alt="Four learning curves: training and validation error fall together, then validation levels off above training."></div>
+          <figcaption><b>Fig. B.5</b> · Learning curves of the base model, one panel for each experimental set. Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b6.webp" width="1080" height="1096" loading="lazy" alt="Four parity plots with points along the diagonal; the scatter is widest for Lipophilicity and Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.6</b> · Predicted against measured values on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.7, B.8</i><b>Does the ensemble know when it is wrong?</b><small>Roughly. Large errors do turn up at low spread, and residuals shrink the spread.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b7.webp" width="1080" height="1103" loading="lazy" alt="Four scatter plots of absolute error against ensemble standard deviation, with a loose upward trend."></div>
+          <figcaption><b>Fig. B.7</b> · Absolute error against ensemble spread on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b8.webp" width="1080" height="1070" loading="lazy" alt="Four scatter plots with most points above the diagonal."></div>
+          <figcaption><b>Fig. B.8</b> · Spread of the base model against the best residual model on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D). Points above the line are less certain in the base model.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.9–B.11</i><b>Where is it unsure?</b><small>Where molecules are scarce. The trend is clearest on Heid-SAMPL, the largest set.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b9.webp" width="1080" height="793" loading="lazy" alt="Four scatter plots. Uncertainty falls as bins fill, steeply for Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.9</b> · Mean uncertainty of each bin against how many molecules it holds, base model, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b10.webp" width="1080" height="800" loading="lazy" alt="Four scatter plots with the same falling trend at lower uncertainty."></div>
+          <figcaption><b>Fig. B.10</b> · The same for the best residual models.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b11.webp" width="1080" height="821" loading="lazy" alt="Four scatter plots of percent increase in uncertainty, mostly between 100 and 600 percent."></div>
+          <figcaption><b>Fig. B.11</b> · How much more uncertain the base model is than the residual one, by bin.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.12–B.14</i><b>Where is it wrong?</b><small>In the same sparse bins. FreeSolv is too small to tell.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b12.webp" width="1080" height="821" loading="lazy" alt="Four scatter plots. Error falls as bins fill, except on FreeSolv, which shows no clear trend."></div>
+          <figcaption><b>Fig. B.12</b> · Mean error of each bin against how many molecules it holds, base model, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b13.webp" width="1080" height="823" loading="lazy" alt="Four scatter plots with the same falling trend at lower error."></div>
+          <figcaption><b>Fig. B.13</b> · The same for the best residual models.</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b14.webp" width="1600" height="442" loading="lazy" alt="Three scatter plots; all three quantities shrink as bins fill."></div>
+          <figcaption><b>Fig. B.14</b> · Heid-SAMPL bins: the difference in error between base and residual models (A), and how much uncertainty (B) and error (C) vary inside a bin.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the manuscript and thesis</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatmol_fig3_720.webp" srcset="/assets/img/egatmol_fig3_720.webp 720w, /assets/img/egatmol_fig3.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="363" loading="lazy" alt="Three panels: normalised MAE falling with dataset size across four experimental sets; ESOL MAE for EGAT with residuals, base EGAT and Chemprop; uncertainty falling with the number of molecules per bin in Heid-SAMPL." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Experimental sets: error against dataset size, the ESOL comparison, and uncertainty against local density.</figcaption>
+    <section class="fx" id="fig-4">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 4 · PCQMv2</p>
+        <div class="fx-c">
+          <h2>What happens with millions of molecules?</h2>
+          <p>HOMO–LUMO gaps for 3.45 million molecules, by far the largest set.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig4_phone.webp" width="900" height="4283"><img src="../../assets/img/egatmol_fig4.webp" width="1600" height="1620" loading="lazy" alt="PCQMv2: train and test MAE for EGAT and Chemprop; EGAT parity plot; error against ensemble standard deviation; uncertainty and error against molecules per bin on log axes."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · PCQMv2 HOMO–LUMO gap: Chemprop more accurate, EGAT tighter train–test gap; error and uncertainty fall with density. (A) Error. (B) Predicted against true. (C) Ensemble spread against error. (D, E) Uncertainty and error against molecules per bin.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig4_720.webp" srcset="/assets/img/egatmol_fig4_720.webp 720w, /assets/img/egatmol_fig4.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1620" loading="lazy" alt="PCQMv2: train and test MAE for EGAT and Chemprop; EGAT parity plot; error against ensemble standard deviation; uncertainty and error against molecules per bin on log axes." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · PCQMv2 HOMO–LUMO gap: Chemprop more accurate, EGAT tighter train–test gap; error and uncertainty fall with density.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Large computed set: Chemprop is more accurate</h3>
+          <p>On PCQMv2, Chemprop’s test MAE is lower by 0.036 eV, and it wins 65% of test molecules. EGAT’s training and test errors sit much closer together, so it overfits less, but it is less accurate.</p>
+          <h3 style="margin-top: 26px">Error and uncertainty follow local data density</h3>
+          <p>This is the result I trust most. Across datasets and both architectures, a molecule’s error and its ensemble uncertainty both fall roughly as a power law in how many training molecules share its region of property space, with diminishing returns above about 10<sup>4</sup> per bin.</p>
+          <p>Ensemble uncertainty ranks error usefully. The practical consequence: past a point, more of the same data barely helps, and new data should go to the sparse, high-uncertainty tail.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Method</i><b><span>Where the error lives</span></b><small>Bin by value, count the molecules, then look at each bin’s error.</small></summary>
+          <div class="si-b">
+        <p>For each test set I binned molecules by target value, counted how many molecules fall in each bin, and plotted the bin’s mean error and mean uncertainty against that local density. This is the analysis I would keep from the whole project.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. B.15</i><b>Is the gap to Chemprop real?</b><small>Yes: 0.0358 eV, with a 95% interval of 0.0355 to 0.0361.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f" style="max-width: 640px">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b15.webp" width="1080" height="1032" loading="lazy" alt="Box plots of absolute error for Chemprop and EGAT, and an interval plot with Chemprop near 0.092 and EGAT near 0.128."></div>
+          <figcaption><b>Fig. B.15</b> · Absolute error on training and test molecules (A), and mean error with 95% intervals too narrow to see (B).</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig5_720.webp" srcset="/assets/img/egatmol_fig5_720.webp 720w, /assets/img/egatmol_fig5.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1628" loading="lazy" alt="QM9: per-task MAE for single- and multi-task EGAT and Chemprop; percent differences between single- and multi-task; overall and per-task win rates, led by Chemprop." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · QM9 multi-task. Note panels D and E: Chemprop leads the win rates.</figcaption>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.16, B.17</i><b>How it learns, and how it fits</b><small>Training and validation error stay close all the way.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b16.webp" width="953" height="570" loading="lazy" alt="Training and validation error fall quickly, then flatten close together near 0.12 to 0.13."></div>
+          <figcaption><b>Fig. B.16</b> · Learning curve of the EGAT ensemble.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig6_720.webp" srcset="/assets/img/egatmol_fig6_720.webp 720w, /assets/img/egatmol_fig6.webp 1178w" sizes="(max-width: 760px) 100vw, 540px" width="1178" height="812" loading="lazy" alt="Global model: normalised MAE per dataset and property for train and test, and error against the percentage of total datapoints that carry each label." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 6</b> · The global model: error rises as a property’s labels get sparser.</figcaption>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b17.webp" width="1080" height="941" loading="lazy" alt="A density parity plot with most molecules on the diagonal."></div>
+          <figcaption><b>Fig. B.17</b> · Predicted against computed gap for the training molecules.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.18, B.19</i><b>Does density matter for both models?</b><small>Yes. Error and uncertainty fall with density for EGAT and Chemprop alike.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b18.webp" width="1600" height="645" loading="lazy" alt="Two log-log scatter plots falling from left to right."></div>
+          <figcaption><b>Fig. B.18</b> · EGAT, training set: error (A) and uncertainty (B) against molecules per bin.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatlpm_esol_720.webp" srcset="/assets/img/egatlpm_esol_720.webp 720w, /assets/img/egatlpm_esol.webp 1085w" sizes="(max-width: 760px) 100vw, 540px" width="1085" height="506" loading="lazy" alt="Large property model: an Auto3D-pretrained EGAT encoder fine-tuned on ESOL; SubNet against FFNN heads; MAE against training-set size from 5 to 400 molecules." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 7</b> · Pre-trained encoder fine-tuned on ESOL, down to five training molecules (thesis ch. 6).</figcaption>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b19.webp" width="1080" height="796" loading="lazy" alt="Four log-log scatter plots falling from left to right."></div>
+          <figcaption><b>Fig. B.19</b> · Chemprop: error in training (A) and testing (B), then uncertainty in training (C) and testing (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-5">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 5 · QM9</p>
+        <div class="fx-c">
+          <h2>Does learning twelve properties at once help?</h2>
+          <p>Twelve quantum properties, learned one by one and all together.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig5_phone.webp" width="900" height="3570"><img src="../../assets/img/egatmol_fig5.webp" width="1600" height="1628" loading="lazy" alt="QM9: per-task MAE for single- and multi-task EGAT and Chemprop; percent differences between single- and multi-task; overall and per-task win rates, led by Chemprop."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · QM9 multi-task. (A) Error on each property. (B) EGAT and (C) Chemprop, single-task against multi-task. Note panels D and E, overall and per property: Chemprop leads the win rates.</figcaption>
         </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>QM9 multi-task: mixed at best</h3>
+          <p>In the manuscript’s own win-rate panel, single- and multi-task Chemprop take the most per-molecule wins (about 39% and 34%), shared-head multi-task EGAT about 21%, and single-task EGAT and the SubNet variant under 5%.</p>
+          <p>Multi-task training helped EGAT relative to single-task EGAT on the collective properties (polarisability, heat capacity, spatial extent). Errors concentrate on molecules that are extreme in several properties at once.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.20</i><b>Error on every property</b><small>Training against test, for four of the setups.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b20.webp" width="1600" height="1895" loading="lazy" alt="Four rows of box plots, twelve properties each, training beside test."></div>
+          <figcaption><b>Fig. B.20</b> · Absolute error by property for single-task Chemprop (A), multi-task Chemprop (B), EGAT SubNetwork (C) and EGAT Full Network (D).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.21, B.22</i><b>Single-task EGAT</b><small>The gap, LUMO, HOMO and spatial extent, one model each.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b21.webp" width="1080" height="1073" loading="lazy" alt="Four density parity plots for the test set."></div>
+          <figcaption><b>Fig. B.21</b> · Predicted against true, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b22.webp" width="1080" height="1061" loading="lazy" alt="Four density parity plots for the training set."></div>
+          <figcaption><b>Fig. B.22</b> · Predicted against true, training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.23–B.25</i><b>Multi-task EGAT</b><small>All twelve properties, with each kind of head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b23.webp" width="1080" height="1389" loading="lazy" alt="Twelve parity plots; dipole moment scatters most."></div>
+          <figcaption><b>Fig. B.23</b> · SubNetwork head, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b24.webp" width="1080" height="1456" loading="lazy" alt="Twelve parity plots; dipole moment scatters most."></div>
+          <figcaption><b>Fig. B.24</b> · SubNetwork head, training set.</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b25.webp" width="1600" height="1032" loading="lazy" alt="Two sets of twelve parity plots."></div>
+          <figcaption><b>Fig. B.25</b> · Full Network head: training set (left) and test set (right).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.26, B.27</i><b>How the multi-task model learns</b><small>Loss is still falling slowly at the end.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b26.webp" width="1080" height="647" loading="lazy" alt="Loss falls from about 4.5; validation levels off near 0.9 and training near 0.65."></div>
+          <figcaption><b>Fig. B.26</b> · Training and validation loss, Full Network head.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b27.webp" width="1600" height="720" loading="lazy" alt="Six loss curves, training and validation close together."></div>
+          <figcaption><b>Fig. B.27</b> · The same for six properties: polarisability (A), C<sub>v</sub> (B), gap (C), G at 298 K (D), HOMO (E) and H at 298 K (F).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.28, B.29</i><b>Does spread track error on QM9?</b><small>Yes, on nearly every property.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b28.webp" width="1080" height="1083" loading="lazy" alt="Nine scatter plots rising from left to right."></div>
+          <figcaption><b>Fig. B.28</b> · Absolute error against ensemble spread, Full Network head, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b29.webp" width="1080" height="1435" loading="lazy" alt="Twelve scatter plots, most rising from left to right."></div>
+          <figcaption><b>Fig. B.29</b> · The same for the training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.30–B.33</i><b>The two heads, molecule by molecule</b><small>One dot is one molecule. 1MLP is the SubNetwork head and 3MLP the Full Network head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b30.webp" width="1080" height="1373" loading="lazy" alt="Twelve scatter plots of absolute error, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.30</b> · Absolute error, training set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b31.webp" width="1080" height="1368" loading="lazy" alt="Twelve scatter plots of absolute error, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.31</b> · Absolute error, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b32.webp" width="1080" height="1385" loading="lazy" alt="Twelve scatter plots of ensemble spread, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.32</b> · Ensemble spread, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b33.webp" width="1080" height="1356" loading="lazy" alt="Twelve scatter plots of ensemble spread, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.33</b> · Ensemble spread, training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.34, B.35</i><b>Single-task or multi-task?</b><small>Four properties, molecule by molecule. ST is single-task EGAT and 1MLP the SubNetwork head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b34.webp" width="1080" height="1075" loading="lazy" alt="Four scatter plots of absolute error, single-task against multi-task."></div>
+          <figcaption><b>Fig. B.34</b> · Absolute error, training set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b35.webp" width="1080" height="1071" loading="lazy" alt="Four scatter plots of absolute error, single-task against multi-task."></div>
+          <figcaption><b>Fig. B.35</b> · Absolute error, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.36–B.38</i><b>Which molecules go wrong?</b><small>Those that are unusual in several properties at once.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b36.webp" width="1000" height="1179" loading="lazy" alt="Two rows of box plots; error climbs steadily with the number of outlying properties."></div>
+          <figcaption><b>Fig. B.36</b> · Average error against the number of properties a molecule is an outlier on, Full Network (top) and SubNetwork (bottom).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b38.webp" width="1077" height="333" loading="lazy" alt="Two line charts; the top bin stays populated up to eleven or twelve targets while the rest drop away by seven."></div>
+          <figcaption><b>Fig. B.38</b> · How often a molecule falls in the same tenth of the range for several properties, training (A) and test (B).</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b37.webp" width="1600" height="954" loading="lazy" alt="Two heat maps; the four atomisation energies correlate almost perfectly."></div>
+          <figcaption><b>Fig. B.37</b> · Covariance (left) and correlation (right) of the twelve properties. The energies move together.</figcaption>
+        </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-6">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 6 · The global model</p>
+        <div class="fx-c">
+          <h2>Can one model learn every dataset?</h2>
+          <p>Everything pooled into one training set, with the gaps left in.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 900px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig6_phone.webp" width="900" height="1682"><img src="../../assets/img/egatmol_fig6.webp" width="1178" height="812" loading="lazy" alt="Global model: normalised MAE per dataset and property for train and test, and error against the percentage of total datapoints that carry each label."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 6</b> · The global model: error rises as a property’s labels get sparser. (A) Every property. (B) Training and (C) test error against the share of molecules that carry the label.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>The global model is limited by overlap</h3>
+          <p>Training one model on every dataset at once works about as well as the separate models where labels are dense, and badly where they are sparse; error falls steadily as the fraction of non-missing labels rises. About 98% of molecules carry one label, so there is little shared signal to learn from.</p>
+          <p>On unseen QM8 properties the global model gets the first two excitation energies roughly right, but oscillator strengths collapse towards the mean.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.39</i><b>Does having more labels help a molecule?</b><small>Not by itself.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b39.webp" width="1600" height="859" loading="lazy" alt="Four rows of violin plots against the number of labels per molecule."></div>
+          <figcaption><b>Fig. B.39</b> · Normalised error (left) and its spread (right), by how many labelled properties a molecule has: by target (top) and by molecule (bottom).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.40, B.43</i><b>The single-property sets</b><small>PCQMv2 and log P track the diagonal. FreeSolv and ESOL drift.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b40.webp" width="1600" height="677" loading="lazy" alt="Five density plots; predictions for FreeSolv and ESOL are narrower than the true values."></div>
+          <figcaption><b>Fig. B.40</b> · Spread of true and predicted values, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b43.webp" width="1600" height="1078" loading="lazy" alt="Five parity plots."></div>
+          <figcaption><b>Fig. B.43</b> · Predicted against true, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.41, B.44</i><b>QM9 inside the global model</b><small>The right order, with a shift.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b41.webp" width="1600" height="1330" loading="lazy" alt="Eleven density plots; predictions are shifted and wider than the true values."></div>
+          <figcaption><b>Fig. B.41</b> · Spread of true and predicted values, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b44.webp" width="1600" height="1205" loading="lazy" alt="Eleven parity plots with a clear trend, offset from the diagonal."></div>
+          <figcaption><b>Fig. B.44</b> · Predicted against true, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.42, B.45</i><b>QM8, which it had never seen</b><small>Two of the four quantities follow the diagonal. The other two collapse towards the mean.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b42.webp" width="1600" height="760" loading="lazy" alt="Twelve density plots."></div>
+          <figcaption><b>Fig. B.42</b> · Spread of true and predicted values, for three levels of theory.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b45.webp" width="1600" height="1201" loading="lazy" alt="Twelve parity plots; two columns follow the diagonal and two are flat."></div>
+          <figcaption><b>Fig. B.45</b> · Predicted against true, for three levels of theory.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-7">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 7 · Pre-training</p>
+        <div class="fx-c">
+          <h2>Does pre-training help when data are scarce?</h2>
+          <p>Learn 23 properties of 12 million molecules first, then tune only the last part on ESOL.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 940px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatlpm_esol_phone.webp" width="900" height="1465"><img src="../../assets/img/egatlpm_esol.webp" width="1085" height="506" loading="lazy" alt="Large property model: an Auto3D-pretrained EGAT encoder fine-tuned on ESOL; SubNet against FFNN heads; MAE against training-set size from 5 to 400 molecules."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 7</b> · Pre-trained encoder fine-tuned on ESOL, down to five training molecules (thesis ch. 6). (A) The workflow. (B) Error with each head: training blue, validation yellow, test green. (C) Test error against training-set size.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Pre-training helps a little; few-shot does not work</h3>
+          <p>With a frozen Auto3D-pretrained encoder, a per-property SubNet head fine-tunes slightly better on ESOL than a shared head. With 20 or fewer training molecules every variant’s error is around 1 log unit or worse, and the language models did no better: none of these networks is a few-shot learner as trained.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b><span>Large property model</span></b><small>The encoder is frozen. Only the head is tuned.</small></summary>
+          <div class="si-b">
+        <p>For chapter 6 the EGAT encoder was pre-trained on Savoie-Auto3D (and, for comparison, a 40k subset and QM8), then frozen; only the predictor head was fine-tuned on ESOL, with training sets from 400 molecules down to 5. BERT- and GPT-style language models were run on the same tasks.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Thesis Fig. 6.1</i><b>The workflow</b><small>From a large pre-training set to a small target set.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatlpm_flow.webp" width="952" height="491" loading="lazy" alt="A flow chart from multi-task training on a large dataset, through frozen weights, to a model tuned on small data, beside a sketch of error against training iterations.">
+          <figcaption><b>Thesis Fig. 6.1</b> · The large property model: learn many properties on a large set, freeze the encoder, then tune a small head on little data (A). What each way of training is expected to cost and reach (B).</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -189,8 +677,10 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–6: the ChemEGAT manuscript and chapter 4 of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025. Figure 7: chapter 6. Figures and tables B: Appendix B. The thesis is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones and tables reset for the web.</p>
+
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
-  <aside class="fld-band" data-reveal=""><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |ψ|²; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
+  <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
 
   <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
@@ -265,78 +755,517 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Data</h3>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Experimental, single-task:</b> ESOL (solubility), FreeSolv (hydration free energy, 641 molecules), Lipophilicity (log D) and the larger Heid-SAMPL log P set compiled by Greenman and co-workers.</li><li style="margin: 0 0 10px"><b>Computed:</b> PCQMv2 HOMO–LUMO gaps (single-task, by far the largest set) and the 12 QM9 properties (multi-task). QM9, PCQMv2 and Heid-SAMPL use the splits from the Chemprop paper (Heid et al.); the MoleculeNet sets use in-house random 80/10/10 splits.</li><li style="margin: 0 0 10px"><b>Global:</b> the union of everything, keeping molecules with missing labels, split 80/10/10 within bins of how many datasets each molecule appears in. QM8 excitation energies were added to test transfer to properties the model had not seen.</li><li style="margin: 0 0 10px"><b>Pre-training (thesis ch. 6):</b> Savoie-Auto3D, about 12 million PubChem molecules with Auto3D geometries and 23 properties from GFN2-xTB or PubChem.</li></ul>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Model</h3>
-        <p style="margin: 0 0 16px">Molecular graph → stacked EGAT layers → pooling → feed-forward predictor, with integer-coded atom features where Chemprop uses one-hot vectors. On top of the base model I tested residual connections in several places (nodes, edges, specific layer passes and an activation-gated final residual), layer normalisation for multi-task runs, and two multi-task heads: one shared feed-forward stack (<b>FFNN</b>) or a small separate head per property on a shared fingerprint (<b>SubNet</b>). Missing labels are masked out of the loss and the loss is rescaled by the number of labels present.</p>
-        <p style="margin: 0 0 16px">All models are five-model ensembles, trained with an MAE loss, warm-up then cosine decay and early stopping; the ensemble standard deviation is the uncertainty. Chemprop baselines use their published settings. Beyond MAE, comparisons use paired statistics: per-molecule win rates, McNemar’s test and Tukey HSD intervals.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Where the error lives</h3>
-        <p style="margin: 0 0 16px">For each test set I binned molecules by target value, counted how many molecules fall in each bin, and plotted the bin’s mean error and mean uncertainty against that local density. This is the analysis I would keep from the whole project.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Large property model</h3>
-        <p style="margin: 0 0 16px">For chapter 6 the EGAT encoder was pre-trained on Savoie-Auto3D (and, for comparison, a 40k subset and QM8), then frozen; only the predictor head was fine-tuned on ESOL, with training sets from 400 molecules down to 5. BERT- and GPT-style language models were run on the same tasks.</p>
+    <nav aria-label="The work, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The work, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>The tasks</b></a><a href="#fig-2"><span>Fig. 2</span><b>The model</b></a><a href="#fig-3"><span>Fig. 3</span><b>Small sets</b></a><a href="#fig-4"><span>Fig. 4</span><b>Millions</b></a><a href="#fig-5"><span>Fig. 5</span><b>Twelve at once</b></a><a href="#fig-6"><span>Fig. 6</span><b>All at once</b></a><a href="#fig-7"><span>Fig. 7</span><b>Pre-training</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · The tasks</p>
+        <div class="fx-c">
+          <h2>Which properties, and learned how?</h2>
+          <p>Solubility, lipophilicity and electronic structure, learned one at a time, together, or all pooled.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig1_phone.webp" width="900" height="3116"><img src="../../assets/img/egatmol_fig1.webp" width="1600" height="845" loading="lazy" alt="Overview of graph-to-property prediction: a molecular graph goes through the EGAT encoder to solvation, lipophilicity and electronic-structure properties; models are trained single-task, multi-task or globally."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Tasks and workflows covered: (A) one graph in, a property out. (B) One property at a time, many properties of the same molecules, or every dataset pooled with gaps left in.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          
+        </div>
+      </div>
+      <div class="si">
+        <p>Data</p>
+        <details>
+          <summary><i>Method</i><b>What went in</b><small>Four experimental sets, two computed ones, a global union and a pre-training set.</small></summary>
+          <div class="si-b">
+        <ul><li><b>Experimental, single-task:</b> ESOL (solubility), FreeSolv (hydration free energy, 641 molecules), Lipophilicity (log D) and the larger Heid-SAMPL log P set compiled by Greenman and co-workers.</li><li><b>Computed:</b> PCQMv2 HOMO–LUMO gaps (single-task, by far the largest set) and the 12 QM9 properties (multi-task). QM9, PCQMv2 and Heid-SAMPL use the splits from the Chemprop paper (Heid et al.); the MoleculeNet sets use in-house random 80/10/10 splits.</li><li><b>Global:</b> the union of everything, keeping molecules with missing labels, split 80/10/10 within bins of how many datasets each molecule appears in. QM8 excitation energies were added to test transfer to properties the model had not seen.</li><li><b>Pre-training (thesis ch. 6):</b> Savoie-Auto3D, about 12 million PubChem molecules with Auto3D geometries and 23 properties from GFN2-xTB or PubChem.</li></ul>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.1</i><b>The datasets</b><small>From 642 molecules to 3.45 million.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.1.</b> The datasets.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Molecules</th><th scope="col">Source</th><th scope="col">Method</th><th scope="col">Quantity</th></tr></thead><tbody><tr><td>FreeSolv</td><td>~642</td><td>Experiment and molecular dynamics</td><td>Alchemical MD (GAFF/AM1-BCC)</td><td>Hydration free energy (kcal/mol)</td></tr><tr><td>ESOL</td><td>1,128</td><td>Experiment</td><td>–</td><td>Solubility (log mol/L)</td></tr><tr><td>Lipophilicity</td><td>4,300</td><td>Experiment</td><td>–</td><td>Octanol–water log D</td></tr><tr><td>Heid-SAMPL</td><td>23,469</td><td>Autonomous synthesis and experiment</td><td>HPLC</td><td>log P</td></tr><tr><td>QM9</td><td>133,885</td><td>DFT</td><td>B3LYP/6-31G(2df,p)</td><td>Twelve quantum properties</td></tr><tr><td>PCQMv2</td><td>3,452,151</td><td>PubChemQC, by DFT</td><td>Likely B3LYP/6-31G*; not confirmed</td><td>HOMO–LUMO gap (eV)</td></tr></tbody></table></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Set-up</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig1_720.webp" srcset="/assets/img/egatmol_fig1_720.webp 720w, /assets/img/egatmol_fig1.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="845" loading="lazy" alt="Overview of graph-to-property prediction: the target properties covered and the workflows — direct training, multi-task learning, and mixing in existing or RDKit properties." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Tasks and workflows covered: direct, multi-task and mixed-in descriptors.</figcaption>
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · The model</p>
+        <div class="fx-c">
+          <h2>How does EGAT read a molecule?</h2>
+          <p>One encoder. Only the head changes between one property and many.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig2_phone.webp" width="900" height="2052"><img src="../../assets/img/egatmol_fig2.webp" width="1600" height="896" loading="lazy" alt="Architecture: molecular graph, EGAT layers with residual options, pooling, and either a shared feed-forward head or per-task subnetworks."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Architecture, with the residual and multi-task head variants. (A) Single-task. (B) Multi-task, with one shared head (FFNN) or one small head per property (SubNet).</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig2_720.webp" srcset="/assets/img/egatmol_fig2_720.webp 720w, /assets/img/egatmol_fig2.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="896" loading="lazy" alt="Architecture: molecular graph, EGAT layers with residual options, pooling, and either a shared feed-forward head or per-task subnetworks." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Architecture, with the residual and multi-task head variants.</figcaption>
-        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <p>Molecular graph → stacked EGAT layers → pooling → feed-forward predictor, with integer-coded atom features where Chemprop uses one-hot vectors.</p>
+          <p>On top of the base model I tested residual connections in several places (nodes, edges, specific layer passes and an activation-gated final residual), layer normalisation for multi-task runs, and two multi-task heads: one shared feed-forward stack (<b>FFNN</b>) or a small separate head per property on a shared fingerprint (<b>SubNet</b>).</p>
+          <p>Missing labels are masked out of the loss and the loss is rescaled by the number of labels present.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods and supporting information</p>
+        <details>
+          <summary><i>Method</i><b>How every model was trained</b><small>Five-model ensembles, compared with paired statistics.</small></summary>
+          <div class="si-b">
+        <p>All models are five-model ensembles, trained with an MAE loss, warm-up then cosine decay and early stopping; the ensemble standard deviation is the uncertainty. Chemprop baselines use their published settings. Beyond MAE, comparisons use paired statistics: per-molecule win rates, McNemar’s test and Tukey HSD intervals.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.2</i><b>EGAT settings</b><small>Tuned separately for each dataset.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.2.</b> The best EGAT architecture for each dataset.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Heads</th><th scope="col">EGAT passes</th><th scope="col">Nodes per head</th></tr></thead><tbody><tr><td>FreeSolv</td><td>4</td><td>2</td><td>64</td></tr><tr><td>ESOL</td><td>32</td><td>2</td><td>128</td></tr><tr><td>Lipophilicity</td><td>16</td><td>1</td><td>128</td></tr><tr><td>Heid-SAMPL</td><td>32</td><td>7</td><td>64</td></tr><tr><td>QM9 (α)</td><td>16</td><td>4</td><td>128</td></tr><tr><td>QM9 (C<sub>v</sub>)</td><td>16</td><td>2</td><td>128</td></tr><tr><td>QM9 (HOMO)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (LUMO)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (μ)</td><td>16</td><td>2</td><td>128</td></tr><tr><td>QM9 (R²)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (U<sub>0 K</sub>)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (U<sub>298 K</sub>)</td><td>16</td><td>3</td><td>256</td></tr><tr><td>QM9 (ZPVE)</td><td>16</td><td>6</td><td>64</td></tr><tr><td>QM9 (SubNetwork)</td><td>10</td><td>3</td><td>128</td></tr><tr><td>QM9 (Full Network)</td><td>8</td><td>5</td><td>128</td></tr><tr><td>PCQMv2</td><td>4</td><td>5</td><td>64</td></tr><tr><td>Global</td><td>10</td><td>4</td><td>128</td></tr></tbody></table></div>
+          <p style="margin-top: 12px">Passes are repeats of the second EGAT layer.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table B.3</i><b>Chemprop settings</b><small>Also tuned for each dataset.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table B.3.</b> The best Chemprop architecture for each dataset, with the column names used in the thesis.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Samples</th><th scope="col">Layers</th><th scope="col">Heads</th><th scope="col">Dimension</th></tr></thead><tbody><tr><td>QM9 (α)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (C<sub>v</sub>)</td><td>300</td><td>4</td><td>2</td><td>300</td></tr><tr><td>QM9 (G<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (gap)</td><td>2400</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (H<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (HOMO)</td><td>2400</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (LUMO)</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (μ)</td><td>1900</td><td>5</td><td>1</td><td>300</td></tr><tr><td>QM9 (R²)</td><td>2300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (U<sub>0 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (U<sub>298 K</sub>)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>QM9 (ZPVE)</td><td>300</td><td>5</td><td>2</td><td>300</td></tr><tr><td>ESOL</td><td>2200</td><td>3</td><td>2</td><td>300</td></tr><tr><td>Lipophilicity</td><td>600</td><td>4</td><td>2</td><td>300</td></tr><tr><td>Heid-SAMPL</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>PCQM</td><td>2100</td><td>5</td><td>2</td><td>300</td></tr><tr><td>FreeSolv</td><td>1100</td><td>4</td><td>2</td><td>300</td></tr></tbody></table></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Small experimental sets: residuals close the gap</h3>
-        <p style="margin: 0 0 16px">Bigger datasets give lower normalised error, and the smallest shows the clearest overfitting: on FreeSolv the test error is 2.6 times the training error, against 1.2–1.4 for the others. Base EGAT is worse than Chemprop on ESOL (0.55 against 0.45 log units), but adding residual connections brings it level (0.45). Chemprop still has the highest per-molecule win rates on FreeSolv and ESOL. Residuals help everywhere, most on FreeSolv.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Large computed set: Chemprop is more accurate</h3>
-        <p style="margin: 0 0 16px">On PCQMv2, Chemprop’s test MAE is lower by 0.036 eV, and it wins 65% of test molecules. EGAT’s training and test errors sit much closer together, so it overfits less, but it is less accurate.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">QM9 multi-task: mixed at best</h3>
-        <p style="margin: 0 0 16px">In the manuscript’s own win-rate panel, single- and multi-task Chemprop take the most per-molecule wins (about 39% and 34%), shared-head multi-task EGAT about 21%, and single-task EGAT and the SubNet variant under 5%. Multi-task training helped EGAT relative to single-task EGAT on the collective properties (polarisability, heat capacity, spatial extent). Errors concentrate on molecules that are extreme in several properties at once.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Error and uncertainty follow local data density</h3>
-        <p style="margin: 0 0 16px">This is the result I trust most. Across datasets and both architectures, a molecule’s error and its ensemble uncertainty both fall roughly as a power law in how many training molecules share its region of property space, with diminishing returns above about 10<sup>4</sup> per bin. Ensemble uncertainty ranks error usefully. The practical consequence: past a point, more of the same data barely helps, and new data should go to the sparse, high-uncertainty tail.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">The global model is limited by overlap</h3>
-        <p style="margin: 0 0 16px">Training one model on every dataset at once works about as well as the separate models where labels are dense, and badly where they are sparse; error falls steadily as the fraction of non-missing labels rises. About 98% of molecules carry one label, so there is little shared signal to learn from. On unseen QM8 properties the global model gets the first two excitation energies roughly right, but oscillator strengths collapse towards the mean.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Pre-training helps a little; few-shot does not work</h3>
-        <p style="margin: 0 0 16px">With a frozen Auto3D-pretrained encoder, a per-property SubNet head fine-tunes slightly better on ESOL than a shared head. With 20 or fewer training molecules every variant’s error is around 1 log unit or worse, and the language models did no better: none of these networks is a few-shot learner as trained.</p>
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Experimental sets</p>
+        <div class="fx-c">
+          <h2>How does it do on small experimental sets?</h2>
+          <p>Does more data help, do residual connections help, and where is the model unsure?</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig3_phone.webp" width="900" height="1914"><img src="../../assets/img/egatmol_fig3.webp" width="1600" height="363" loading="lazy" alt="Three panels: normalised MAE falling with dataset size across four experimental sets; ESOL MAE for EGAT with residuals, base EGAT and Chemprop; uncertainty falling with the number of molecules per bin in Heid-SAMPL."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Experimental sets: (A) error against dataset size, (B) the ESOL comparison with 95% intervals, and (C) uncertainty against local density for Heid-SAMPL.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Small experimental sets: residuals close the gap</h3>
+          <p>Bigger datasets give lower normalised error, and the smallest shows the clearest overfitting: on FreeSolv the test error is 2.6 times the training error, against 1.2–1.4 for the others. Base EGAT is worse than Chemprop on ESOL (0.55 against 0.45 log units), but adding residual connections brings it level (0.45).</p>
+          <p>Chemprop still has the highest per-molecule win rates on FreeSolv and ESOL. Residuals help everywhere, most on FreeSolv.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.1</i><b>Does error fall as datasets grow?</b><small>Only loosely: four datasets are few, and the fit is weak.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b1.webp" width="1080" height="615" loading="lazy" alt="A scatter of error against dataset size with a shallow falling line, R squared 0.08, and box plots of training and test error for four datasets."></div>
+          <figcaption><b>Fig. B.1</b> · Normalised error against dataset size (A), and box plots of normalised (B) and absolute (C) error for each set. Dots lie beyond 1.5 times the interquartile range.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.2–B.4</i><b>Do residuals help on the other sets?</b><small>They beat base EGAT on all four. Chemprop stays ahead on FreeSolv and Lipophilicity.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b2.webp" width="1600" height="348" loading="lazy" alt="Interval plots. FreeSolv: Chemprop lowest, then EGAT with residuals, then EGAT. Lipophilicity: the same order. Heid-SAMPL: EGAT with residuals and Chemprop overlap, both below EGAT."></div>
+          <figcaption><b>Fig. B.2</b> · Error with 95% intervals for FreeSolv (A), Lipophilicity (B) and Heid-SAMPL (C).</figcaption>
+        </figure><div style="height: 26px"></div><div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b3.webp" width="1080" height="576" loading="lazy" alt="Four bar charts of error by data split. Residual variants sit below base EGAT in every one."></div>
+          <figcaption><b>Fig. B.3</b> · Training, validation and test error of EGAT, its three best residual variants and Chemprop on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b4.webp" width="1080" height="1911" loading="lazy" alt="Four bar charts of win rates. Chemprop has the highest test win rate on ESOL, FreeSolv and Lipophilicity; a residual EGAT variant leads on Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.4</b> · Share of molecules each model predicts best, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.5, B.6</i><b>How the base model learns</b><small>Validation error settles about 40% of the way through training.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b5.webp" width="1080" height="644" loading="lazy" alt="Four learning curves: training and validation error fall together, then validation levels off above training."></div>
+          <figcaption><b>Fig. B.5</b> · Learning curves of the base model, one panel for each experimental set. Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b6.webp" width="1080" height="1096" loading="lazy" alt="Four parity plots with points along the diagonal; the scatter is widest for Lipophilicity and Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.6</b> · Predicted against measured values on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.7, B.8</i><b>Does the ensemble know when it is wrong?</b><small>Roughly. Large errors do turn up at low spread, and residuals shrink the spread.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b7.webp" width="1080" height="1103" loading="lazy" alt="Four scatter plots of absolute error against ensemble standard deviation, with a loose upward trend."></div>
+          <figcaption><b>Fig. B.7</b> · Absolute error against ensemble spread on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b8.webp" width="1080" height="1070" loading="lazy" alt="Four scatter plots with most points above the diagonal."></div>
+          <figcaption><b>Fig. B.8</b> · Spread of the base model against the best residual model on FreeSolv (A), ESOL (B), Lipophilicity (C) and Heid-SAMPL (D). Points above the line are less certain in the base model.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.9–B.11</i><b>Where is it unsure?</b><small>Where molecules are scarce. The trend is clearest on Heid-SAMPL, the largest set.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b9.webp" width="1080" height="793" loading="lazy" alt="Four scatter plots. Uncertainty falls as bins fill, steeply for Heid-SAMPL."></div>
+          <figcaption><b>Fig. B.9</b> · Mean uncertainty of each bin against how many molecules it holds, base model, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b10.webp" width="1080" height="800" loading="lazy" alt="Four scatter plots with the same falling trend at lower uncertainty."></div>
+          <figcaption><b>Fig. B.10</b> · The same for the best residual models.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b11.webp" width="1080" height="821" loading="lazy" alt="Four scatter plots of percent increase in uncertainty, mostly between 100 and 600 percent."></div>
+          <figcaption><b>Fig. B.11</b> · How much more uncertain the base model is than the residual one, by bin.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.12–B.14</i><b>Where is it wrong?</b><small>In the same sparse bins. FreeSolv is too small to tell.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b12.webp" width="1080" height="821" loading="lazy" alt="Four scatter plots. Error falls as bins fill, except on FreeSolv, which shows no clear trend."></div>
+          <figcaption><b>Fig. B.12</b> · Mean error of each bin against how many molecules it holds, base model, on ESOL (A), FreeSolv (B), Lipophilicity (C) and Heid-SAMPL (D).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b13.webp" width="1080" height="823" loading="lazy" alt="Four scatter plots with the same falling trend at lower error."></div>
+          <figcaption><b>Fig. B.13</b> · The same for the best residual models.</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b14.webp" width="1600" height="442" loading="lazy" alt="Three scatter plots; all three quantities shrink as bins fill."></div>
+          <figcaption><b>Fig. B.14</b> · Heid-SAMPL bins: the difference in error between base and residual models (A), and how much uncertainty (B) and error (C) vary inside a bin.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the manuscript and thesis</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatmol_fig3_720.webp" srcset="/assets/img/egatmol_fig3_720.webp 720w, /assets/img/egatmol_fig3.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="363" loading="lazy" alt="Three panels: normalised MAE falling with dataset size across four experimental sets; ESOL MAE for EGAT with residuals, base EGAT and Chemprop; uncertainty falling with the number of molecules per bin in Heid-SAMPL." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Experimental sets: error against dataset size, the ESOL comparison, and uncertainty against local density.</figcaption>
+    <section class="fx" id="fig-4">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 4 · PCQMv2</p>
+        <div class="fx-c">
+          <h2>What happens with millions of molecules?</h2>
+          <p>HOMO–LUMO gaps for 3.45 million molecules, by far the largest set.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig4_phone.webp" width="900" height="4283"><img src="../../assets/img/egatmol_fig4.webp" width="1600" height="1620" loading="lazy" alt="PCQMv2: train and test MAE for EGAT and Chemprop; EGAT parity plot; error against ensemble standard deviation; uncertainty and error against molecules per bin on log axes."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · PCQMv2 HOMO–LUMO gap: Chemprop more accurate, EGAT tighter train–test gap; error and uncertainty fall with density. (A) Error. (B) Predicted against true. (C) Ensemble spread against error. (D, E) Uncertainty and error against molecules per bin.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig4_720.webp" srcset="/assets/img/egatmol_fig4_720.webp 720w, /assets/img/egatmol_fig4.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1620" loading="lazy" alt="PCQMv2: train and test MAE for EGAT and Chemprop; EGAT parity plot; error against ensemble standard deviation; uncertainty and error against molecules per bin on log axes." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · PCQMv2 HOMO–LUMO gap: Chemprop more accurate, EGAT tighter train–test gap; error and uncertainty fall with density.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Large computed set: Chemprop is more accurate</h3>
+          <p>On PCQMv2, Chemprop’s test MAE is lower by 0.036 eV, and it wins 65% of test molecules. EGAT’s training and test errors sit much closer together, so it overfits less, but it is less accurate.</p>
+          <h3 style="margin-top: 26px">Error and uncertainty follow local data density</h3>
+          <p>This is the result I trust most. Across datasets and both architectures, a molecule’s error and its ensemble uncertainty both fall roughly as a power law in how many training molecules share its region of property space, with diminishing returns above about 10<sup>4</sup> per bin.</p>
+          <p>Ensemble uncertainty ranks error usefully. The practical consequence: past a point, more of the same data barely helps, and new data should go to the sparse, high-uncertainty tail.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Method</i><b><span>Where the error lives</span></b><small>Bin by value, count the molecules, then look at each bin’s error.</small></summary>
+          <div class="si-b">
+        <p>For each test set I binned molecules by target value, counted how many molecules fall in each bin, and plotted the bin’s mean error and mean uncertainty against that local density. This is the analysis I would keep from the whole project.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. B.15</i><b>Is the gap to Chemprop real?</b><small>Yes: 0.0358 eV, with a 95% interval of 0.0355 to 0.0361.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f" style="max-width: 640px">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b15.webp" width="1080" height="1032" loading="lazy" alt="Box plots of absolute error for Chemprop and EGAT, and an interval plot with Chemprop near 0.092 and EGAT near 0.128."></div>
+          <figcaption><b>Fig. B.15</b> · Absolute error on training and test molecules (A), and mean error with 95% intervals too narrow to see (B).</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig5_720.webp" srcset="/assets/img/egatmol_fig5_720.webp 720w, /assets/img/egatmol_fig5.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1628" loading="lazy" alt="QM9: per-task MAE for single- and multi-task EGAT and Chemprop; percent differences between single- and multi-task; overall and per-task win rates, led by Chemprop." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · QM9 multi-task. Note panels D and E: Chemprop leads the win rates.</figcaption>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.16, B.17</i><b>How it learns, and how it fits</b><small>Training and validation error stay close all the way.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b16.webp" width="953" height="570" loading="lazy" alt="Training and validation error fall quickly, then flatten close together near 0.12 to 0.13."></div>
+          <figcaption><b>Fig. B.16</b> · Learning curve of the EGAT ensemble.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatmol_fig6_720.webp" srcset="/assets/img/egatmol_fig6_720.webp 720w, /assets/img/egatmol_fig6.webp 1178w" sizes="(max-width: 760px) 100vw, 540px" width="1178" height="812" loading="lazy" alt="Global model: normalised MAE per dataset and property for train and test, and error against the percentage of total datapoints that carry each label." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 6</b> · The global model: error rises as a property’s labels get sparser.</figcaption>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b17.webp" width="1080" height="941" loading="lazy" alt="A density parity plot with most molecules on the diagonal."></div>
+          <figcaption><b>Fig. B.17</b> · Predicted against computed gap for the training molecules.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.18, B.19</i><b>Does density matter for both models?</b><small>Yes. Error and uncertainty fall with density for EGAT and Chemprop alike.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b18.webp" width="1600" height="645" loading="lazy" alt="Two log-log scatter plots falling from left to right."></div>
+          <figcaption><b>Fig. B.18</b> · EGAT, training set: error (A) and uncertainty (B) against molecules per bin.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatlpm_esol_720.webp" srcset="/assets/img/egatlpm_esol_720.webp 720w, /assets/img/egatlpm_esol.webp 1085w" sizes="(max-width: 760px) 100vw, 540px" width="1085" height="506" loading="lazy" alt="Large property model: an Auto3D-pretrained EGAT encoder fine-tuned on ESOL; SubNet against FFNN heads; MAE against training-set size from 5 to 400 molecules." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 7</b> · Pre-trained encoder fine-tuned on ESOL, down to five training molecules (thesis ch. 6).</figcaption>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b19.webp" width="1080" height="796" loading="lazy" alt="Four log-log scatter plots falling from left to right."></div>
+          <figcaption><b>Fig. B.19</b> · Chemprop: error in training (A) and testing (B), then uncertainty in training (C) and testing (D).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-5">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 5 · QM9</p>
+        <div class="fx-c">
+          <h2>Does learning twelve properties at once help?</h2>
+          <p>Twelve quantum properties, learned one by one and all together.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig5_phone.webp" width="900" height="3570"><img src="../../assets/img/egatmol_fig5.webp" width="1600" height="1628" loading="lazy" alt="QM9: per-task MAE for single- and multi-task EGAT and Chemprop; percent differences between single- and multi-task; overall and per-task win rates, led by Chemprop."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · QM9 multi-task. (A) Error on each property. (B) EGAT and (C) Chemprop, single-task against multi-task. Note panels D and E, overall and per property: Chemprop leads the win rates.</figcaption>
         </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>QM9 multi-task: mixed at best</h3>
+          <p>In the manuscript’s own win-rate panel, single- and multi-task Chemprop take the most per-molecule wins (about 39% and 34%), shared-head multi-task EGAT about 21%, and single-task EGAT and the SubNet variant under 5%.</p>
+          <p>Multi-task training helped EGAT relative to single-task EGAT on the collective properties (polarisability, heat capacity, spatial extent). Errors concentrate on molecules that are extreme in several properties at once.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.20</i><b>Error on every property</b><small>Training against test, for four of the setups.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b20.webp" width="1600" height="1895" loading="lazy" alt="Four rows of box plots, twelve properties each, training beside test."></div>
+          <figcaption><b>Fig. B.20</b> · Absolute error by property for single-task Chemprop (A), multi-task Chemprop (B), EGAT SubNetwork (C) and EGAT Full Network (D).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.21, B.22</i><b>Single-task EGAT</b><small>The gap, LUMO, HOMO and spatial extent, one model each.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b21.webp" width="1080" height="1073" loading="lazy" alt="Four density parity plots for the test set."></div>
+          <figcaption><b>Fig. B.21</b> · Predicted against true, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b22.webp" width="1080" height="1061" loading="lazy" alt="Four density parity plots for the training set."></div>
+          <figcaption><b>Fig. B.22</b> · Predicted against true, training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.23–B.25</i><b>Multi-task EGAT</b><small>All twelve properties, with each kind of head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b23.webp" width="1080" height="1389" loading="lazy" alt="Twelve parity plots; dipole moment scatters most."></div>
+          <figcaption><b>Fig. B.23</b> · SubNetwork head, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b24.webp" width="1080" height="1456" loading="lazy" alt="Twelve parity plots; dipole moment scatters most."></div>
+          <figcaption><b>Fig. B.24</b> · SubNetwork head, training set.</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b25.webp" width="1600" height="1032" loading="lazy" alt="Two sets of twelve parity plots."></div>
+          <figcaption><b>Fig. B.25</b> · Full Network head: training set (left) and test set (right).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.26, B.27</i><b>How the multi-task model learns</b><small>Loss is still falling slowly at the end.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b26.webp" width="1080" height="647" loading="lazy" alt="Loss falls from about 4.5; validation levels off near 0.9 and training near 0.65."></div>
+          <figcaption><b>Fig. B.26</b> · Training and validation loss, Full Network head.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b27.webp" width="1600" height="720" loading="lazy" alt="Six loss curves, training and validation close together."></div>
+          <figcaption><b>Fig. B.27</b> · The same for six properties: polarisability (A), C<sub>v</sub> (B), gap (C), G at 298 K (D), HOMO (E) and H at 298 K (F).</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.28, B.29</i><b>Does spread track error on QM9?</b><small>Yes, on nearly every property.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b28.webp" width="1080" height="1083" loading="lazy" alt="Nine scatter plots rising from left to right."></div>
+          <figcaption><b>Fig. B.28</b> · Absolute error against ensemble spread, Full Network head, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b29.webp" width="1080" height="1435" loading="lazy" alt="Twelve scatter plots, most rising from left to right."></div>
+          <figcaption><b>Fig. B.29</b> · The same for the training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.30–B.33</i><b>The two heads, molecule by molecule</b><small>One dot is one molecule. 1MLP is the SubNetwork head and 3MLP the Full Network head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b30.webp" width="1080" height="1373" loading="lazy" alt="Twelve scatter plots of absolute error, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.30</b> · Absolute error, training set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b31.webp" width="1080" height="1368" loading="lazy" alt="Twelve scatter plots of absolute error, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.31</b> · Absolute error, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b32.webp" width="1080" height="1385" loading="lazy" alt="Twelve scatter plots of ensemble spread, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.32</b> · Ensemble spread, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b33.webp" width="1080" height="1356" loading="lazy" alt="Twelve scatter plots of ensemble spread, 3MLP against 1MLP."></div>
+          <figcaption><b>Fig. B.33</b> · Ensemble spread, training set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.34, B.35</i><b>Single-task or multi-task?</b><small>Four properties, molecule by molecule. ST is single-task EGAT and 1MLP the SubNetwork head.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b34.webp" width="1080" height="1075" loading="lazy" alt="Four scatter plots of absolute error, single-task against multi-task."></div>
+          <figcaption><b>Fig. B.34</b> · Absolute error, training set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b35.webp" width="1080" height="1071" loading="lazy" alt="Four scatter plots of absolute error, single-task against multi-task."></div>
+          <figcaption><b>Fig. B.35</b> · Absolute error, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.36–B.38</i><b>Which molecules go wrong?</b><small>Those that are unusual in several properties at once.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b36.webp" width="1000" height="1179" loading="lazy" alt="Two rows of box plots; error climbs steadily with the number of outlying properties."></div>
+          <figcaption><b>Fig. B.36</b> · Average error against the number of properties a molecule is an outlier on, Full Network (top) and SubNetwork (bottom).</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b38.webp" width="1077" height="333" loading="lazy" alt="Two line charts; the top bin stays populated up to eleven or twelve targets while the rest drop away by seven."></div>
+          <figcaption><b>Fig. B.38</b> · How often a molecule falls in the same tenth of the range for several properties, training (A) and test (B).</figcaption>
+        </figure></div><div style="height: 26px"></div><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b37.webp" width="1600" height="954" loading="lazy" alt="Two heat maps; the four atomisation energies correlate almost perfectly."></div>
+          <figcaption><b>Fig. B.37</b> · Covariance (left) and correlation (right) of the twelve properties. The energies move together.</figcaption>
+        </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-6">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 6 · The global model</p>
+        <div class="fx-c">
+          <h2>Can one model learn every dataset?</h2>
+          <p>Everything pooled into one training set, with the gaps left in.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 900px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatmol_fig6_phone.webp" width="900" height="1682"><img src="../../assets/img/egatmol_fig6.webp" width="1178" height="812" loading="lazy" alt="Global model: normalised MAE per dataset and property for train and test, and error against the percentage of total datapoints that carry each label."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 6</b> · The global model: error rises as a property’s labels get sparser. (A) Every property. (B) Training and (C) test error against the share of molecules that carry the label.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>The global model is limited by overlap</h3>
+          <p>Training one model on every dataset at once works about as well as the separate models where labels are dense, and badly where they are sparse; error falls steadily as the fraction of non-missing labels rises. About 98% of molecules carry one label, so there is little shared signal to learn from.</p>
+          <p>On unseen QM8 properties the global model gets the first two excitation energies roughly right, but oscillator strengths collapse towards the mean.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. B.39</i><b>Does having more labels help a molecule?</b><small>Not by itself.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b39.webp" width="1600" height="859" loading="lazy" alt="Four rows of violin plots against the number of labels per molecule."></div>
+          <figcaption><b>Fig. B.39</b> · Normalised error (left) and its spread (right), by how many labelled properties a molecule has: by target (top) and by molecule (bottom).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.40, B.43</i><b>The single-property sets</b><small>PCQMv2 and log P track the diagonal. FreeSolv and ESOL drift.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b40.webp" width="1600" height="677" loading="lazy" alt="Five density plots; predictions for FreeSolv and ESOL are narrower than the true values."></div>
+          <figcaption><b>Fig. B.40</b> · Spread of true and predicted values, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b43.webp" width="1600" height="1078" loading="lazy" alt="Five parity plots."></div>
+          <figcaption><b>Fig. B.43</b> · Predicted against true, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.41, B.44</i><b>QM9 inside the global model</b><small>The right order, with a shift.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b41.webp" width="1600" height="1330" loading="lazy" alt="Eleven density plots; predictions are shifted and wider than the true values."></div>
+          <figcaption><b>Fig. B.41</b> · Spread of true and predicted values, test set.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b44.webp" width="1600" height="1205" loading="lazy" alt="Eleven parity plots with a clear trend, offset from the diagonal."></div>
+          <figcaption><b>Fig. B.44</b> · Predicted against true, test set.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Figs. B.42, B.45</i><b>QM8, which it had never seen</b><small>Two of the four quantities follow the diagonal. The other two collapse towards the mean.</small></summary>
+          <div class="si-b">
+        <div class="fx-2"><figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b42.webp" width="1600" height="760" loading="lazy" alt="Twelve density plots."></div>
+          <figcaption><b>Fig. B.42</b> · Spread of true and predicted values, for three levels of theory.</figcaption>
+        </figure>
+<figure class="fx-f">
+          <div class="fx-w"><img src="../../assets/img/egatmol_b45.webp" width="1600" height="1201" loading="lazy" alt="Twelve parity plots; two columns follow the diagonal and two are flat."></div>
+          <figcaption><b>Fig. B.45</b> · Predicted against true, for three levels of theory.</figcaption>
+        </figure></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="fx" id="fig-7">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 7 · Pre-training</p>
+        <div class="fx-c">
+          <h2>Does pre-training help when data are scarce?</h2>
+          <p>Learn 23 properties of 12 million molecules first, then tune only the last part on ESOL.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 940px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatlpm_esol_phone.webp" width="900" height="1465"><img src="../../assets/img/egatlpm_esol.webp" width="1085" height="506" loading="lazy" alt="Large property model: an Auto3D-pretrained EGAT encoder fine-tuned on ESOL; SubNet against FFNN heads; MAE against training-set size from 5 to 400 molecules."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 7</b> · Pre-trained encoder fine-tuned on ESOL, down to five training molecules (thesis ch. 6). (A) The workflow. (B) Error with each head: training blue, validation yellow, test green. (C) Test error against training-set size.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Pre-training helps a little; few-shot does not work</h3>
+          <p>With a frozen Auto3D-pretrained encoder, a per-property SubNet head fine-tunes slightly better on ESOL than a shared head. With 20 or fewer training molecules every variant’s error is around 1 log unit or worse, and the language models did no better: none of these networks is a few-shot learner as trained.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b><span>Large property model</span></b><small>The encoder is frozen. Only the head is tuned.</small></summary>
+          <div class="si-b">
+        <p>For chapter 6 the EGAT encoder was pre-trained on Savoie-Auto3D (and, for comparison, a 40k subset and QM8), then frozen; only the predictor head was fine-tuned on ESOL, with training sets from 400 molecules down to 5. BERT- and GPT-style language models were run on the same tasks.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Thesis Fig. 6.1</i><b>The workflow</b><small>From a large pre-training set to a small target set.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatlpm_flow.webp" width="952" height="491" loading="lazy" alt="A flow chart from multi-task training on a large dataset, through frozen weights, to a model tuned on small data, beside a sketch of error against training iterations.">
+          <figcaption><b>Thesis Fig. 6.1</b> · The large property model: learn many properties on a large set, freeze the encoder, then tune a small head on little data (A). What each way of training is expected to cost and reach (B).</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -350,6 +1279,8 @@ a{color:#007273}a:hover{color:#122323}
         <p style="margin: 0 0 16px">An honest version of this paper is a useful negative result plus a reusable diagnostic. On 2D graphs, edge-featured attention does not beat directed message passing; residual connections are what close the gap on small data. That is worth publishing with the paired statistics the manuscript already has, because method papers rarely report a loss this carefully. The density-binned analysis, showing error and uncertainty falling as a power law in local data density, is general: it gives a dataset builder a concrete rule for where the next thousand calculations should go, and it is the thread that connects this work to the reaction-dataset coverage questions in <a href="../interactiverxn/">InteractiveRxn</a>. Masked training across incomplete datasets is also the practical setting most industrial property data lives in. I would retitle the paper around those findings rather than around the architecture.</p>
       </div>
     </section>
+
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–6: the ChemEGAT manuscript and chapter 4 of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025. Figure 7: chapter 6. Figures and tables B: Appendix B. The thesis is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones and tables reset for the web.</p>
 
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
   <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
