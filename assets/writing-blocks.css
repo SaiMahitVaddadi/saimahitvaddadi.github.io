@@ -10,6 +10,7 @@
 .wb-h1{font-weight:780;font-size:clamp(50px,7.6vw,112px);line-height:.9;letter-spacing:-.045em}
 .wb-h1 mark{color:inherit;background:linear-gradient(transparent 60%,#F6B84D 60%,#F6B84D 92%,transparent 92%)}
 .wb-h2{font-weight:770;font-size:clamp(40px,5.5vw,78px);line-height:.95;letter-spacing:-.038em}
+.wb-say>p,.wb-card p{text-wrap:pretty}
 .wb-say>p{margin-top:16px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;max-width:33em}
 .wb-say>:is(h1,h2)+p{margin-top:clamp(20px,2.4vw,30px)}
 .wb-h3{font:680 clamp(21px,2vw,26px)/1.2 var(--font-display);letter-spacing:-.015em;margin-bottom:18px!important}
