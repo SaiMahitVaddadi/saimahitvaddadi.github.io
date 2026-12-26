@@ -36,6 +36,49 @@ a{color:#007273}a:hover{color:#122323}
 .m-pulse{animation:mPulse 2.2s ease-in-out infinite}
 .m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
 .m-rise{animation:mRise .9s ease-out both}
+.fx{margin-top:72px;scroll-margin-top:24px}
+.fx-h{display:flex;flex-wrap:wrap;gap:16px 64px}
+.fx-h>.fx-l{flex:1 1 200px;margin:0;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F;display:flex;align-items:center;gap:8px;align-self:flex-start}
+.fx-h>.fx-l span{display:inline-block;width:18px;height:3px;background:#F6B84D}
+.fx-c{flex:999 1 620px;min-width:0;max-width:720px;font-size:17.5px;line-height:1.62}
+.fx-c h2{margin:0 0 12px;font:720 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.015em}
+.fx-c h3{margin:0 0 10px;font:700 21px/1.25 'Bricolage Grotesque',sans-serif}
+.fx-c p{margin:0 0 16px}
+.fx-c ul{margin:0 0 16px;padding-left:22px}.fx-c li{margin:0 0 10px}
+.fx-f{margin:20px 0 28px}
+.fx-f img{display:block;width:100%;height:auto;background:#FFFFFF;border:1px solid #C5D5D5;border-radius:6px;box-sizing:border-box}
+.fx-f figcaption{margin-top:12px;font-size:15.5px;line-height:1.5}
+.fx-f figcaption b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px}
+.fx-f figcaption a{white-space:nowrap}
+.fx-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;align-items:start}
+.fx-2 .fx-f{margin:20px 0 0}
+.si{margin-top:28px;border-bottom:1px solid #C5D5D5}
+.si>p{margin:0 0 10px;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si details{border-top:1px solid #C5D5D5}
+.si summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:92px minmax(0,1fr) 20px;gap:4px 14px;align-items:baseline;padding:13px 4px}
+.si summary::-webkit-details-marker{display:none}
+.si summary::after{content:"+";font:600 20px/1 'Bricolage Grotesque',sans-serif;color:#007273;text-align:right;grid-column:3;grid-row:1}
+.si details[open]>summary::after{content:"\2212"}
+.si summary:hover b{color:#007273}
+.si summary:focus-visible{outline:2px solid #AF7100;outline-offset:2px}
+.si summary i{font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si summary b{font:600 16.5px/1.35 'Bricolage Grotesque',sans-serif}
+.si summary small{grid-column:2;font-size:15px;line-height:1.45;color:#4D5F5F}
+.si-b{padding:4px 4px 26px;font-size:16.5px;line-height:1.55}
+.si-b p{margin:0 0 14px;max-width:720px}
+.si-b .fx-f{margin:6px 0 0}
+.si-b .fx-n{max-width:300px}
+.si-t{overflow-x:auto;max-width:100%}
+.si-t table{border-collapse:collapse;font-size:15px;line-height:1.4;background:#FFFFFF;min-width:min(100%,420px)}
+.si-t caption{text-align:left;font-size:15.5px;padding:0 0 8px}
+.si-t th,.si-t td{border:1px solid #C5D5D5;padding:7px 12px;text-align:left;vertical-align:top}
+.si-t th{font:600 14px 'Bricolage Grotesque',sans-serif;background:#DFEDED}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.fm a{display:block;padding:12px 16px;border-radius:6px;border:1px solid #C5D5D5;background:#FFFFFF;color:#122323;text-decoration:none}
+.fm a:hover{border-color:#007273}
+.fm span{display:block;font:500 12.5px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.fm b{display:block;margin-top:2px;font:700 16px/1.3 'Bricolage Grotesque',sans-serif}
+@media (max-width:560px){.si summary{grid-template-columns:minmax(0,1fr) 20px}.si summary i,.si summary b,.si summary small{grid-column:1}.si-t th,.si-t td{padding:6px 8px;font-size:14px}}
 @media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
 </style>
 <noscript><style>header nav[data-mn]>div{display:flex!important}.mn{display:none!important}</style></noscript>
@@ -62,7 +105,7 @@ a{color:#007273}a:hover{color:#122323}
     </nav>
   </header>
 
-    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
       <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="EGAT glyph: a molecular graph with one attention-weighted bond" style="flex: none">
         <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
@@ -110,66 +153,279 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Data</h3>
-        <p style="margin: 0 0 16px">RGD1 transition states were found by graph enumeration of reactions from PubChem reactants, double-ended searches at GFN2-xTB, then refinement at B3LYP-D3/TZVP. Before training I removed reactions that differed only by tautomer (to stop leakage between splits) and kept the lowest-barrier transition state for each reaction, leaving 135,455 distinct reactions. These were split 80/10/10 at random, with one direction of each reaction only.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Model</h3>
-        <p style="margin: 0 0 16px">Each reaction is two graphs, reactant and product, with atom features (element, charge, hybridisation, neighbours, ring membership) and bond features (order, conjugation, ring, stereochemistry). Stacked EGAT layers update both atom and bond fingerprints; the difference between product and reactant fingerprints is pooled into one fixed-length reaction vector, and a small feed-forward stack makes the prediction. Four heads share that encoder:</p>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>G → E<sub>a</sub></b>: graphs only.</li><li style="margin: 0 0 10px"><b>G, ΔH<sub>r</sub> → E<sub>a</sub></b>: the reaction enthalpy as an extra input.</li><li style="margin: 0 0 10px"><b>G → BEP</b>: the network predicts the slope and intercept of a Bell–Evans–Polanyi line, and E<sub>a</sub> = αΔH<sub>r</sub> + β. The hope was that a physics-shaped output would transfer better.</li><li style="margin: 0 0 10px"><b>G → ΔH<sub>r</sub>, E<sub>a</sub></b>: multi-task, predicting both (loss weighted 0.8/0.2 towards E<sub>a</sub>), so ΔH<sub>r</sub> is needed only during training.</li></ul>
-        <p style="margin: 0 0 16px">Every variant was trained as a five-model ensemble (Adam, batch 50, learning-rate warm-up then exponential decay, early stopping), alongside matching Chemprop D-MPNN models using the hyperparameters Heid and co-workers published.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Experiments beyond the test score</h3>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Learning curves</b> from 10k to 100k training reactions, to see whether more data would still help.</li><li style="margin: 0 0 10px"><b>An outlier audit.</b> For the 100 best- and 100 worst-predicted test reactions we reran the transition-state search with 10 conformers instead of 3, and ran DFT-level intrinsic reaction coordinate (IRC) calculations to check that each transition state really connects the labelled reactant and product.</li><li style="margin: 0 0 10px"><b>Transfer case studies.</b> Train on one slice of RGD1 and test on the rest, slicing by bonds broken and formed (b2f2 against everything else), by molecularity (R1P1, R2P2) and by size (3–7 against 8–10 heavy atoms). Then pre-train on one slice and fine-tune on another.</li></ul>
+    <nav aria-label="The paper, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The paper, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>The task</b></a><a href="#fig-2"><span>Fig. 2</span><b>The model</b></a><a href="#fig-3"><span>Fig. 3</span><b>The accuracy</b></a><a href="#fig-4"><span>Fig. 4</span><b>The outliers</b></a><a href="#fig-5"><span>Fig. 5</span><b>The transfer test</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · The task</p>
+        <div class="fx-c">
+          <h2>What is being predicted, and what can’t a graph see?</h2>
+          <p>One number, the barrier, from two drawings: the reactant and the product.</p>
+        </div>
+      </div>
+      <div class="fx-2">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_fig1.webp" srcset="/assets/img/egatrxn_fig1_720.webp 720w, /assets/img/egatrxn_fig1.webp 1351w" sizes="(max-width: 760px) 100vw, 540px" width="1351" height="1656" loading="lazy" alt="The graph-to-activation-energy task: reactant and product graphs, optionally the heat of reaction, mapped to an activation energy; the barrier depends on the reference state and conformer sampling.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · The task. A barrier predicted from two graphs, optionally helped by ΔH<sub>r</sub>, and why the label itself depends on which conformers were sampled.</figcaption>
+        </figure>
+        <div class="fx-c" style="margin-top: 20px">
+          <h3>The label moves with the sampling</h3>
+          <p>A computed barrier depends on the reference state and on which conformers were tried. A graph shows neither, so some error is built into the task.</p>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b><span>Data</span></b><small>135,455 distinct RGD1 reactions, split 80/10/10 at random.</small></summary>
+          <div class="si-b">
+        <p>RGD1 transition states were found by graph enumeration of reactions from PubChem reactants, double-ended searches at GFN2-xTB, then refinement at B3LYP-D3/TZVP. Before training I removed reactions that differed only by tautomer (to stop leakage between splits) and kept the lowest-barrier transition state for each reaction, leaving 135,455 distinct reactions. These were split 80/10/10 at random, with one direction of each reaction only.</p>
+          </div>
+        </details>
+      </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · The model</p>
+        <div class="fx-c">
+          <h2>How does EGAT read a reaction?</h2>
+          <p>Atom and bond features go in together. What changes between reactant and product becomes the fingerprint.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_fig2.webp" srcset="/assets/img/egatrxn_fig2_720.webp 720w, /assets/img/egatrxn_fig2.webp 1600w" sizes="(max-width: 1180px) 100vw, 1116px" width="1600" height="845" loading="lazy" alt="EGAT architecture: stacks of edge-featured attention layers produce node and edge fingerprints for reactant and product; their differences are pooled into a reaction fingerprint that feeds the predictor.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · The architecture. Atom and bond fingerprints for reactant and product, differenced and pooled into one reaction fingerprint.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Four heads share that encoder</h3>
+          <ul><li><b>G → E<sub>a</sub></b>: graphs only.</li><li><b>G, ΔH<sub>r</sub> → E<sub>a</sub></b>: the reaction enthalpy as an extra input.</li><li><b>G → BEP</b>: the network predicts the slope and intercept of a Bell–Evans–Polanyi line, and E<sub>a</sub> = αΔH<sub>r</sub> + β. The hope was that a physics-shaped output would transfer better.</li><li><b>G → ΔH<sub>r</sub>, E<sub>a</sub></b>: multi-task, predicting both (loss weighted 0.8/0.2 towards E<sub>a</sub>), so ΔH<sub>r</sub> is needed only during training.</li></ul>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods and supporting information</p>
+        <details>
+          <summary><i>Method</i><b>The model, step by step</b><small>Two graphs in, one fixed-length reaction vector, one barrier out.</small></summary>
+          <div class="si-b">
+        <p>Each reaction is two graphs, reactant and product, with atom features (element, charge, hybridisation, neighbours, ring membership) and bond features (order, conjugation, ring, stereochemistry). Stacked EGAT layers update both atom and bond fingerprints; the difference between product and reactant fingerprints is pooled into one fixed-length reaction vector, and a small feed-forward stack makes the prediction.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>How every model was trained</b><small>Five-model ensembles, with matching Chemprop models.</small></summary>
+          <div class="si-b">
+        <p>Every variant was trained as a five-model ensemble (Adam, batch 50, learning-rate warm-up then exponential decay, early stopping), alongside matching Chemprop D-MPNN models using the hyperparameters Heid and co-workers published.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table 1</i><b>What each atom carries</b><small>EGAT adds the distance to the nearest reacting atom.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table 1.</b> Atom features.</caption><thead><tr><th scope="col">Feature</th><th scope="col">Chemprop</th><th scope="col">EGAT</th></tr></thead><tbody><tr><td>Atom type</td><td>100 one-hot</td><td>Integer</td></tr><tr><td>Number of bonds</td><td>6 one-hot</td><td>–</td></tr><tr><td>Charge</td><td>5 one-hot</td><td>Integer</td></tr><tr><td>Neighbouring H</td><td>5 one-hot</td><td>Integer</td></tr><tr><td>Neighbouring C, N, O</td><td>–</td><td>Integer each</td></tr><tr><td>Distance to nearest reacting atom</td><td>–</td><td>Integer</td></tr><tr><td>Hybridisation</td><td>5 one-hot</td><td>4 one-hot (s, sp, sp², sp³)</td></tr><tr><td>Aromaticity</td><td>One-hot</td><td>One-hot</td></tr><tr><td>Atomic mass</td><td>Mass / 100</td><td>Float</td></tr><tr><td>Chirality</td><td>4 one-hot</td><td>3 one-hot</td></tr><tr><td>Ring atom</td><td>–</td><td>One-hot</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table 2</i><b>What each bond carries</b><small>EGAT marks every bond as broken, formed, changed or unchanged.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table 2.</b> Bond features.</caption><thead><tr><th scope="col">Feature</th><th scope="col">Chemprop</th><th scope="col">EGAT</th></tr></thead><tbody><tr><td>Bond type</td><td>4 one-hot</td><td>5 one-hot (four orders, plus aromatic)</td></tr><tr><td>Conjugated</td><td>One-hot</td><td>One-hot</td></tr><tr><td>In ring</td><td>One-hot</td><td>One-hot</td></tr><tr><td>Stereochemistry</td><td>4 one-hot</td><td>3 one-hot</td></tr><tr><td>Bond change</td><td>–</td><td>4 one-hot (broken, formed, order changed, unchanged)</td></tr><tr><td>Change in bond order</td><td>–</td><td>One-hot</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table S1</i><b>Chemprop settings</b><small>The optimized values of Heid and Green.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table S1.</b> Chemprop hyperparameters.</caption><thead><tr><th scope="col">Hyperparameter</th><th scope="col">Value</th></tr></thead><tbody><tr><td>MPNN layers</td><td>6</td></tr><tr><td>Nodes per layer</td><td>1800</td></tr><tr><td>Dropout</td><td>0.05</td></tr><tr><td>FFNN layers</td><td>2</td></tr><tr><td>Warm-up function</td><td>Linear</td></tr><tr><td>Warm-up epochs</td><td>10</td></tr><tr><td>Initial learning rate</td><td>0.0001</td></tr><tr><td>Maximum learning rate</td><td>0.001</td></tr><tr><td>Learning-rate function</td><td>Exponential</td></tr><tr><td>Final learning rate</td><td>0.001</td></tr><tr><td>Activation function</td><td>ReLU</td></tr><tr><td>Total epochs</td><td>100</td></tr><tr><td>Batch size</td><td>32</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table S2</i><b>EGAT settings</b><small>Four layers, four heads, 128 nodes per head.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table S2.</b> EGAT hyperparameters.</caption><thead><tr><th scope="col">Hyperparameter</th><th scope="col">Value</th></tr></thead><tbody><tr><td>EGAT layers</td><td>4</td></tr><tr><td>Nodes per layer</td><td>128</td></tr><tr><td>Attention heads per layer</td><td>4</td></tr><tr><td>FFNN layers</td><td>2</td></tr><tr><td>Warm-up function</td><td>Linear</td></tr><tr><td>Warm-up step size</td><td>20</td></tr><tr><td>Warm-up epochs</td><td>10</td></tr><tr><td>Initial learning rate</td><td>0.0001</td></tr><tr><td>Minimum learning rate</td><td>2 × 10⁻⁵</td></tr><tr><td>Learning-rate function</td><td>Cosine</td></tr><tr><td>Decay rate</td><td>1 × 10⁻⁴</td></tr><tr><td>Activation function</td><td>GeLU</td></tr><tr><td>Epochs with constant learning rate</td><td>100</td></tr><tr><td>Total epochs</td><td>200</td></tr><tr><td>Batch size</td><td>50</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S10</i><b>How the size of EGAT was chosen</b><small>Four layers and four heads of 128 gave the lowest validation error.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s10_phone.webp" width="900" height="1957"><img src="../../assets/img/egatrxn_s10.webp" width="1800" height="937" loading="lazy" alt="Two line charts of validation error. Error is lowest at four EGAT layers and rises sharply at five; it is lowest near 512 hidden nodes and roughly doubles at 1024."></picture>
+          <figcaption><b>Fig. S10</b> · Validation error against the number of layers, with the embedding fixed at 512 (A), and against the embedding dimension, with four layers (B). Four heads throughout; mean and standard deviation of five models.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>The Chemprop baseline</b><small>Messages travel along directed bonds, so nothing is counted twice.</small></summary>
+          <div class="si-b">
+        <p>Chemprop is a directed message-passing network: messages belong to bonds rather than atoms, which prevents double counting. Reactant and product fingerprints are learned, joined, and passed to a feed-forward network. Architecture and features follow Heid and Green.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Software and hardware</b><small>Python, PyTorch, PyTorch Geometric and DGL, on NVIDIA GPUs.</small></summary>
+          <div class="si-b">
+        <p>Python 3.8.8, PyTorch, PyTorch Geometric and Deep Graph Library, tracked with Weights &amp; Biases. DGL limits training to NVIDIA GPUs. The group’s code is at <a href="https://github.com/Savoie-Research-Group/EGAT">Savoie-Research-Group/EGAT</a>.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">The model and the task</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig1_720.webp" srcset="/assets/img/egatrxn_fig1_720.webp 720w, /assets/img/egatrxn_fig1.webp 1351w" sizes="(max-width: 760px) 100vw, 540px" width="1351" height="1656" loading="lazy" alt="The graph-to-activation-energy task: reactant and product graphs, optionally the heat of reaction, mapped to an activation energy; the barrier depends on the reference state and conformer sampling." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · The task. A barrier predicted from two graphs, optionally helped by ΔH<sub>r</sub>, and why the label itself depends on which conformers were sampled.</figcaption>
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Accuracy</p>
+        <div class="fx-c">
+          <h2>How accurate is it, and would more data help?</h2>
+          <p><b>Learning curves</b> from 10k to 100k training reactions, to see whether more data would still help.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig3_phone.webp" width="900" height="3085"><img src="../../assets/img/egatrxn_fig3.webp" width="1600" height="599" loading="lazy" alt="Three panels: test MAE of each EGAT and Chemprop variant, about 4 kcal/mol; learning curves flattening beyond 75k reactions; a parity plot of the best model with a visible tail of outliers."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Accuracy on held-out RGD1 reactions, learning curves, and the parity plot for G → BEP.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig2_720.webp" srcset="/assets/img/egatrxn_fig2_720.webp 720w, /assets/img/egatrxn_fig2.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="845" loading="lazy" alt="EGAT architecture: stacks of edge-featured attention layers produce node and edge fingerprints for reactant and product; their differences are pooled into a reaction fingerprint that feeds the predictor." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · The architecture. Atom and bond fingerprints for reactant and product, differenced and pooled into one reaction fingerprint.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Every model lands at about 4 kcal/mol</h3>
+          <p>All four EGAT heads reach a test MAE of about 4 kcal/mol with negligible bias. The graph-only model is the weakest, but only by about 0.5 kcal/mol against the best (G → BEP), and the spread across each ensemble is of the same size. The best EGAT model edges the best Chemprop model, by too little to call. Median errors are 2–3 kcal/mol, so the mean is being pulled up by a tail.</p>
+          <p>The learning curves say the ceiling is not a lack of data. Going from 10k to 40k reactions cuts error from about 8 to 5.5 kcal/mol, but 75k to 100k buys less than 1 kcal/mol, and extrapolating to a million reactions predicts only about 0.1 kcal/mol more.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S1</i><b>Is any model biased?</b><small>No. Mean signed errors sit close to zero for all seven models.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s1_phone.webp" width="900" height="2946"><img src="../../assets/img/egatrxn_s1.webp" width="1800" height="643" loading="lazy" alt="Three panels for four EGAT and three Chemprop models: mean signed errors near zero; absolute and signed error box plots with narrow boxes and long outlier tails."></picture>
+          <figcaption><b>Fig. S1</b> · Mean signed error with the ensemble’s standard deviation (A), and box plots of absolute (B) and signed (C) error on the test set. Dots lie beyond 1.5 times the interquartile range.</figcaption>
         </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S2</i><b>The same errors as percentages</b><small>About 10% absolute error, whichever model you pick.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s2_phone.webp" width="900" height="2063"><img src="../../assets/img/egatrxn_s2.webp" width="1768" height="975" loading="lazy" alt="Two bar charts: absolute percent error of 9 to 10 percent and signed percent error of 3 to 4 percent across seven models."></picture>
+          <figcaption><b>Fig. S2</b> · Mean absolute (A) and mean signed (B) percent error on the test set.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S3</i><b>Which test reactions are harder?</b><small>From 3.40 kcal/mol for R2P2 to 4.75 for R1P1.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s3_phone.webp" width="900" height="3351"><img src="../../assets/img/egatrxn_s3.webp" width="1800" height="1577" loading="lazy" alt="Parity plots and violin plots of test error by reaction class. MAE: b2f2 4.0, b3f3 3.47, b1f1 3.84, R1P1 4.75, R2P2 3.4, R2P1 3.54 kcal/mol."></picture>
+          <figcaption><b>Fig. S3</b> · Test reactions predicted by G → BEP, split by bonds broken and formed (A, C) and by number of reactants and products (B, D).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S4</i><b>And in training?</b><small>Lower, 1.93 to 2.87 kcal/mol, with the same tail.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s4_phone.webp" width="900" height="3270"><img src="../../assets/img/egatrxn_s4.webp" width="1800" height="1578" loading="lazy" alt="Parity plots and violin plots of training error by reaction class. MAE: b2f2 2.67, b3f3 2.09, b1f1 1.93, R1P1 2.87, R2P2 2.41, R2P1 2.31 kcal/mol."></picture>
+          <figcaption><b>Fig. S4</b> · Training reactions predicted by G → BEP, split by bonds broken and formed (A, D) and by number of reactants and products (B, C).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S5</i><b>How the EGAT models learn</b><small>Validation error flattens while training error keeps falling.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s5_phone.webp" width="900" height="2149"><img src="../../assets/img/egatrxn_s5.webp" width="1800" height="1033" loading="lazy" alt="Four learning-curve panels: training error falls throughout, validation error levels off at roughly 4.5 kcal/mol."></picture>
+          <figcaption><b>Fig. S5</b> · Learning curves for G → BEP (A), G, ΔH<sub>r</sub> → E<sub>a</sub> (B), G → E<sub>a</sub> (C) and G → ΔH<sub>r</sub>, E<sub>a</sub> (D). Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S6</i><b>How the Chemprop models learn</b><small>They level off early in training.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s6_phone.webp" width="900" height="1541"><img src="../../assets/img/egatrxn_s6.webp" width="1800" height="996" loading="lazy" alt="Three learning-curve panels: Chemprop validation error drops quickly, then stays flat near 4.5 kcal/mol."></picture>
+          <figcaption><b>Fig. S6</b> · Learning curves for G → ΔH<sub>r</sub>, E<sub>a</sub> (A), G → E<sub>a</sub> (B) and G, ΔH<sub>r</sub> → E<sub>a</sub> (C). Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">1 · Every model lands at about 4 kcal/mol</h3>
-        <p style="margin: 0 0 16px">All four EGAT heads reach a test MAE of about 4 kcal/mol with negligible bias. The graph-only model is the weakest, but only by about 0.5 kcal/mol against the best (G → BEP), and the spread across each ensemble is of the same size. The best EGAT model edges the best Chemprop model, by too little to call. Median errors are 2–3 kcal/mol, so the mean is being pulled up by a tail.</p>
-        <p style="margin: 0 0 16px">The learning curves say the ceiling is not a lack of data. Going from 10k to 40k reactions cuts error from about 8 to 5.5 kcal/mol, but 75k to 100k buys less than 1 kcal/mol, and extrapolating to a million reactions predicts only about 0.1 kcal/mol more.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">2 · The tail is the dataset, not the model</h3>
-        <p style="margin: 0 0 16px">There are 796 test reactions (about 7%) with errors above 10.2 kcal/mol, three robust standard deviations; normal statistics would predict about 14. Different architectures fail on the same reactions. The outlier audit explains why:</p>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px">Re-sampling conformers lowered the barrier by about 2.5 kcal/mol on average for the best-predicted reactions and about 6.5 kcal/mol for the worst, by up to 30 kcal/mol. The model was often right and the label too high.</li><li style="margin: 0 0 10px">73% of the 100 worst predictions were <b>unintended</b>: the saddle point connects a different reactant or product from the one labelled. Among the 100 best it was 1%. In the 1,000 worst training reactions it was 63.8%.</li><li style="margin: 0 0 10px">Dropping the three-sigma outliers improves every model by 1–2 kcal/mol.</li></ul>
-        <p style="margin: 0 0 16px">Together these put RGD1’s irreducible error for this task at roughly 1–2 kcal/mol from imperfect filtering of unintended transition states plus 2–3 kcal/mol from incomplete conformer sampling: about the 4 kcal/mol every model reaches.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">3 · None of them transfer</h3>
-        <p style="margin: 0 0 16px">Trained on one slice of reaction space and tested on another, every model fails. The drop for unseen reaction classes is far larger than the smaller training set explains, and often worse than predicting the training mean. That held whether the slice was bond-change type, molecularity or size, reactions we expected to share mechanisms. ΔH<sub>r</sub> helped only marginally, the BEP head did not rescue transfer, Chemprop did better than EGAT out of distribution except on larger reactants, and neither was reliable. Out-of-distribution validation error barely moves during training, and pre-training on one class then fine-tuning on another forgets the first class within one epoch.</p>
+    <section class="fx" id="fig-4">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 4 · The outliers</p>
+        <div class="fx-c">
+          <h2>Where do the worst errors come from?</h2>
+          <p><b>An outlier audit.</b> For the 100 best- and 100 worst-predicted test reactions we reran the transition-state search with 10 conformers instead of 3, and ran DFT-level intrinsic reaction coordinate (IRC) calculations to check that each transition state really connects the labelled reactant and product.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig4_phone.webp" width="900" height="2828"><img src="../../assets/img/egatrxn_fig4.webp" width="1600" height="545" loading="lazy" alt="Outlier analysis: worst predictions are shared across models; extra conformer sampling lowers barriers more for the worst reactions; IRC shows 73% of the worst 100 are unintended reactions."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · Where the outliers come from: shared failures, under-sampled conformers and unintended transition states.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>The tail is the dataset, not the model</h3>
+          <p>There are 796 test reactions (about 7%) with errors above 10.2 kcal/mol, three robust standard deviations; normal statistics would predict about 14. Different architectures fail on the same reactions. The outlier audit explains why:</p>
+          <ul><li>Re-sampling conformers lowered the barrier by about 2.5 kcal/mol on average for the best-predicted reactions and about 6.5 kcal/mol for the worst, by up to 30 kcal/mol. The model was often right and the label too high.</li><li>73% of the 100 worst predictions were <b>unintended</b>: the saddle point connects a different reactant or product from the one labelled. Among the 100 best it was 1%. In the 1,000 worst training reactions it was 63.8%.</li><li>Dropping the three-sigma outliers improves every model by 1–2 kcal/mol.</li></ul>
+          <p>Together these put RGD1’s irreducible error for this task at roughly 1–2 kcal/mol from imperfect filtering of unintended transition states plus 2–3 kcal/mol from incomplete conformer sampling: about the 4 kcal/mol every model reaches.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S7</i><b>Does it hold for the training set?</b><small>Yes: 63.8% of the 1,000 worst training reactions were unintended.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f fx-n">
+          <img src="../../assets/img/egatrxn_s7.webp" width="384" height="864" loading="lazy" alt="Bar chart: 63.8 percent unintended, the rest intended.">
+          <figcaption><b>Fig. S7</b> · IRC check of the 1,000 worst-predicted training reactions. “Unintended” means the calculation found a different reactant or product from the one labelled.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the paper</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatrxn_fig3_720.webp" srcset="/assets/img/egatrxn_fig3_720.webp 720w, /assets/img/egatrxn_fig3.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="599" loading="lazy" alt="Three panels: test MAE of each EGAT and Chemprop variant, about 4 kcal/mol; learning curves flattening beyond 75k reactions; a parity plot of the best model with a visible tail of outliers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Accuracy on held-out RGD1 reactions, learning curves, and the parity plot for G → BEP.</figcaption>
+    <section class="fx" id="fig-5">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 5 · Transfer</p>
+        <div class="fx-c">
+          <h2>Does it carry over to new reactions?</h2>
+          <p><b>Transfer case studies.</b> Train on one slice of RGD1 and test on the rest, slicing by bonds broken and formed (b2f2 against everything else), by molecularity (R1P1, R2P2) and by size (3–7 against 8–10 heavy atoms). Then pre-train on one slice and fine-tune on another.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 900px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig5_phone.webp" width="900" height="3507"><img src="../../assets/img/egatrxn_fig5.webp" width="1600" height="1587" loading="lazy" alt="Transfer case studies: in-distribution versus out-of-distribution error when training on reaction subsets, and validation learning curves where out-of-distribution error barely falls."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · Transfer. Models trained on one class of reactions and tested on others.</figcaption>
         </figure>
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatrxn_fig4_720.webp" srcset="/assets/img/egatrxn_fig4_720.webp 720w, /assets/img/egatrxn_fig4.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="545" loading="lazy" alt="Outlier analysis: worst predictions are shared across models; extra conformer sampling lowers barriers more for the worst reactions; IRC shows 73% of the worst 100 are unintended reactions." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · Where the outliers come from: shared failures, under-sampled conformers and unintended transition states.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>None of them transfer</h3>
+          <p>Trained on one slice of reaction space and tested on another, every model fails. The drop for unseen reaction classes is far larger than the smaller training set explains, and often worse than predicting the training mean.</p>
+          <p>That held whether the slice was bond-change type, molecularity or size, reactions we expected to share mechanisms. ΔH<sub>r</sub> helped only marginally, the BEP head did not rescue transfer, Chemprop did better than EGAT out of distribution except on larger reactants, and neither was reliable.</p>
+          <p>Out-of-distribution validation error barely moves during training, and pre-training on one class then fine-tuning on another forgets the first class within one epoch.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S8</i><b>Does another architecture transfer better?</b><small>No. Knowing ΔH<sub>r</sub> helps only a little.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_s8.webp" width="1602" height="1080" loading="lazy" alt="Range plot of within- and out-of-distribution error for five models across five training classes: within-distribution error is about 4 to 6 kcal/mol, out-of-distribution error is several times higher.">
+          <figcaption><b>Fig. S8</b> · Each model trained on one class of reactions, then tested on that class and on everything else. The dashed lines mark a model trained on all the data and one that always predicts the training mean.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig5_720.webp" srcset="/assets/img/egatrxn_fig5_720.webp 720w, /assets/img/egatrxn_fig5.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1587" loading="lazy" alt="Transfer case studies: in-distribution versus out-of-distribution error when training on reaction subsets, and validation learning curves where out-of-distribution error barely falls." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · Transfer. Models trained on one class of reactions and tested on others.</figcaption>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S9</i><b>Does retraining on the missing class fix it?</b><small>No. The model forgets its first class within one epoch.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s9_phone.webp" width="900" height="2628"><img src="../../assets/img/egatrxn_s9.webp" width="1800" height="570" loading="lazy" alt="Three learning-curve panels: error on the retrained class falls, while error on the original class jumps at once and stays high."></picture>
+          <figcaption><b>Fig. S9</b> · Models pre-trained on one class, then retrained on another: small then large molecules (A), b2f2 then the rest (B), R2P2 then the rest (C). Dashed lines are the class it was pre-trained on.</figcaption>
         </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -194,8 +450,10 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–5 and Tables 1–2: Vadaddi, Zhao and Savoie, <a href="https://chemrxiv.org/engage/chemrxiv/article-details/65410dc248dad23120c6e954">ChemRxiv preprint</a>. Supporting figures and tables: Appendix A of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025. Both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones and tables reset for the web.</p>
+
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
-  <aside class="fld-band" data-reveal=""><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |ψ|²; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
+  <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
 
   <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
@@ -277,66 +535,279 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Data</h3>
-        <p style="margin: 0 0 16px">RGD1 transition states were found by graph enumeration of reactions from PubChem reactants, double-ended searches at GFN2-xTB, then refinement at B3LYP-D3/TZVP. Before training I removed reactions that differed only by tautomer (to stop leakage between splits) and kept the lowest-barrier transition state for each reaction, leaving 135,455 distinct reactions. These were split 80/10/10 at random, with one direction of each reaction only.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Model</h3>
-        <p style="margin: 0 0 16px">Each reaction is two graphs, reactant and product, with atom features (element, charge, hybridisation, neighbours, ring membership) and bond features (order, conjugation, ring, stereochemistry). Stacked EGAT layers update both atom and bond fingerprints; the difference between product and reactant fingerprints is pooled into one fixed-length reaction vector, and a small feed-forward stack makes the prediction. Four heads share that encoder:</p>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>G → E<sub>a</sub></b>: graphs only.</li><li style="margin: 0 0 10px"><b>G, ΔH<sub>r</sub> → E<sub>a</sub></b>: the reaction enthalpy as an extra input.</li><li style="margin: 0 0 10px"><b>G → BEP</b>: the network predicts the slope and intercept of a Bell–Evans–Polanyi line, and E<sub>a</sub> = αΔH<sub>r</sub> + β. The hope was that a physics-shaped output would transfer better.</li><li style="margin: 0 0 10px"><b>G → ΔH<sub>r</sub>, E<sub>a</sub></b>: multi-task, predicting both (loss weighted 0.8/0.2 towards E<sub>a</sub>), so ΔH<sub>r</sub> is needed only during training.</li></ul>
-        <p style="margin: 0 0 16px">Every variant was trained as a five-model ensemble (Adam, batch 50, learning-rate warm-up then exponential decay, early stopping), alongside matching Chemprop D-MPNN models using the hyperparameters Heid and co-workers published.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Experiments beyond the test score</h3>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Learning curves</b> from 10k to 100k training reactions, to see whether more data would still help.</li><li style="margin: 0 0 10px"><b>An outlier audit.</b> For the 100 best- and 100 worst-predicted test reactions we reran the transition-state search with 10 conformers instead of 3, and ran DFT-level intrinsic reaction coordinate (IRC) calculations to check that each transition state really connects the labelled reactant and product.</li><li style="margin: 0 0 10px"><b>Transfer case studies.</b> Train on one slice of RGD1 and test on the rest, slicing by bonds broken and formed (b2f2 against everything else), by molecularity (R1P1, R2P2) and by size (3–7 against 8–10 heavy atoms). Then pre-train on one slice and fine-tune on another.</li></ul>
+    <nav aria-label="The paper, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The paper, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>The task</b></a><a href="#fig-2"><span>Fig. 2</span><b>The model</b></a><a href="#fig-3"><span>Fig. 3</span><b>The accuracy</b></a><a href="#fig-4"><span>Fig. 4</span><b>The outliers</b></a><a href="#fig-5"><span>Fig. 5</span><b>The transfer test</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · The task</p>
+        <div class="fx-c">
+          <h2>What is being predicted, and what can’t a graph see?</h2>
+          <p>One number, the barrier, from two drawings: the reactant and the product.</p>
+        </div>
+      </div>
+      <div class="fx-2">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_fig1.webp" srcset="/assets/img/egatrxn_fig1_720.webp 720w, /assets/img/egatrxn_fig1.webp 1351w" sizes="(max-width: 760px) 100vw, 540px" width="1351" height="1656" loading="lazy" alt="The graph-to-activation-energy task: reactant and product graphs, optionally the heat of reaction, mapped to an activation energy; the barrier depends on the reference state and conformer sampling.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · The task. A barrier predicted from two graphs, optionally helped by ΔH<sub>r</sub>, and why the label itself depends on which conformers were sampled.</figcaption>
+        </figure>
+        <div class="fx-c" style="margin-top: 20px">
+          <h3>The label moves with the sampling</h3>
+          <p>A computed barrier depends on the reference state and on which conformers were tried. A graph shows neither, so some error is built into the task.</p>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b><span>Data</span></b><small>135,455 distinct RGD1 reactions, split 80/10/10 at random.</small></summary>
+          <div class="si-b">
+        <p>RGD1 transition states were found by graph enumeration of reactions from PubChem reactants, double-ended searches at GFN2-xTB, then refinement at B3LYP-D3/TZVP. Before training I removed reactions that differed only by tautomer (to stop leakage between splits) and kept the lowest-barrier transition state for each reaction, leaving 135,455 distinct reactions. These were split 80/10/10 at random, with one direction of each reaction only.</p>
+          </div>
+        </details>
+      </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · The model</p>
+        <div class="fx-c">
+          <h2>How does EGAT read a reaction?</h2>
+          <p>Atom and bond features go in together. What changes between reactant and product becomes the fingerprint.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_fig2.webp" srcset="/assets/img/egatrxn_fig2_720.webp 720w, /assets/img/egatrxn_fig2.webp 1600w" sizes="(max-width: 1180px) 100vw, 1116px" width="1600" height="845" loading="lazy" alt="EGAT architecture: stacks of edge-featured attention layers produce node and edge fingerprints for reactant and product; their differences are pooled into a reaction fingerprint that feeds the predictor.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · The architecture. Atom and bond fingerprints for reactant and product, differenced and pooled into one reaction fingerprint.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Four heads share that encoder</h3>
+          <ul><li><b>G → E<sub>a</sub></b>: graphs only.</li><li><b>G, ΔH<sub>r</sub> → E<sub>a</sub></b>: the reaction enthalpy as an extra input.</li><li><b>G → BEP</b>: the network predicts the slope and intercept of a Bell–Evans–Polanyi line, and E<sub>a</sub> = αΔH<sub>r</sub> + β. The hope was that a physics-shaped output would transfer better.</li><li><b>G → ΔH<sub>r</sub>, E<sub>a</sub></b>: multi-task, predicting both (loss weighted 0.8/0.2 towards E<sub>a</sub>), so ΔH<sub>r</sub> is needed only during training.</li></ul>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods and supporting information</p>
+        <details>
+          <summary><i>Method</i><b>The model, step by step</b><small>Two graphs in, one fixed-length reaction vector, one barrier out.</small></summary>
+          <div class="si-b">
+        <p>Each reaction is two graphs, reactant and product, with atom features (element, charge, hybridisation, neighbours, ring membership) and bond features (order, conjugation, ring, stereochemistry). Stacked EGAT layers update both atom and bond fingerprints; the difference between product and reactant fingerprints is pooled into one fixed-length reaction vector, and a small feed-forward stack makes the prediction.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>How every model was trained</b><small>Five-model ensembles, with matching Chemprop models.</small></summary>
+          <div class="si-b">
+        <p>Every variant was trained as a five-model ensemble (Adam, batch 50, learning-rate warm-up then exponential decay, early stopping), alongside matching Chemprop D-MPNN models using the hyperparameters Heid and co-workers published.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table 1</i><b>What each atom carries</b><small>EGAT adds the distance to the nearest reacting atom.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table 1.</b> Atom features.</caption><thead><tr><th scope="col">Feature</th><th scope="col">Chemprop</th><th scope="col">EGAT</th></tr></thead><tbody><tr><td>Atom type</td><td>100 one-hot</td><td>Integer</td></tr><tr><td>Number of bonds</td><td>6 one-hot</td><td>–</td></tr><tr><td>Charge</td><td>5 one-hot</td><td>Integer</td></tr><tr><td>Neighbouring H</td><td>5 one-hot</td><td>Integer</td></tr><tr><td>Neighbouring C, N, O</td><td>–</td><td>Integer each</td></tr><tr><td>Distance to nearest reacting atom</td><td>–</td><td>Integer</td></tr><tr><td>Hybridisation</td><td>5 one-hot</td><td>4 one-hot (s, sp, sp², sp³)</td></tr><tr><td>Aromaticity</td><td>One-hot</td><td>One-hot</td></tr><tr><td>Atomic mass</td><td>Mass / 100</td><td>Float</td></tr><tr><td>Chirality</td><td>4 one-hot</td><td>3 one-hot</td></tr><tr><td>Ring atom</td><td>–</td><td>One-hot</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table 2</i><b>What each bond carries</b><small>EGAT marks every bond as broken, formed, changed or unchanged.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table 2.</b> Bond features.</caption><thead><tr><th scope="col">Feature</th><th scope="col">Chemprop</th><th scope="col">EGAT</th></tr></thead><tbody><tr><td>Bond type</td><td>4 one-hot</td><td>5 one-hot (four orders, plus aromatic)</td></tr><tr><td>Conjugated</td><td>One-hot</td><td>One-hot</td></tr><tr><td>In ring</td><td>One-hot</td><td>One-hot</td></tr><tr><td>Stereochemistry</td><td>4 one-hot</td><td>3 one-hot</td></tr><tr><td>Bond change</td><td>–</td><td>4 one-hot (broken, formed, order changed, unchanged)</td></tr><tr><td>Change in bond order</td><td>–</td><td>One-hot</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table S1</i><b>Chemprop settings</b><small>The optimized values of Heid and Green.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table S1.</b> Chemprop hyperparameters.</caption><thead><tr><th scope="col">Hyperparameter</th><th scope="col">Value</th></tr></thead><tbody><tr><td>MPNN layers</td><td>6</td></tr><tr><td>Nodes per layer</td><td>1800</td></tr><tr><td>Dropout</td><td>0.05</td></tr><tr><td>FFNN layers</td><td>2</td></tr><tr><td>Warm-up function</td><td>Linear</td></tr><tr><td>Warm-up epochs</td><td>10</td></tr><tr><td>Initial learning rate</td><td>0.0001</td></tr><tr><td>Maximum learning rate</td><td>0.001</td></tr><tr><td>Learning-rate function</td><td>Exponential</td></tr><tr><td>Final learning rate</td><td>0.001</td></tr><tr><td>Activation function</td><td>ReLU</td></tr><tr><td>Total epochs</td><td>100</td></tr><tr><td>Batch size</td><td>32</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Table S2</i><b>EGAT settings</b><small>Four layers, four heads, 128 nodes per head.</small></summary>
+          <div class="si-b">
+        <div class="si-t"><table><caption><b>Table S2.</b> EGAT hyperparameters.</caption><thead><tr><th scope="col">Hyperparameter</th><th scope="col">Value</th></tr></thead><tbody><tr><td>EGAT layers</td><td>4</td></tr><tr><td>Nodes per layer</td><td>128</td></tr><tr><td>Attention heads per layer</td><td>4</td></tr><tr><td>FFNN layers</td><td>2</td></tr><tr><td>Warm-up function</td><td>Linear</td></tr><tr><td>Warm-up step size</td><td>20</td></tr><tr><td>Warm-up epochs</td><td>10</td></tr><tr><td>Initial learning rate</td><td>0.0001</td></tr><tr><td>Minimum learning rate</td><td>2 × 10⁻⁵</td></tr><tr><td>Learning-rate function</td><td>Cosine</td></tr><tr><td>Decay rate</td><td>1 × 10⁻⁴</td></tr><tr><td>Activation function</td><td>GeLU</td></tr><tr><td>Epochs with constant learning rate</td><td>100</td></tr><tr><td>Total epochs</td><td>200</td></tr><tr><td>Batch size</td><td>50</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S10</i><b>How the size of EGAT was chosen</b><small>Four layers and four heads of 128 gave the lowest validation error.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s10_phone.webp" width="900" height="1957"><img src="../../assets/img/egatrxn_s10.webp" width="1800" height="937" loading="lazy" alt="Two line charts of validation error. Error is lowest at four EGAT layers and rises sharply at five; it is lowest near 512 hidden nodes and roughly doubles at 1024."></picture>
+          <figcaption><b>Fig. S10</b> · Validation error against the number of layers, with the embedding fixed at 512 (A), and against the embedding dimension, with four layers (B). Four heads throughout; mean and standard deviation of five models.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>The Chemprop baseline</b><small>Messages travel along directed bonds, so nothing is counted twice.</small></summary>
+          <div class="si-b">
+        <p>Chemprop is a directed message-passing network: messages belong to bonds rather than atoms, which prevents double counting. Reactant and product fingerprints are learned, joined, and passed to a feed-forward network. Architecture and features follow Heid and Green.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Software and hardware</b><small>Python, PyTorch, PyTorch Geometric and DGL, on NVIDIA GPUs.</small></summary>
+          <div class="si-b">
+        <p>Python 3.8.8, PyTorch, PyTorch Geometric and Deep Graph Library, tracked with Weights &amp; Biases. DGL limits training to NVIDIA GPUs. The group’s code is at <a href="https://github.com/Savoie-Research-Group/EGAT">Savoie-Research-Group/EGAT</a>.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">The model and the task</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig1_720.webp" srcset="/assets/img/egatrxn_fig1_720.webp 720w, /assets/img/egatrxn_fig1.webp 1351w" sizes="(max-width: 760px) 100vw, 540px" width="1351" height="1656" loading="lazy" alt="The graph-to-activation-energy task: reactant and product graphs, optionally the heat of reaction, mapped to an activation energy; the barrier depends on the reference state and conformer sampling." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · The task. A barrier predicted from two graphs, optionally helped by ΔH<sub>r</sub>, and why the label itself depends on which conformers were sampled.</figcaption>
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Accuracy</p>
+        <div class="fx-c">
+          <h2>How accurate is it, and would more data help?</h2>
+          <p><b>Learning curves</b> from 10k to 100k training reactions, to see whether more data would still help.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig3_phone.webp" width="900" height="3085"><img src="../../assets/img/egatrxn_fig3.webp" width="1600" height="599" loading="lazy" alt="Three panels: test MAE of each EGAT and Chemprop variant, about 4 kcal/mol; learning curves flattening beyond 75k reactions; a parity plot of the best model with a visible tail of outliers."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Accuracy on held-out RGD1 reactions, learning curves, and the parity plot for G → BEP.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig2_720.webp" srcset="/assets/img/egatrxn_fig2_720.webp 720w, /assets/img/egatrxn_fig2.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="845" loading="lazy" alt="EGAT architecture: stacks of edge-featured attention layers produce node and edge fingerprints for reactant and product; their differences are pooled into a reaction fingerprint that feeds the predictor." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · The architecture. Atom and bond fingerprints for reactant and product, differenced and pooled into one reaction fingerprint.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Every model lands at about 4 kcal/mol</h3>
+          <p>All four EGAT heads reach a test MAE of about 4 kcal/mol with negligible bias. The graph-only model is the weakest, but only by about 0.5 kcal/mol against the best (G → BEP), and the spread across each ensemble is of the same size. The best EGAT model edges the best Chemprop model, by too little to call. Median errors are 2–3 kcal/mol, so the mean is being pulled up by a tail.</p>
+          <p>The learning curves say the ceiling is not a lack of data. Going from 10k to 40k reactions cuts error from about 8 to 5.5 kcal/mol, but 75k to 100k buys less than 1 kcal/mol, and extrapolating to a million reactions predicts only about 0.1 kcal/mol more.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S1</i><b>Is any model biased?</b><small>No. Mean signed errors sit close to zero for all seven models.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s1_phone.webp" width="900" height="2946"><img src="../../assets/img/egatrxn_s1.webp" width="1800" height="643" loading="lazy" alt="Three panels for four EGAT and three Chemprop models: mean signed errors near zero; absolute and signed error box plots with narrow boxes and long outlier tails."></picture>
+          <figcaption><b>Fig. S1</b> · Mean signed error with the ensemble’s standard deviation (A), and box plots of absolute (B) and signed (C) error on the test set. Dots lie beyond 1.5 times the interquartile range.</figcaption>
         </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S2</i><b>The same errors as percentages</b><small>About 10% absolute error, whichever model you pick.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s2_phone.webp" width="900" height="2063"><img src="../../assets/img/egatrxn_s2.webp" width="1768" height="975" loading="lazy" alt="Two bar charts: absolute percent error of 9 to 10 percent and signed percent error of 3 to 4 percent across seven models."></picture>
+          <figcaption><b>Fig. S2</b> · Mean absolute (A) and mean signed (B) percent error on the test set.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S3</i><b>Which test reactions are harder?</b><small>From 3.40 kcal/mol for R2P2 to 4.75 for R1P1.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s3_phone.webp" width="900" height="3351"><img src="../../assets/img/egatrxn_s3.webp" width="1800" height="1577" loading="lazy" alt="Parity plots and violin plots of test error by reaction class. MAE: b2f2 4.0, b3f3 3.47, b1f1 3.84, R1P1 4.75, R2P2 3.4, R2P1 3.54 kcal/mol."></picture>
+          <figcaption><b>Fig. S3</b> · Test reactions predicted by G → BEP, split by bonds broken and formed (A, C) and by number of reactants and products (B, D).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S4</i><b>And in training?</b><small>Lower, 1.93 to 2.87 kcal/mol, with the same tail.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s4_phone.webp" width="900" height="3270"><img src="../../assets/img/egatrxn_s4.webp" width="1800" height="1578" loading="lazy" alt="Parity plots and violin plots of training error by reaction class. MAE: b2f2 2.67, b3f3 2.09, b1f1 1.93, R1P1 2.87, R2P2 2.41, R2P1 2.31 kcal/mol."></picture>
+          <figcaption><b>Fig. S4</b> · Training reactions predicted by G → BEP, split by bonds broken and formed (A, D) and by number of reactants and products (B, C).</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S5</i><b>How the EGAT models learn</b><small>Validation error flattens while training error keeps falling.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s5_phone.webp" width="900" height="2149"><img src="../../assets/img/egatrxn_s5.webp" width="1800" height="1033" loading="lazy" alt="Four learning-curve panels: training error falls throughout, validation error levels off at roughly 4.5 kcal/mol."></picture>
+          <figcaption><b>Fig. S5</b> · Learning curves for G → BEP (A), G, ΔH<sub>r</sub> → E<sub>a</sub> (B), G → E<sub>a</sub> (C) and G → ΔH<sub>r</sub>, E<sub>a</sub> (D). Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S6</i><b>How the Chemprop models learn</b><small>They level off early in training.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s6_phone.webp" width="900" height="1541"><img src="../../assets/img/egatrxn_s6.webp" width="1800" height="996" loading="lazy" alt="Three learning-curve panels: Chemprop validation error drops quickly, then stays flat near 4.5 kcal/mol."></picture>
+          <figcaption><b>Fig. S6</b> · Learning curves for G → ΔH<sub>r</sub>, E<sub>a</sub> (A), G → E<sub>a</sub> (B) and G, ΔH<sub>r</sub> → E<sub>a</sub> (C). Lines are the ensemble mean, shading its standard deviation.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">1 · Every model lands at about 4 kcal/mol</h3>
-        <p style="margin: 0 0 16px">All four EGAT heads reach a test MAE of about 4 kcal/mol with negligible bias. The graph-only model is the weakest, but only by about 0.5 kcal/mol against the best (G → BEP), and the spread across each ensemble is of the same size. The best EGAT model edges the best Chemprop model, by too little to call. Median errors are 2–3 kcal/mol, so the mean is being pulled up by a tail.</p>
-        <p style="margin: 0 0 16px">The learning curves say the ceiling is not a lack of data. Going from 10k to 40k reactions cuts error from about 8 to 5.5 kcal/mol, but 75k to 100k buys less than 1 kcal/mol, and extrapolating to a million reactions predicts only about 0.1 kcal/mol more.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">2 · The tail is the dataset, not the model</h3>
-        <p style="margin: 0 0 16px">There are 796 test reactions (about 7%) with errors above 10.2 kcal/mol, three robust standard deviations; normal statistics would predict about 14. Different architectures fail on the same reactions. The outlier audit explains why:</p>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px">Re-sampling conformers lowered the barrier by about 2.5 kcal/mol on average for the best-predicted reactions and about 6.5 kcal/mol for the worst, by up to 30 kcal/mol. The model was often right and the label too high.</li><li style="margin: 0 0 10px">73% of the 100 worst predictions were <b>unintended</b>: the saddle point connects a different reactant or product from the one labelled. Among the 100 best it was 1%. In the 1,000 worst training reactions it was 63.8%.</li><li style="margin: 0 0 10px">Dropping the three-sigma outliers improves every model by 1–2 kcal/mol.</li></ul>
-        <p style="margin: 0 0 16px">Together these put RGD1’s irreducible error for this task at roughly 1–2 kcal/mol from imperfect filtering of unintended transition states plus 2–3 kcal/mol from incomplete conformer sampling: about the 4 kcal/mol every model reaches.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">3 · None of them transfer</h3>
-        <p style="margin: 0 0 16px">Trained on one slice of reaction space and tested on another, every model fails. The drop for unseen reaction classes is far larger than the smaller training set explains, and often worse than predicting the training mean. That held whether the slice was bond-change type, molecularity or size, reactions we expected to share mechanisms. ΔH<sub>r</sub> helped only marginally, the BEP head did not rescue transfer, Chemprop did better than EGAT out of distribution except on larger reactants, and neither was reliable. Out-of-distribution validation error barely moves during training, and pre-training on one class then fine-tuning on another forgets the first class within one epoch.</p>
+    <section class="fx" id="fig-4">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 4 · The outliers</p>
+        <div class="fx-c">
+          <h2>Where do the worst errors come from?</h2>
+          <p><b>An outlier audit.</b> For the 100 best- and 100 worst-predicted test reactions we reran the transition-state search with 10 conformers instead of 3, and ran DFT-level intrinsic reaction coordinate (IRC) calculations to check that each transition state really connects the labelled reactant and product.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig4_phone.webp" width="900" height="2828"><img src="../../assets/img/egatrxn_fig4.webp" width="1600" height="545" loading="lazy" alt="Outlier analysis: worst predictions are shared across models; extra conformer sampling lowers barriers more for the worst reactions; IRC shows 73% of the worst 100 are unintended reactions."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · Where the outliers come from: shared failures, under-sampled conformers and unintended transition states.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>The tail is the dataset, not the model</h3>
+          <p>There are 796 test reactions (about 7%) with errors above 10.2 kcal/mol, three robust standard deviations; normal statistics would predict about 14. Different architectures fail on the same reactions. The outlier audit explains why:</p>
+          <ul><li>Re-sampling conformers lowered the barrier by about 2.5 kcal/mol on average for the best-predicted reactions and about 6.5 kcal/mol for the worst, by up to 30 kcal/mol. The model was often right and the label too high.</li><li>73% of the 100 worst predictions were <b>unintended</b>: the saddle point connects a different reactant or product from the one labelled. Among the 100 best it was 1%. In the 1,000 worst training reactions it was 63.8%.</li><li>Dropping the three-sigma outliers improves every model by 1–2 kcal/mol.</li></ul>
+          <p>Together these put RGD1’s irreducible error for this task at roughly 1–2 kcal/mol from imperfect filtering of unintended transition states plus 2–3 kcal/mol from incomplete conformer sampling: about the 4 kcal/mol every model reaches.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S7</i><b>Does it hold for the training set?</b><small>Yes: 63.8% of the 1,000 worst training reactions were unintended.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f fx-n">
+          <img src="../../assets/img/egatrxn_s7.webp" width="384" height="864" loading="lazy" alt="Bar chart: 63.8 percent unintended, the rest intended.">
+          <figcaption><b>Fig. S7</b> · IRC check of the 1,000 worst-predicted training reactions. “Unintended” means the calculation found a different reactant or product from the one labelled.</figcaption>
+        </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the paper</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatrxn_fig3_720.webp" srcset="/assets/img/egatrxn_fig3_720.webp 720w, /assets/img/egatrxn_fig3.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="599" loading="lazy" alt="Three panels: test MAE of each EGAT and Chemprop variant, about 4 kcal/mol; learning curves flattening beyond 75k reactions; a parity plot of the best model with a visible tail of outliers." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Accuracy on held-out RGD1 reactions, learning curves, and the parity plot for G → BEP.</figcaption>
+    <section class="fx" id="fig-5">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 5 · Transfer</p>
+        <div class="fx-c">
+          <h2>Does it carry over to new reactions?</h2>
+          <p><b>Transfer case studies.</b> Train on one slice of RGD1 and test on the rest, slicing by bonds broken and formed (b2f2 against everything else), by molecularity (R1P1, R2P2) and by size (3–7 against 8–10 heavy atoms). Then pre-train on one slice and fine-tune on another.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 900px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_fig5_phone.webp" width="900" height="3507"><img src="../../assets/img/egatrxn_fig5.webp" width="1600" height="1587" loading="lazy" alt="Transfer case studies: in-distribution versus out-of-distribution error when training on reaction subsets, and validation learning curves where out-of-distribution error barely falls."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · Transfer. Models trained on one class of reactions and tested on others.</figcaption>
         </figure>
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatrxn_fig4_720.webp" srcset="/assets/img/egatrxn_fig4_720.webp 720w, /assets/img/egatrxn_fig4.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="545" loading="lazy" alt="Outlier analysis: worst predictions are shared across models; extra conformer sampling lowers barriers more for the worst reactions; IRC shows 73% of the worst 100 are unintended reactions." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 4</b> · Where the outliers come from: shared failures, under-sampled conformers and unintended transition states.</figcaption>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>None of them transfer</h3>
+          <p>Trained on one slice of reaction space and tested on another, every model fails. The drop for unseen reaction classes is far larger than the smaller training set explains, and often worse than predicting the training mean.</p>
+          <p>That held whether the slice was bond-change type, molecularity or size, reactions we expected to share mechanisms. ΔH<sub>r</sub> helped only marginally, the BEP head did not rescue transfer, Chemprop did better than EGAT out of distribution except on larger reactants, and neither was reliable.</p>
+          <p>Out-of-distribution validation error barely moves during training, and pre-training on one class then fine-tuning on another forgets the first class within one epoch.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Supporting information</p>
+        <details>
+          <summary><i>Fig. S8</i><b>Does another architecture transfer better?</b><small>No. Knowing ΔH<sub>r</sub> helps only a little.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatrxn_s8.webp" width="1602" height="1080" loading="lazy" alt="Range plot of within- and out-of-distribution error for five models across five training classes: within-distribution error is about 4 to 6 kcal/mol, out-of-distribution error is several times higher.">
+          <figcaption><b>Fig. S8</b> · Each model trained on one class of reactions, then tested on that class and on everything else. The dashed lines mark a model trained on all the data and one that always predicts the training mean.</figcaption>
         </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatrxn_fig5_720.webp" srcset="/assets/img/egatrxn_fig5_720.webp 720w, /assets/img/egatrxn_fig5.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1587" loading="lazy" alt="Transfer case studies: in-distribution versus out-of-distribution error when training on reaction subsets, and validation learning curves where out-of-distribution error barely falls." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 5</b> · Transfer. Models trained on one class of reactions and tested on others.</figcaption>
+          </div>
+        </details>
+        <details>
+          <summary><i>Fig. S9</i><b>Does retraining on the missing class fix it?</b><small>No. The model forgets its first class within one epoch.</small></summary>
+          <div class="si-b">
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatrxn_s9_phone.webp" width="900" height="2628"><img src="../../assets/img/egatrxn_s9.webp" width="1800" height="570" loading="lazy" alt="Three learning-curve panels: error on the retrained class falls, while error on the original class jumps at once and stays high."></picture>
+          <figcaption><b>Fig. S9</b> · Models pre-trained on one class, then retrained on another: small then large molecules (A), b2f2 then the rest (B), R2P2 then the rest (C). Dashed lines are the class it was pre-trained on.</figcaption>
         </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -360,6 +831,8 @@ a{color:#007273}a:hover{color:#122323}
         <p style="margin: 0 0 16px">The two open problems from this paper, label noise and transfer across reaction classes, are what my current work is about. <a href="../interactiverxn/">InteractiveRxn</a> applies the RGD1-style analysis to every public reaction dataset, looks at how reaction-aware splits change the picture, and asks which barriers are additive in their reaction centres. The same architecture also went on to <a href="../egat-molecules/">molecules</a> and <a href="../egat-open-shell/">open-shell species</a>.</p>
       </div>
     </section>
+
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–5 and Tables 1–2: Vadaddi, Zhao and Savoie, <a href="https://chemrxiv.org/engage/chemrxiv/article-details/65410dc248dad23120c6e954">ChemRxiv preprint</a>. Supporting figures and tables: Appendix A of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025. Both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones and tables reset for the web.</p>
 
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
   <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
