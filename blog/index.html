@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing — Mahit Vaddadi</title>
-<meta name="description" content="Notes on reaction data, atom maps, kinetics and what &#39;similar reaction&#39; means. First posts soon.">
+<meta name="description" content="Reaction data, honestly; Exploring the Molecular World; Putting the “P” in My Ph.D. to Use. Three series, with the first posts on their way.">
 <meta name="author" content="Mahit Vaddadi">
 <link rel="canonical" href="https://saimahitvaddadi.github.io/blog/">
 <meta property="og:title" content="Writing — Mahit Vaddadi">
-<meta property="og:description" content="Notes on reaction data, atom maps, kinetics and what &#39;similar reaction&#39; means. First posts soon.">
+<meta property="og:description" content="Reaction data, honestly; Exploring the Molecular World; Putting the “P” in My Ph.D. to Use. Three series, with the first posts on their way.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saimahitvaddadi.github.io/blog/">
 <meta property="og:image" content="https://saimahitvaddadi.github.io/og.svg">
@@ -16,6 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/field.css">
+<link rel="stylesheet" href="../assets/writing-blocks.css">
 <noscript><style>header nav[data-mn]>div{display:flex!important}.mn{display:none!important}</style></noscript>
 </head>
 <body>
@@ -38,59 +39,212 @@
     </nav>
   </header>
 
-<main id="main-content" class="w-main w-overview"><div class="fld-ambient" aria-hidden="true"><img src="../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
+<main id="main-content" class="wb-main"><div class="fld-ambient" aria-hidden="true"><img src="../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
 
-  <header class="w-top">
-    <div class="w-top-text">
-      <p class="w-eyebrow"><span></span>Writing</p>
-      <h1 class="w-h1 m-rise">Reaction data, honestly</h1>
-      <p class="w-lede">What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren't, optimisers on real mechanisms, and what "similar reaction" means.</p>
-      <p class="w-sub">Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
+
+<section class="wb wb-open" data-revealed="">
+  <div class="wb-in">
+    <div class="wb-say">
+      <h1 class="wb-h1">What will I <mark>talk about?</mark></h1>
+      <p>Like many of my peers, I have lots of buzzing ideas I would love to share with the community here. I don’t get to talk about them much. Some are scientific, some are philosophical.</p>
+      <p>With all of this, I will add tags for what was written with AI assistance or not.</p>
+      
     </div>
-    <svg class="w-hero" viewBox="0 0 360 190" role="img" aria-label="Four threads, data, atom maps, kinetics and reaction space, flowing into one series">
-      <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#0072731a" stroke-width="1"/></pattern></defs>
-      <rect x="0" y="0" width="360" height="190" rx="12" fill="url(#gp)"/>
-      <g fill="none" stroke-width="2.4" stroke-linecap="round">
-        <path class="m-flow" d="M160 20 C222 20 235 95 300 95" stroke="#007273" style="animation-delay:0.0s"/>
-        <path class="m-flow" d="M160 64 C222 64 235 95 300 95" stroke="#B33A1A" style="animation-delay:0.3s"/>
-        <path class="m-flow" d="M160 108 C222 108 235 95 300 95" stroke="#915B00" style="animation-delay:0.6s"/>
-        <path class="m-flow" d="M160 152 C222 152 235 95 300 95" stroke="#122323" style="animation-delay:0.8999999999999999s"/>
-        
-      </g>
-      <g transform="translate(14 8)" color="#007273"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Data</text></g>
-      <g transform="translate(14 52)" color="#B33A1A"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Atom maps</text></g>
-      <g transform="translate(14 96)" color="#915B00"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Kinetics &amp; search</text></g>
-      <g transform="translate(14 140)" color="#122323"><svg x="0" y="0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg><text x="24" y="13" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">Reaction space</text></g>
+    <ol class="wb-index">
+      <li><a class="is-reaction-data" href="#reaction-data"><span>Reaction data, honestly</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a></li>
+      <li><a class="is-molecular-world" href="#molecular-world"><span>Exploring the Molecular World</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a></li>
+      <li><a class="is-phd" href="#phd"><span>Putting the “P” in My Ph.D. to Use</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a></li>
       
-      <path d="M300 95 c10-28 22-28 32 0" fill="none" stroke="#122323" stroke-width="1.6" class="m-draw" pathLength="1"/>
-      <circle class="m-pulse" cx="300" cy="95" r="7" fill="#F6B84D"/>
-      <text x="300" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#122323">soon</text>
-    </svg>
-  </header>
+    </ol>
+    <div class="wb-tags">
+      <p>Every post will carry one of these two tags.</p>
+      <ul>
+        <li class="wb-tag is-with"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 3c.9 5.2 2.8 7.1 8 8-5.200.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8zM19 14c.4 2.3 1.2 3.1 3.5 3.5-2.300.4-3.1 1.2-3.5 3.5-.4-2.3-1.2-3.1-3.5-3.5 2.3-.4 3.1-1.2 3.5-3.5z"/></svg>With AI assistance</li>
+        <li class="wb-tag is-without"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-5L16 4.2l3.8 3.8L9 18.8zM13.5 6.7l3.8 3.8"/></svg>Without AI assistance</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section class="w-ov" aria-labelledby="w-ov-h">
-    <h2 class="w-ov-h" id="w-ov-h">What I write about</h2>
-    <ul class="w-ov-list">
-      <li class="w-ov-card m-rise" id="t-data" style="animation-delay:0.0s;border-top-color:#007273">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#007273" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
-        <div><h3>Data</h3><p>I look at where reaction numbers come from and how much they disagree.</p></div>
-      </li>
-      <li class="w-ov-card m-rise" id="t-maps" style="animation-delay:0.08s;border-top-color:#B33A1A">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#B33A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 8.5 2.5 12 4.5v4L8.5 10.5 5 8.5z"/><path d="M12 15.5l3.5-2 3.5 2v4l-3.5 2-3.5-2z"/><path d="M9 11.5c0 3 2 4.5 4.5 4.5" stroke-dasharray="1.5 2.2"/><path d="M12.2 14.4l1.6 1.6-1.6 1.6"/></svg>
-        <div><h3>Atom maps</h3><p>I test how well tools track which atom becomes which, and what breaks when the map is wrong.</p></div>
-      </li>
-      <li class="w-ov-card m-rise" id="t-kinetics" style="animation-delay:0.16s;border-top-color:#915B00">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#915B00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5h19"/><path d="M3.5 16c3 0 4-9.5 8.5-9.5S17 14 20.5 14"/><path d="M10 4.2l2-1.8 2 1.8"/></svg>
-        <div><h3>Kinetics &amp; search</h3><p>I work through rates, optimisers and how to search a reaction network on a budget.</p></div>
-      </li>
-      <li class="w-ov-card m-rise" id="t-space" style="animation-delay:0.24s;border-top-color:#122323">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#122323" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.3"/><circle cx="9.5" cy="5" r="1.3"/><circle cx="8" cy="10" r="1.3"/><circle cx="16" cy="15" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="8" cy="7.5" r="5" stroke-dasharray="2 2"/></svg>
-        <div><h3>Reaction space</h3><p>I use fingerprints, maps and splits to ask what &#39;similar reaction&#39; really means.</p></div>
-      </li>
+<section class="wb wb-series is-reaction-data" id="reaction-data" aria-labelledby="reaction-data-h" data-revealed="">
+  <div class="wb-in">
+    <div class="wb-say">
+      <h2 class="wb-h2" id="reaction-data-h">Reaction data, honestly</h2>
+      <p>What happens when you stop trusting reaction data by default: the same reaction in different databases, atom maps that look right and aren’t, optimisers on real mechanisms, and what “similar reaction” means.</p>
+      <p>Each post will be built around one or two results, with interactive figures drawn from the data itself. The first posts are on their way.</p>
       
-    </ul>
-    <p class="w-ov-note"><span></span>Posts are in progress. In the meantime, <a href="../projects/">Projects</a> and <a href="../papers/">Papers</a> cover the work they'll draw on.</p>
-  </section>
+    </div>
+    <div class="wb-see">
+<svg class="wb-big" viewBox="0 0 560 360" role="img" aria-label="A sketch: one reaction drawn from two databases. Both start at the same height, and the two barriers do not match." fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 24V318H536" stroke="#EEF8F8" stroke-opacity=".5" stroke-width="2"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="15" fill="#EEF8F8"><text x="52" y="36">energy</text><text x="536" y="342" text-anchor="end">reaction</text></g>
+  <path d="M250 154V82M243 90l7-9 7 9M243 146l7 9 7-9" stroke="#EEF8F8" stroke-width="2.4" class="wm-gap"/>
+  <path class="wm-draw" pathLength="1" d="M56 270C168 270 178 164 252 164S356 292 520 292" stroke="#EEF8F8" stroke-width="5"/>
+  <path class="wm-draw" pathLength="1" d="M56 270C158 270 166 72 250 72S362 252 520 252" stroke="#F6B84D" stroke-width="5"/>
+  <g class="wm-ride-b" transform="translate(252 152)"><circle r="12" fill="#EEF8F8" stroke="#122323" stroke-width="3"/></g>
+  <g class="wm-ride-a" transform="translate(250 60)"><circle r="12" fill="#F6B84D" stroke="#122323" stroke-width="3"/></g>
+  <g font-family="Bricolage Grotesque, sans-serif" font-weight="650" font-size="19"><text x="332" y="108" fill="#F6B84D">one database</text><text x="252" y="238" text-anchor="middle" fill="#EEF8F8">another database</text><text class="wm-gap" x="268" y="126" font-size="30" font-weight="760" fill="#EEF8F8">?</text></g>
+</svg>
+</div>
+    <div class="wb-about">
+      <h3 class="wb-h3">What I write about</h3>
+      <ul class="wb-cards">
+        <li class="wb-card" id="t-data" style="--n:0">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 88H180M20 82v12M60 84v8M100 84v8M140 84v8M180 82v12"/>
+  <g class="wm-apart" style="--x:52px"><path d="M48 80V46" stroke="var(--a)"/><circle cx="48" cy="36" r="10" fill="var(--a)" stroke="none"/></g>
+  <g class="wm-apart" style="--x:4px"><path d="M96 80V46" stroke="var(--b)"/><circle cx="96" cy="36" r="10" fill="var(--b)" stroke="none"/></g>
+  <g class="wm-apart" style="--x:-56px"><path d="M156 80V46" stroke="var(--l)"/><circle cx="156" cy="36" r="10" fill="var(--l)" stroke="none"/></g>
+</svg>
+          <div><h4>Data</h4><p>I look at where reaction numbers come from and how much they disagree.</p></div>
+        </li>
+        <li class="wb-card" id="t-maps" style="--n:1">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 34 58 20 78 44 62 76 34 68zM122 34 150 20 170 44 154 76 126 68z"/>
+  <path class="wm-arc" style="--i:0" pathLength="1" d="M58 20C82 2 126 2 150 20" stroke="var(--a)"/>
+  <path class="wm-arc" style="--i:1" pathLength="1" d="M62 76C86 96 130 96 154 76" stroke="var(--a)"/>
+  <path class="wm-wrong" pathLength="1" d="M78 44C96 44 104 62 126 68" stroke="#B33A1A" stroke-width="3"/>
+  <g fill="var(--k)"><circle class="" style="--i:0" cx="30" cy="34" r="7"/><circle class="" style="--i:1" cx="34" cy="68" r="7"/><circle class="" style="--i:2" cx="122" cy="34" r="7"/><circle class="" style="--i:3" cx="170" cy="44" r="7"/></g>
+  <g fill="var(--a)"><circle class="" style="--i:0" cx="58" cy="20" r="7"/><circle class="" style="--i:1" cx="62" cy="76" r="7"/><circle class="" style="--i:2" cx="150" cy="20" r="7"/><circle class="" style="--i:3" cx="154" cy="76" r="7"/></g>
+  <g fill="var(--b)"><circle class="" style="--i:0" cx="78" cy="44" r="7"/><circle class="" style="--i:1" cx="126" cy="68" r="7"/></g>
+</svg>
+          <div><h4>Atom maps</h4><p>I test how well tools track which atom becomes which, and what breaks when the map is wrong.</p></div>
+        </li>
+        <li class="wb-card" id="t-kinetics" style="--n:2">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 84C52 84 60 24 98 24S142 66 188 66"/>
+  <path d="M98 34V84M92 78l6 7 6-7" stroke="var(--a)" stroke-dasharray="3 6"/>
+  <g class="wm-over" transform="translate(98 14)"><circle r="9" fill="var(--b)"/></g>
+</svg>
+          <div><h4>Kinetics &amp; search</h4><p>I work through rates, optimisers and how to search a reaction network on a budget.</p></div>
+        </li>
+        <li class="wb-card" id="t-space" style="--n:3">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--l)" stroke="none"><circle class="" style="--i:0" cx="24" cy="30" r="3.6"/><circle class="" style="--i:1" cx="40" cy="22" r="3.6"/><circle class="" style="--i:2" cx="34" cy="44" r="3.6"/><circle class="" style="--i:3" cx="52" cy="38" r="3.6"/><circle class="" style="--i:4" cx="48" cy="58" r="3.6"/><circle class="" style="--i:5" cx="28" cy="62" r="3.6"/><circle class="" style="--i:6" cx="92" cy="84" r="3.6"/><circle class="" style="--i:7" cx="108" cy="76" r="3.6"/><circle class="" style="--i:8" cx="104" cy="94" r="3.6"/><circle class="" style="--i:9" cx="122" cy="88" r="3.6"/><circle class="" style="--i:10" cx="118" cy="70" r="3.6"/><circle class="" style="--i:11" cx="76" cy="74" r="3.6"/><circle class="" style="--i:12" cx="146" cy="26" r="3.6"/><circle class="" style="--i:13" cx="162" cy="34" r="3.6"/><circle class="" style="--i:14" cx="156" cy="50" r="3.6"/><circle class="" style="--i:15" cx="174" cy="24" r="3.6"/><circle class="" style="--i:16" cx="178" cy="46" r="3.6"/><circle class="" style="--i:17" cx="142" cy="42" r="3.6"/><circle class="" style="--i:18" cx="84" cy="26" r="3.6"/><circle class="" style="--i:19" cx="182" cy="80" r="3.6"/></g>
+  <g class="wm-lens"><circle cx="159" cy="37" r="28" stroke="var(--a)" stroke-dasharray="6 6" stroke-width="2.6"/><path d="M179 57l14 15" stroke="var(--a)" stroke-width="4.5"/></g>
+</svg>
+          <div><h4>Reaction space</h4><p>I use fingerprints, maps and splits to ask what ‘similar reaction’ really means.</p></div>
+        </li>
+        
+      </ul>
+      <p class="wb-note">Posts are in progress. In the meantime, <a href="../projects/">Projects</a> and <a href="../papers/">Papers</a> cover the work they’ll draw on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wb wb-series is-molecular-world" id="molecular-world" aria-labelledby="molecular-world-h" data-revealed="">
+  <div class="wb-in">
+    <div class="wb-say">
+      <h2 class="wb-h2" id="molecular-world-h">Exploring the Molecular World</h2>
+      <p>These days, there is a plethora of new molecular products for informatics and AI. Trying them out and seeing what they can do would be a good way for the community to see what is going on.</p>
+      
+    </div>
+    <div class="wb-see">
+<svg class="wb-big wb-globe" viewBox="-200 -200 400 400" role="img" aria-label="A turning globe made of sixty atoms and ninety bonds, with a small explorer walking along the bonds"><g class="wm-globe" stroke-linecap="round"><circle r="172" fill="#fff" fill-opacity=".34" stroke="none"/>
+<g stroke="#122323" stroke-width="4.5"><line data-e="0 1" x1="-156.5" y1="-16.4" x2="-130.0" y2="-37.8" opacity="1.00"/><line data-e="0 2" x1="-156.5" y1="-16.4" x2="-147.9" y2="-51.1" opacity="0.67"/><line data-e="0 4" x1="-156.5" y1="-16.4" x2="-152.3" y2="46.4" opacity="0.85"/><line data-e="1 3" x1="-130.0" y1="-37.8" x2="-94.9" y2="-96.9" opacity="1.00"/><line data-e="1 5" x1="-130.0" y1="-37.8" x2="-97.4" y2="7.8" opacity="1.00"/><line data-e="2 6" x1="-147.9" y1="-51.1" x2="-115.6" y2="-105.4" opacity="0.4"/><line data-e="2 10" x1="-147.9" y1="-51.1" x2="-138.7" y2="-11.6" opacity="0.15"/><line data-e="3 7" x1="-94.9" y1="-96.9" x2="-89.0" y2="-129.9" opacity="1.00"/><line data-e="3 11" x1="-94.9" y1="-96.9" x2="-39.0" y2="-90.4" opacity="1.00"/><line data-e="4 8" x1="-152.3" y1="46.4" x2="-122.4" y2="91.9" opacity="0.94"/><line data-e="4 12" x1="-152.3" y1="46.4" x2="-141.3" y2="46.2" opacity="0.44"/><line data-e="5 9" x1="-97.4" y1="7.8" x2="-94.0" y2="74.8" opacity="1.00"/><line data-e="5 13" x1="-97.4" y1="7.8" x2="-39.7" y2="-24.4" opacity="1.00"/><line data-e="6 7" x1="-115.6" y1="-105.4" x2="-89.0" y2="-129.9" opacity="0.67"/><line data-e="6 14" x1="-115.6" y1="-105.4" x2="-76.7" y2="-115.8" opacity="0.15"/><line data-e="7 15" x1="-89.0" y1="-129.9" x2="-31.9" y2="-156.0" opacity="0.84"/><line data-e="8 9" x1="-122.4" y1="91.9" x2="-94.0" y2="74.8" opacity="1.00"/><line data-e="8 16" x1="-122.4" y1="91.9" x2="-82.8" y2="135.4" opacity="0.97"/><line data-e="9 17" x1="-94.0" y1="74.8" x2="-34.2" y2="110.6" opacity="1.00"/><line data-e="10 12" x1="-138.7" y1="-11.6" x2="-141.3" y2="46.2" opacity="0.13"/><line data-e="10 18" x1="-138.7" y1="-11.6" x2="-100.1" y2="-25.2" opacity="0.13"/><line data-e="11 13" x1="-39.0" y1="-90.4" x2="-39.7" y2="-24.4" opacity="1.00"/><line data-e="11 19" x1="-39.0" y1="-90.4" x2="21.3" y2="-119.1" opacity="1.00"/><line data-e="12 20" x1="-141.3" y1="46.2" x2="-104.0" y2="87.0" opacity="0.13"/><line data-e="13 21" x1="-39.7" y1="-24.4" x2="22.0" y2="12.2" opacity="1.00"/><line data-e="14 22" x1="-76.7" y1="-115.8" x2="-27.1" y2="-145.8" opacity="0.13"/><line data-e="14 23" x1="-76.7" y1="-115.8" x2="-70.4" y2="-75.1" opacity="0.13"/><line data-e="15 22" x1="-31.9" y1="-156.0" x2="-27.1" y2="-145.8" opacity="0.43"/><line data-e="15 24" x1="-31.9" y1="-156.0" x2="22.5" y2="-151.8" opacity="0.93"/><line data-e="16 25" x1="-82.8" y1="135.4" x2="-75.5" y2="130.7" opacity="0.51"/><line data-e="16 27" x1="-82.8" y1="135.4" x2="-29.5" y2="147.9" opacity="1.00"/><line data-e="17 26" x1="-34.2" y1="110.6" x2="23.9" y2="80.3" opacity="1.00"/><line data-e="17 27" x1="-34.2" y1="110.6" x2="-29.5" y2="147.9" opacity="1.00"/><line data-e="18 23" x1="-100.1" y1="-25.2" x2="-70.4" y2="-75.1" opacity="0.13"/><line data-e="18 28" x1="-100.1" y1="-25.2" x2="-65.7" y2="14.7" opacity="0.13"/><line data-e="19 24" x1="21.3" y1="-119.1" x2="22.5" y2="-151.8" opacity="1.00"/><line data-e="19 29" x1="21.3" y1="-119.1" x2="81.3" y2="-83.9" opacity="1.00"/><line data-e="20 25" x1="-104.0" y1="87.0" x2="-75.5" y2="130.7" opacity="0.13"/><line data-e="20 30" x1="-104.0" y1="87.0" x2="-67.1" y2="69.2" opacity="0.13"/><line data-e="21 26" x1="22.0" y1="12.2" x2="23.9" y2="80.3" opacity="1.00"/><line data-e="21 31" x1="22.0" y1="12.2" x2="82.6" y2="-18.5" opacity="1.00"/><line data-e="22 32" x1="-27.1" y1="-145.8" x2="26.4" y2="-132.3" opacity="0.13"/><line data-e="23 33" x1="-70.4" y1="-75.1" x2="-19.0" y2="-63.8" opacity="0.13"/><line data-e="24 34" x1="22.5" y1="-151.8" x2="79.4" y2="-137.6" opacity="0.96"/><line data-e="25 35" x1="-75.5" y1="130.7" x2="-20.4" y2="137.5" opacity="0.13"/><line data-e="26 36" x1="23.9" y1="80.3" x2="84.5" y2="90.0" opacity="1.00"/><line data-e="27 37" x1="-29.5" y1="147.9" x2="28.9" y2="155.4" opacity="1.00"/><line data-e="28 30" x1="-65.7" y1="14.7" x2="-67.1" y2="69.2" opacity="0.13"/><line data-e="28 38" x1="-65.7" y1="14.7" x2="-17.0" y2="-9.4" opacity="0.13"/><line data-e="29 31" x1="81.3" y1="-83.9" x2="82.6" y2="-18.5" opacity="1.00"/><line data-e="29 39" x1="81.3" y1="-83.9" x2="116.0" y2="-97.1" opacity="1.00"/><line data-e="30 40" x1="-67.1" y1="69.2" x2="-17.7" y2="98.9" opacity="0.13"/><line data-e="31 41" x1="82.6" y1="-18.5" x2="120.0" y2="30.2" opacity="1.00"/><line data-e="32 42" x1="26.4" y1="-132.3" x2="28.2" y2="-91.1" opacity="0.13"/><line data-e="32 43" x1="26.4" y1="-132.3" x2="78.5" y2="-128.4" opacity="0.13"/><line data-e="33 38" x1="-19.0" y1="-63.8" x2="-17.0" y2="-9.4" opacity="0.13"/><line data-e="33 42" x1="-19.0" y1="-63.8" x2="28.2" y2="-91.1" opacity="0.13"/><line data-e="34 39" x1="79.4" y1="-137.6" x2="116.0" y2="-97.1" opacity="0.99"/><line data-e="34 43" x1="79.4" y1="-137.6" x2="78.5" y2="-128.4" opacity="0.49"/><line data-e="35 40" x1="-20.4" y1="137.5" x2="-17.7" y2="98.9" opacity="0.13"/><line data-e="35 44" x1="-20.4" y1="137.5" x2="30.6" y2="149.7" opacity="0.13"/><line data-e="36 41" x1="84.5" y1="90.0" x2="120.0" y2="30.2" opacity="1.00"/><line data-e="36 45" x1="84.5" y1="90.0" x2="84.7" y2="127.8" opacity="1.00"/><line data-e="37 44" x1="28.9" y1="155.4" x2="30.6" y2="149.7" opacity="0.57"/><line data-e="37 45" x1="28.9" y1="155.4" x2="84.7" y2="127.8" opacity="1.00"/><line data-e="38 46" x1="-17.0" y1="-9.4" x2="30.8" y2="19.0" opacity="0.13"/><line data-e="39 47" x1="116.0" y1="-97.1" x2="150.4" y2="-49.2" opacity="1.00"/><line data-e="40 48" x1="-17.7" y1="98.9" x2="31.5" y2="72.8" opacity="0.13"/><line data-e="41 49" x1="120.0" y1="30.2" x2="153.0" y2="12.8" opacity="1.00"/><line data-e="42 50" x1="28.2" y1="-91.1" x2="77.9" y2="-62.0" opacity="0.13"/><line data-e="43 51" x1="78.5" y1="-128.4" x2="110.7" y2="-83.2" opacity="0.13"/><line data-e="44 52" x1="30.6" y1="149.7" x2="82.9" y2="121.1" opacity="0.16"/><line data-e="45 53" x1="84.7" y1="127.8" x2="117.4" y2="107.1" opacity="0.85"/><line data-e="46 48" x1="30.8" y1="19.0" x2="31.5" y2="72.8" opacity="0.13"/><line data-e="46 54" x1="30.8" y1="19.0" x2="78.5" y2="-6.3" opacity="0.13"/><line data-e="47 49" x1="150.4" y1="-49.2" x2="153.0" y2="12.8" opacity="0.99"/><line data-e="47 55" x1="150.4" y1="-49.2" x2="145.9" y2="-44.5" opacity="0.56"/><line data-e="48 56" x1="31.5" y1="72.8" x2="81.0" y2="82.8" opacity="0.13"/><line data-e="49 57" x1="153.0" y1="12.8" x2="150.2" y2="51.9" opacity="0.85"/><line data-e="50 51" x1="77.9" y1="-62.0" x2="110.7" y2="-83.2" opacity="0.13"/><line data-e="50 54" x1="77.9" y1="-62.0" x2="78.5" y2="-6.3" opacity="0.13"/><line data-e="51 55" x1="110.7" y1="-83.2" x2="145.9" y2="-44.5" opacity="0.13"/><line data-e="52 53" x1="82.9" y1="121.1" x2="117.4" y2="107.1" opacity="0.33"/><line data-e="52 56" x1="82.9" y1="121.1" x2="81.0" y2="82.8" opacity="0.13"/><line data-e="53 57" x1="117.4" y1="107.1" x2="150.2" y2="51.9" opacity="0.6"/><line data-e="54 58" x1="78.5" y1="-6.3" x2="111.0" y2="32.3" opacity="0.13"/><line data-e="55 59" x1="145.9" y1="-44.5" x2="145.7" y2="15.3" opacity="0.15"/><line data-e="56 58" x1="81.0" y1="82.8" x2="111.0" y2="32.3" opacity="0.13"/><line data-e="57 59" x1="150.2" y1="51.9" x2="145.7" y2="15.3" opacity="0.33"/><line data-e="58 59" x1="111.0" y1="32.3" x2="145.7" y2="15.3" opacity="0.13"/></g>
+<polyline class="wb-trail" data-walk="21 13 5 9 17" fill="none" stroke="#B33A1A" stroke-width="8" stroke-linejoin="round" points="22.0,12.2 -39.7,-24.4 -97.4,7.8 -94.0,74.8 -34.2,110.6"/>
+<g fill="#F6B84D" stroke="#122323" stroke-width="3.5"><circle data-v="-0.9794 0.0 -0.2018" cx="-156.5" cy="-16.4" r="6.5" opacity="1"/><circle data-v="-0.9794 0.0 0.2018" cx="-130.0" cy="-37.8" r="6.5" opacity="1"/><circle data-v="-0.8547 -0.3265 -0.4035" cx="-147.9" cy="-51.1" r="6.5" opacity="1"/><circle data-v="-0.8547 -0.3265 0.4035" cx="-94.9" cy="-96.9" r="6.5" opacity="1"/><circle data-v="-0.8547 0.3265 -0.4035" cx="-152.3" cy="46.4" r="6.5" opacity="1"/><circle data-v="-0.8547 0.3265 0.4035" cx="-97.4" cy="7.8" r="6.5" opacity="1"/><circle data-v="-0.73 -0.653 -0.2018" cx="-115.6" cy="-105.4" r="6.5" opacity="1"/><circle data-v="-0.73 -0.653 0.2018" cx="-89.0" cy="-129.9" r="6.5" opacity="1"/><circle data-v="-0.73 0.653 -0.2018" cx="-122.4" cy="91.9" r="6.5" opacity="1"/><circle data-v="-0.73 0.653 0.2018" cx="-94.0" cy="74.8" r="6.5" opacity="1"/><circle data-v="-0.653 -0.2018 -0.73" cx="-138.7" cy="-11.6" r="6.5" opacity="0"/><circle data-v="-0.653 -0.2018 0.73" cx="-39.0" cy="-90.4" r="6.5" opacity="1"/><circle data-v="-0.653 0.2018 -0.73" cx="-141.3" cy="46.2" r="6.5" opacity="0"/><circle data-v="-0.653 0.2018 0.73" cx="-39.7" cy="-24.4" r="6.5" opacity="1"/><circle data-v="-0.4035 -0.8547 -0.3265" cx="-76.7" cy="-115.8" r="6.5" opacity="0"/><circle data-v="-0.4035 -0.8547 0.3265" cx="-31.9" cy="-156.0" r="6.5" opacity="1"/><circle data-v="-0.4035 0.8547 -0.3265" cx="-82.8" cy="135.4" r="6.5" opacity="1"/><circle data-v="-0.4035 0.8547 0.3265" cx="-34.2" cy="110.6" r="6.5" opacity="1"/><circle data-v="-0.3265 -0.4035 -0.8547" cx="-100.1" cy="-25.2" r="6.5" opacity="0"/><circle data-v="-0.3265 -0.4035 0.8547" cx="21.3" cy="-119.1" r="6.5" opacity="1"/><circle data-v="-0.3265 0.4035 -0.8547" cx="-104.0" cy="87.0" r="6.5" opacity="0"/><circle data-v="-0.3265 0.4035 0.8547" cx="22.0" cy="12.2" r="6.5" opacity="1"/><circle data-v="-0.2018 -0.9794 0.0" cx="-27.1" cy="-145.8" r="6.5" opacity="0"/><circle data-v="-0.2018 -0.73 -0.653" cx="-70.4" cy="-75.1" r="6.5" opacity="0"/><circle data-v="-0.2018 -0.73 0.653" cx="22.5" cy="-151.8" r="6.5" opacity="1"/><circle data-v="-0.2018 0.73 -0.653" cx="-75.5" cy="130.7" r="6.5" opacity="0"/><circle data-v="-0.2018 0.73 0.653" cx="23.9" cy="80.3" r="6.5" opacity="1"/><circle data-v="-0.2018 0.9794 0.0" cx="-29.5" cy="147.9" r="6.5" opacity="1"/><circle data-v="0.0 -0.2018 -0.9794" cx="-65.7" cy="14.7" r="6.5" opacity="0"/><circle data-v="0.0 -0.2018 0.9794" cx="81.3" cy="-83.9" r="6.5" opacity="1"/><circle data-v="0.0 0.2018 -0.9794" cx="-67.1" cy="69.2" r="6.5" opacity="0"/><circle data-v="0.0 0.2018 0.9794" cx="82.6" cy="-18.5" r="6.5" opacity="1"/><circle data-v="0.2018 -0.9794 0.0" cx="26.4" cy="-132.3" r="6.5" opacity="0"/><circle data-v="0.2018 -0.73 -0.653" cx="-19.0" cy="-63.8" r="6.5" opacity="0"/><circle data-v="0.2018 -0.73 0.653" cx="79.4" cy="-137.6" r="6.5" opacity="1"/><circle data-v="0.2018 0.73 -0.653" cx="-20.4" cy="137.5" r="6.5" opacity="0"/><circle data-v="0.2018 0.73 0.653" cx="84.5" cy="90.0" r="6.5" opacity="1"/><circle data-v="0.2018 0.9794 0.0" cx="28.9" cy="155.4" r="6.5" opacity="1"/><circle data-v="0.3265 -0.4035 -0.8547" cx="-17.0" cy="-9.4" r="6.5" opacity="0"/><circle data-v="0.3265 -0.4035 0.8547" cx="116.0" cy="-97.1" r="6.5" opacity="1"/><circle data-v="0.3265 0.4035 -0.8547" cx="-17.7" cy="98.9" r="6.5" opacity="0"/><circle data-v="0.3265 0.4035 0.8547" cx="120.0" cy="30.2" r="6.5" opacity="1"/><circle data-v="0.4035 -0.8547 -0.3265" cx="28.2" cy="-91.1" r="6.5" opacity="0"/><circle data-v="0.4035 -0.8547 0.3265" cx="78.5" cy="-128.4" r="6.5" opacity="0"/><circle data-v="0.4035 0.8547 -0.3265" cx="30.6" cy="149.7" r="6.5" opacity="0"/><circle data-v="0.4035 0.8547 0.3265" cx="84.7" cy="127.8" r="6.5" opacity="1"/><circle data-v="0.653 -0.2018 -0.73" cx="30.8" cy="19.0" r="6.5" opacity="0"/><circle data-v="0.653 -0.2018 0.73" cx="150.4" cy="-49.2" r="6.5" opacity="1"/><circle data-v="0.653 0.2018 -0.73" cx="31.5" cy="72.8" r="6.5" opacity="0"/><circle data-v="0.653 0.2018 0.73" cx="153.0" cy="12.8" r="6.5" opacity="1"/><circle data-v="0.73 -0.653 -0.2018" cx="77.9" cy="-62.0" r="6.5" opacity="0"/><circle data-v="0.73 -0.653 0.2018" cx="110.7" cy="-83.2" r="6.5" opacity="0"/><circle data-v="0.73 0.653 -0.2018" cx="82.9" cy="121.1" r="6.5" opacity="0"/><circle data-v="0.73 0.653 0.2018" cx="117.4" cy="107.1" r="6.5" opacity="1"/><circle data-v="0.8547 -0.3265 -0.4035" cx="78.5" cy="-6.3" r="6.5" opacity="0"/><circle data-v="0.8547 -0.3265 0.4035" cx="145.9" cy="-44.5" r="6.5" opacity="0"/><circle data-v="0.8547 0.3265 -0.4035" cx="81.0" cy="82.8" r="6.5" opacity="0"/><circle data-v="0.8547 0.3265 0.4035" cx="150.2" cy="51.9" r="6.5" opacity="1"/><circle data-v="0.9794 0.0 -0.2018" cx="111.0" cy="32.3" r="6.5" opacity="0"/><circle data-v="0.9794 0.0 0.2018" cx="145.7" cy="15.3" r="6.5" opacity="0"/></g>
+<circle class="wb-walk" cx="-34.2" cy="110.6" r="14" fill="#B33A1A" stroke="#fff" stroke-width="4"/></g></svg>
+</div>
+    <div class="wb-about">
+      <h3 class="wb-h3">What I write about</h3>
+      <ul class="wb-cards">
+        <li class="wb-card" style="--n:0">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(16 12)"><rect x="0" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="0" width="15" height="17" rx="3" class="wm-odd" style="--i:2" fill="var(--a)" stroke="none"/><rect x="57" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="44" width="15" height="17" rx="3" class="wm-odd" style="--i:1" fill="var(--a)" stroke="none"/><rect x="38" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="66" width="15" height="17" rx="3" class="wm-odd" style="--i:3" fill="var(--a)" stroke="none"/></g><g transform="translate(108 12)"><rect x="0" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="0" width="15" height="17" rx="3" class="wm-odd" style="--i:2" fill="var(--b)" stroke="none"/><rect x="57" y="0" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="22" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="44" width="15" height="17" rx="3" class="wm-odd" style="--i:1" fill="var(--b)" stroke="none"/><rect x="38" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="44" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="0" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="19" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="38" y="66" width="15" height="17" rx="3" stroke-width="1.6"/><rect x="57" y="66" width="15" height="17" rx="3" class="wm-odd" style="--i:3" fill="var(--b)" stroke="none"/></g>
+</svg>
+          <div><h4>Data</h4><p>I look at new datasets and pull databases to see how much they disagree.</p></div>
+        </li>
+        <li class="wb-card" style="--n:1">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 42 40 30 60 42V66L40 78 20 66zM27 46v16M40 38l14 8M54 62 40 70"/>
+  <path class="wm-flow" d="M70 54H92" stroke="var(--b)"/>
+  <path d="M106 26h74" stroke-opacity=".3" stroke-width="9"/><path class="wm-fill" style="--i:0" pathLength="1" d="M106 26h66" stroke="var(--a)" stroke-width="9"/><path d="M106 54h74" stroke-opacity=".3" stroke-width="9"/><path class="wm-fill" style="--i:1" pathLength="1" d="M106 54h38" stroke="var(--b)" stroke-width="9"/><path d="M106 82h74" stroke-opacity=".3" stroke-width="9"/><path class="wm-fill" style="--i:2" pathLength="1" d="M106 82h54" stroke="var(--a)" stroke-width="9"/>
+</svg>
+          <div><h4>Informatics and Properties</h4><p>I test how well tools can be used in drug discovery contexts.</p></div>
+        </li>
+        <li class="wb-card" style="--n:2">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path class="wm-part" style="--i:0;--dx:18px;--dy:-24px" d="M100 16L134 35" stroke="var(--l)" stroke-width="6"/><path class="wm-part" style="--i:1;--dx:30px;--dy:0px" d="M134 35L134 75" stroke="var(--a)" stroke-width="6"/><path class="wm-part" style="--i:2;--dx:18px;--dy:24px" d="M134 75L100 94" stroke="var(--l)" stroke-width="6"/><path class="wm-part" style="--i:3;--dx:-18px;--dy:24px" d="M100 94L66 75" stroke="var(--a)" stroke-width="6"/><path class="wm-part" style="--i:4;--dx:-30px;--dy:0px" d="M66 75L66 35" stroke="var(--l)" stroke-width="6"/><path class="wm-part" style="--i:5;--dx:-18px;--dy:-24px" d="M66 35L100 16" stroke="var(--a)" stroke-width="6"/>
+  <path class="wm-core" d="M100 42v26M87 55h26" stroke="var(--b)" stroke-width="5"/>
+</svg>
+          <div><h4>New Tools</h4><p>I work through new ideas and theories we can build for the field.</p></div>
+        </li>
+        <li class="wb-card" style="--n:3">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M36 32 60 48M60 48 34 66M36 32 34 66M142 62 166 80M166 80 174 50M142 62 174 50" stroke-opacity=".5"/>
+  <path class="wm-flow" d="M72 50 130 60" stroke="var(--b)"/>
+  
+  <g transform="translate(36 32)"><path class="wm-bob" style="--i:0" d="M0-11 9.5-5.5v11L0 11-9.5 5.5v-11z" fill="var(--a)" stroke="none"/></g><g transform="translate(60 48)"><path class="wm-bob" style="--i:1" d="M0-11 9.5-5.5v11L0 11-9.5 5.5v-11z" fill="var(--a)" stroke="none"/></g><g transform="translate(34 66)"><path class="wm-bob" style="--i:2" d="M0-11 9.5-5.5v11L0 11-9.5 5.5v-11z" fill="var(--a)" stroke="none"/></g>
+  <g transform="translate(142 62)"><path class="wm-bob" style="--i:3" d="M0-11 10.5-3.4 6.5 9h-13l-4-12.4z" fill="var(--b)" stroke="none"/></g><g transform="translate(166 80)"><path class="wm-bob" style="--i:4" d="M0-11 10.5-3.4 6.5 9h-13l-4-12.4z" fill="var(--b)" stroke="none"/></g><g transform="translate(174 50)"><path class="wm-bob" style="--i:5" d="M0-11 10.5-3.4 6.5 9h-13l-4-12.4z" fill="var(--b)" stroke="none"/></g>
+  <g transform="translate(102 22)"><path class="wm-bob" style="--i:7" d="M0-10 10 8h-20z"/></g><g transform="translate(92 88)"><path class="wm-bob" style="--i:8" d="M0-10 10 8h-20z"/></g>
+</svg>
+          <div><h4>Chemical Space</h4><p>I use fingerprints, maps and splits to ask what similar molecules mean.</p></div>
+        </li>
+        
+      </ul>
+      <p class="wb-note">Posts are in progress. In the meantime, <a href="../projects/">Projects</a> and <a href="../papers/">Papers</a> cover the work they’ll draw on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wb wb-series is-phd" id="phd" aria-labelledby="phd-h" data-revealed="">
+  <div class="wb-in">
+    <div class="wb-say">
+      <h2 class="wb-h2" id="phd-h">Putting the “P” in My Ph.D. to Use</h2>
+      <p>These days, AI and tech are all the rage. Another rage is philosophical debates. This is a much more open-ended blog. Views are my own.</p>
+      
+    </div>
+    <div class="wb-see">
+<svg class="wb-big" viewBox="0 0 560 360" role="img" aria-label="The letters Ph.D., where the P is a speech bubble and a second bubble answers it" stroke-linejoin="round">
+  <g class="wm-say"><path fill-rule="evenodd" fill="#FFF4E6" d="M36 20H196C262 20 300 62 300 122S262 224 196 224H108V340H36zM108 84V160H190C216 160 228 146 228 122S216 84 190 84z"/>
+    <g fill="#F6B84D"><circle class="wm-type" style="--i:0" cx="134" cy="122" r="9"/><circle class="wm-type" style="--i:1" cx="164" cy="122" r="9"/><circle class="wm-type" style="--i:2" cx="194" cy="122" r="9"/></g></g>
+  <text x="296" y="338" font-family="Bricolage Grotesque, sans-serif" font-weight="780" font-size="138" fill="#A93415" stroke="#FFF4E6" stroke-width="7" paint-order="stroke">h.D.</text>
+  <g class="wm-reply"><path fill="#F6B84D" d="M376 26H502C522 26 536 40 536 60V112C536 132 522 146 502 146H420L384 178V146H376C356 146 342 132 342 112V60C342 40 356 26 376 26z"/>
+    <path d="M372 66H506M372 88H488M372 110H446" stroke="#122323" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+</svg>
+</div>
+    <div class="wb-about">
+      <h3 class="wb-h3">What I write about</h3>
+      <ul class="wb-cards">
+        <li class="wb-card" style="--n:0">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 14V92H186" stroke-opacity=".45"/>
+  <path class="wm-draw" pathLength="1" d="M28 82 54 70 76 76 102 48 122 56 160 22" stroke="var(--a)" stroke-width="4.5"/>
+  <circle class="wm-ring" cx="160" cy="22" r="8" stroke="var(--a)"/><circle cx="160" cy="22" r="7" fill="var(--b)"/>
+</svg>
+          <div><h4>Trends in AI and Tech</h4><p>I look at new trends and their impacts on our world.</p></div>
+        </li>
+        <li class="wb-card" style="--n:1">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path class="wm-draw" pathLength="1" d="M18 62C28 8 78 14 70 52S20 92 26 56 88 16 86 58 44 96 52 62 92 34 108 56C114 64 124 60 134 60H176" stroke="var(--a)" stroke-width="3.6"/>
+  <path d="M166 50 178 60 166 70" stroke="var(--a)" stroke-width="3.6"/>
+</svg>
+          <div><h4>Explaining Topics in the Field</h4><p>I will help people learn what these new topics are. Some of them are also new to me.</p></div>
+        </li>
+        <li class="wb-card" style="--n:2">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="var(--a)"><circle class="wm-wave" style="--i:0" cx="100" cy="54" r="22"/><circle class="wm-wave" style="--i:1" cx="100" cy="54" r="40"/><circle class="wm-wave" style="--i:2" cx="100" cy="54" r="58"/></g>
+  <rect x="88" y="42" width="24" height="24" rx="6" fill="var(--b)"/><path d="M95 54h10M100 49v10"/>
+  <g fill="var(--l)" stroke="none"><g class="wm-person" style="--i:0"><circle cx="56" cy="18" r="5"/><path d="M47 35c0-13 18-13 18 0z"/></g><g class="wm-person" style="--i:1"><circle cx="40" cy="54" r="5"/><path d="M31 71c0-13 18-13 18 0z"/></g><g class="wm-person" style="--i:2"><circle cx="64" cy="82" r="5"/><path d="M55 99c0-13 18-13 18 0z"/></g><g class="wm-person" style="--i:3"><circle cx="144" cy="18" r="5"/><path d="M135 35c0-13 18-13 18 0z"/></g><g class="wm-person" style="--i:4"><circle cx="160" cy="54" r="5"/><path d="M151 71c0-13 18-13 18 0z"/></g><g class="wm-person" style="--i:5"><circle cx="136" cy="82" r="5"/><path d="M127 99c0-13 18-13 18 0z"/></g></g>
+</svg>
+          <div><h4>The Societal Implications of the Technology We Develop</h4><p>AI and ML are things that have deep implications for the way we function. Exploring them can help us live better in the world we live in today.</p></div>
+        </li>
+        <li class="wb-card" style="--n:3">
+          <svg class="wb-art" viewBox="0 0 200 110" aria-hidden="true" fill="none" stroke="var(--l)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 96H54V78H92V60H130V42H186V96"/>
+  <g transform="translate(158 24)"><path d="M0-14 24-4 0 6-24-4z" fill="var(--a)" stroke="none"/><path d="M-13 2v10c6 6 20 6 26 0V2" stroke="var(--a)"/><path class="wm-tassel" d="M20-3v14" stroke="var(--b)" stroke-width="3.4"/></g>
+  <circle class="wm-climb" cx="111" cy="50" r="8" fill="var(--b)" stroke="none"/>
+</svg>
+          <div><h4>Advice for Students and Educators</h4><p>I was a grad student myself. I also helped teach classes.</p></div>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </div>
+</section>
+
 </main>
 <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
@@ -111,5 +265,7 @@
 
 <script src="../assets/motion.js" defer></script>
 <script src="../assets/field.js" defer></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/writing-blocks.js"></script>
 </body>
 </html>
