@@ -36,6 +36,49 @@ a{color:#007273}a:hover{color:#122323}
 .m-pulse{animation:mPulse 2.2s ease-in-out infinite}
 .m-breathe{transform-box:fill-box;transform-origin:center;animation:mBreathe 6s ease-in-out infinite}
 .m-rise{animation:mRise .9s ease-out both}
+.fx{margin-top:72px;scroll-margin-top:24px}
+.fx-h{display:flex;flex-wrap:wrap;gap:16px 64px}
+.fx-h>.fx-l{flex:1 1 200px;margin:0;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F;display:flex;align-items:center;gap:8px;align-self:flex-start}
+.fx-h>.fx-l span{display:inline-block;width:18px;height:3px;background:#F6B84D}
+.fx-c{flex:999 1 620px;min-width:0;max-width:720px;font-size:17.5px;line-height:1.62}
+.fx-c h2{margin:0 0 12px;font:720 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.015em}
+.fx-c h3{margin:0 0 10px;font:700 21px/1.25 'Bricolage Grotesque',sans-serif}
+.fx-c p{margin:0 0 16px}
+.fx-c ul{margin:0 0 16px;padding-left:22px}.fx-c li{margin:0 0 10px}
+.fx-f{margin:20px 0 28px}
+.fx-f img{display:block;width:100%;height:auto;background:#FFFFFF;border:1px solid #C5D5D5;border-radius:6px;box-sizing:border-box}
+.fx-f figcaption{margin-top:12px;font-size:15.5px;line-height:1.5}
+.fx-f figcaption b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px}
+.fx-f figcaption a{white-space:nowrap}
+.fx-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;align-items:start}
+.fx-2 .fx-f{margin:20px 0 0}
+.si{margin-top:28px;border-bottom:1px solid #C5D5D5}
+.si>p{margin:0 0 10px;font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si details{border-top:1px solid #C5D5D5}
+.si summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:92px minmax(0,1fr) 20px;gap:4px 14px;align-items:baseline;padding:13px 4px}
+.si summary::-webkit-details-marker{display:none}
+.si summary::after{content:"+";font:600 20px/1 'Bricolage Grotesque',sans-serif;color:#007273;text-align:right;grid-column:3;grid-row:1}
+.si details[open]>summary::after{content:"\2212"}
+.si summary:hover b{color:#007273}
+.si summary:focus-visible{outline:2px solid #AF7100;outline-offset:2px}
+.si summary i{font:500 13px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.si summary b{font:600 16.5px/1.35 'Bricolage Grotesque',sans-serif}
+.si summary small{grid-column:2;font-size:15px;line-height:1.45;color:#4D5F5F}
+.si-b{padding:4px 4px 26px;font-size:16.5px;line-height:1.55}
+.si-b p{margin:0 0 14px;max-width:720px}
+.si-b .fx-f{margin:6px 0 0}
+.si-b .fx-n{max-width:300px}
+.si-t{overflow-x:auto;max-width:100%}
+.si-t table{border-collapse:collapse;font-size:15px;line-height:1.4;background:#FFFFFF;min-width:min(100%,420px)}
+.si-t caption{text-align:left;font-size:15.5px;padding:0 0 8px}
+.si-t th,.si-t td{border:1px solid #C5D5D5;padding:7px 12px;text-align:left;vertical-align:top}
+.si-t th{font:600 14px 'Bricolage Grotesque',sans-serif;background:#DFEDED}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.fm a{display:block;padding:12px 16px;border-radius:6px;border:1px solid #C5D5D5;background:#FFFFFF;color:#122323;text-decoration:none}
+.fm a:hover{border-color:#007273}
+.fm span{display:block;font:500 12.5px 'IBM Plex Mono',monospace;color:#4D5F5F}
+.fm b{display:block;margin-top:2px;font:700 16px/1.3 'Bricolage Grotesque',sans-serif}
+@media (max-width:560px){.si summary{grid-template-columns:minmax(0,1fr) 20px}.si summary i,.si summary b,.si summary small{grid-column:1}.si-t th,.si-t td{padding:6px 8px;font-size:14px}}
 @media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
 </style>
 <noscript><style>header nav[data-mn]>div{display:flex!important}.mn{display:none!important}</style></noscript>
@@ -62,7 +105,7 @@ a{color:#007273}a:hover{color:#122323}
     </nav>
   </header>
 
-    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
+    <main style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px"><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div><div class="fld-ambient" aria-hidden="true"><img src="../../assets/img/field-ambient.svg" alt="" width="1600" height="620" decoding="async"><canvas data-field-art="orbital:20261221"></canvas></div>
     <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
       <svg class="m-bob" width="220" height="180" viewBox="0 0 120 100" role="img" aria-label="Glyph: a bond breaking into two radical fragments, each with one unpaired electron" style="flex: none">
         <g fill="none" stroke="#122323" stroke-width="1.5" stroke-linecap="round"><path d="M18 50h22"></path><path d="M80 50h22"></path><path d="M44 50h8" stroke-dasharray="2 3"></path><path d="M68 50h8" stroke-dasharray="2 3"></path></g>
@@ -105,48 +148,126 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Closed-shell check:</b> EGAT trained on the TCIT dataset for ΔH<sub>f</sub> at 0 and 298 K, S, ΔG<sub>f</sub> and C<sub>v</sub>.</li><li style="margin: 0 0 10px"><b>Open-shell TCIT (OS-TCIT):</b> bond dissociation energy (BDE), ionisation potential (IP), electron affinity (EA), hydrogen-atom exchange (HAE) and HCE, each as its own single-task model.</li><li style="margin: 0 0 10px"><b>External sets:</b> ALFABET bond dissociation energies, and two ionisation-potential sets (NIST and Dandu).</li><li style="margin: 0 0 10px"><b>Two framings:</b> the molecular model from the <a href="../egat-molecules/">molecules work</a>, which for ALFABET predicts a molecule’s lowest BDE, and the reaction model, which sees parent and fragment graphs (marked “Reaction” in the figures).</li><li style="margin: 0 0 10px"><b>Baseline:</b> a null model that predicts the training-set mean, so each MAE can be read against “knows nothing”. All splits are random 80/10/10.</li></ul>
+    <nav aria-label="The chapter, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The chapter, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>Closed-shell check</b></a><a href="#fig-2"><span>Fig. 2</span><b>Size</b></a><a href="#fig-3"><span>Fig. 3</span><b>Open-shell test</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · Closed-shell</p>
+        <div class="fx-c">
+          <h2>Can it learn ordinary thermochemistry first?</h2>
+          <p>A check on closed-shell molecules, before the hard part.</p>
+        </div>
+      </div>
+      <div class="fx-2">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatos_tcit.webp" srcset="/assets/img/egatos_tcit_720.webp 720w, /assets/img/egatos_tcit.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1028" loading="lazy" alt="Bar chart of EGAT train, test and validation MAE on the TCIT dataset: ΔHf at 0 K and 298 K and ΔGf around 2.2–2.4 kcal/mol, entropy about 1.1 cal/mol·K, Cv below 0.5 cal/mol·K.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Closed-shell thermochemistry on the TCIT dataset: mean absolute error for heat of formation at 0 and 298 K, entropy, free energy and heat capacity.</figcaption>
+        </figure>
+        <div class="fx-c" style="margin-top: 20px">
+          <h3>Closed-shell thermochemistry is easy</h3>
+          <p>On the TCIT set the test MAE is about 2.4 kcal/mol for ΔH<sub>f</sub>(298 K), about 1.1 cal/mol·K for entropy and under 0.5 cal/mol·K for C<sub>v</sub>, with training, validation and test errors close together.</p>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b>What it was trained on</b><small>The TCIT dataset, five properties.</small></summary>
+          <div class="si-b">
+        <p><b>Closed-shell check:</b> EGAT trained on the TCIT dataset for ΔH<sub>f</sub> at 0 and 298 K, S, ΔG<sub>f</sub> and C<sub>v</sub>.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>How it was trained</b><small>One property at a time, with an ensemble for uncertainty.</small></summary>
+          <div class="si-b">
+        <p>Atom and bond features go in as on the <a href="../egat-molecules/">molecules page</a>. Single-task models minimise the mean absolute error with Adam and stop early when validation error stops falling.</p>
+          </div>
+        </details>
+      </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · Size</p>
+        <div class="fx-c">
+          <h2>Which molecules are harder?</h2>
+          <p>The same models, sorted by how many atoms a molecule has.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatos_trends_phone.webp" width="900" height="2503"><img src="../../assets/img/egatos_trends.webp" width="1600" height="479" loading="lazy" alt="Error against number of atoms with the size histogram: highest for the smallest molecules, flat from about 10 to 26 atoms, scattered above. Parity plots for ΔHf at 298 K and Cv on the TCIT set follow the diagonal."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · (A) Error by molecule size, under a histogram of how many molecules have each size. (B) Predicted against true ΔH<sub>f</sub> and (C) C<sub>v</sub>.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <p>Error is lowest for molecules of 10–20 atoms and climbs past about 25 atoms, where the data thin out.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Open-shell</p>
+        <div class="fx-c">
+          <h2>Can it learn radicals, ions and broken bonds?</h2>
+          <p>Each result sits beside a null model that only knows the average.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatos_openshell_phone.webp" width="900" height="1182"><img src="../../assets/img/egatos_openshell.webp" width="1600" height="1072" loading="lazy" alt="MAE for open-shell datasets: BDE (OS-TCIT, ALFABET, reaction variants), IP (OS-TCIT, NIST, Dandu), EA, HAE and HCE, with horizontal null-model lines."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Open-shell properties against their mean-predictor baselines (horizontal lines). “Reaction” marks models that see parent and fragments.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Open-shell results range from good to barely better than a guess</h3>
+          <p>Test MAE for each open-shell set, with the mean predictor for comparison (values read from the chapter’s figure, kcal/mol):</p>
+          <div role="img" aria-label="Bar chart of test error for each open-shell set beside its null model, in kcal/mol. Bond dissociation: ALFABET 2.2, OS-TCIT as reactions 4.6, ALFABET-40K as reactions 4.9, OS-TCIT 7.1, null 8.1. Ionisation: Dandu 5.8, NIST 7, OS-TCIT 15.5, null 17.8. Electron affinity 8.3, null 16.2. HAE as reactions 14.3, HAE 14.4, null 15.7. HCE 15.7, null 19.6." style="margin: 8px 0 18px"><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 11.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">2.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 23.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.6 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET-40K (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 24.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.9 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 40.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · Dandu</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 29.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">5.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · NIST</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 77.5%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.5 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 89.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">17.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 41.5%; background: #AF7100; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 81.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">16.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 71.5%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 72.0%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.4 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #4D5F5F; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 98.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">19.6 </span></div><p style="margin: 6px 0 0; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">test MAE in kcal/mol; grey bars are the mean-predictor baselines</p></div>
+          <ul><li><b>BDE works.</b> On ALFABET the molecular model reaches about 2 kcal/mol. On OS-TCIT, framing BDE as a reaction cut the error from about 7 to under 5 kcal/mol.</li><li><b>IP depends on the dataset.</b> The two experimental sets reach 6–7 kcal/mol; open-shell TCIT ionisation potentials are only a little better than the mean.</li><li><b>HAE and HCE barely beat the null model</b>, and the reaction framing did nothing for HAE.</li></ul>
+          <p>The chapter as written in my thesis describes these results more generously than the figure supports. The honest reading is that the architecture is not the bottleneck: the same model does well on ALFABET and the experimental IP sets and poorly on several OS-TCIT targets, which points at those labels or their size.</p>
+          <p>That is the next thing to check, along with spin-aware inputs (multiplicity, radical-site flags) that the current features do not have.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b>The group’s open-shell set</b><small>Five properties, each with its own model.</small></summary>
+          <div class="si-b">
+        <p><b>Open-shell TCIT (OS-TCIT):</b> bond dissociation energy (BDE), ionisation potential (IP), electron affinity (EA), hydrogen-atom exchange (HAE) and HCE, each as its own single-task model.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Data from elsewhere</b><small>One bond-energy set and two ionisation sets.</small></summary>
+          <div class="si-b">
+        <p><b>External sets:</b> ALFABET bond dissociation energies, and two ionisation-potential sets (NIST and Dandu).</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Molecule or reaction?</b><small>The same question, asked in two ways.</small></summary>
+          <div class="si-b">
+        <p><b>Two framings:</b> the molecular model from the <a href="../egat-molecules/">molecules work</a>, which for ALFABET predicts a molecule’s lowest BDE, and the reaction model, which sees parent and fragment graphs (marked “Reaction” in the figures).</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>The null model</b><small>The bar every result has to clear.</small></summary>
+          <div class="si-b">
+        <p><b>Baseline:</b> a null model that predicts the training-set mean, so each MAE can be read against “knows nothing”. All splits are random 80/10/10.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Closed-shell thermochemistry is easy</h3>
-        <p style="margin: 0 0 16px">On the TCIT set the test MAE is about 2.4 kcal/mol for ΔH<sub>f</sub>(298 K), about 1.1 cal/mol·K for entropy and under 0.5 cal/mol·K for C<sub>v</sub>, with training, validation and test errors close together. Error is lowest for molecules of 10–20 atoms and climbs past about 25 atoms, where the data thin out.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Open-shell results range from good to barely better than a guess</h3>
-        <p style="margin: 0 0 16px">Test MAE for each open-shell set, with the mean predictor for comparison (values read from the chapter’s figure, kcal/mol):</p>
-        <div role="img" style="margin: 8px 0 18px"><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 11.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">2.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 23.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.6 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET-40K (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 24.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.9 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 40.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · Dandu</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 29.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">5.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · NIST</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 77.5%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.5 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 89.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">17.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 41.5%; background: #AF7100; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 81.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">16.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 71.5%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 72.0%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.4 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #4D5F5F; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 98.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">19.6 </span></div><p style="margin: 6px 0 0; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">test MAE in kcal/mol; grey bars are the mean-predictor baselines</p></div>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>BDE works.</b> On ALFABET the molecular model reaches about 2 kcal/mol. On OS-TCIT, framing BDE as a reaction cut the error from about 7 to under 5 kcal/mol.</li><li style="margin: 0 0 10px"><b>IP depends on the dataset.</b> The two experimental sets reach 6–7 kcal/mol; open-shell TCIT ionisation potentials are only a little better than the mean.</li><li style="margin: 0 0 10px"><b>HAE and HCE barely beat the null model</b>, and the reaction framing did nothing for HAE.</li></ul>
-        <p style="margin: 0 0 16px">The chapter as written in my thesis describes these results more generously than the figure supports. The honest reading is that the architecture is not the bottleneck: the same model does well on ALFABET and the experimental IP sets and poorly on several OS-TCIT targets, which points at those labels or their size. That is the next thing to check, along with spin-aware inputs (multiplicity, radical-site flags) that the current features do not have.</p>
-      </div>
-    </section>
-
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the thesis</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatos_tcit_720.webp" srcset="/assets/img/egatos_tcit_720.webp 720w, /assets/img/egatos_tcit.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1028" loading="lazy" alt="Bar chart of EGAT train, test and validation MAE on the TCIT dataset: ΔHf at 0 K and 298 K and ΔGf around 2.2–2.4 kcal/mol, entropy about 1.1 cal/mol·K, Cv below 0.5 cal/mol·K." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Closed-shell thermochemistry on the TCIT dataset.</figcaption>
-        </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatos_openshell_720.webp" srcset="/assets/img/egatos_openshell_720.webp 720w, /assets/img/egatos_openshell.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1072" loading="lazy" alt="MAE for open-shell datasets: BDE (OS-TCIT, ALFABET, reaction variants), IP (OS-TCIT, NIST, Dandu), EA, HAE and HCE, with dashed null-model lines." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Open-shell properties against their mean-predictor baselines (dashed lines).</figcaption>
-        </figure>
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatos_trends_720.webp" srcset="/assets/img/egatos_trends_720.webp 720w, /assets/img/egatos_trends.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="479" loading="lazy" alt="Error against number of atoms with the size histogram, and parity plots for ΔHf at 298 K and Cv on the TCIT set." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Error by molecule size, and parity for ΔH<sub>f</sub> and C<sub>v</sub>.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–3: chapter 5 of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones.</p>
 
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
-  <aside class="fld-band" data-reveal=""><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |ψ|²; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
+  <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
 
   <footer style="background: #DFEDED; border-top: 1px solid #C5D5D5">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
@@ -223,45 +344,123 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Methods</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">How the study was set up</h2>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>Closed-shell check:</b> EGAT trained on the TCIT dataset for ΔH<sub>f</sub> at 0 and 298 K, S, ΔG<sub>f</sub> and C<sub>v</sub>.</li><li style="margin: 0 0 10px"><b>Open-shell TCIT (OS-TCIT):</b> bond dissociation energy (BDE), ionisation potential (IP), electron affinity (EA), hydrogen-atom exchange (HAE) and HCE, each as its own single-task model.</li><li style="margin: 0 0 10px"><b>External sets:</b> ALFABET bond dissociation energies, and two ionisation-potential sets (NIST and Dandu).</li><li style="margin: 0 0 10px"><b>Two framings:</b> the molecular model from the <a href="../egat-molecules/">molecules work</a>, which for ALFABET predicts a molecule’s lowest BDE, and the reaction model, which sees parent and fragment graphs (marked “Reaction” in the figures).</li><li style="margin: 0 0 10px"><b>Baseline:</b> a null model that predicts the training-set mean, so each MAE can be read against “knows nothing”. All splits are random 80/10/10.</li></ul>
+    <nav aria-label="The chapter, figure by figure" style="margin-top: 48px">
+      <p style="margin: 0 0 12px; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F">The chapter, figure by figure</p>
+      <div class="fm">
+        <a href="#fig-1"><span>Fig. 1</span><b>Closed-shell check</b></a><a href="#fig-2"><span>Fig. 2</span><b>Size</b></a><a href="#fig-3"><span>Fig. 3</span><b>Open-shell test</b></a>
+      </div>
+    </nav>
+
+    <section class="fx" id="fig-1">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 1 · Closed-shell</p>
+        <div class="fx-c">
+          <h2>Can it learn ordinary thermochemistry first?</h2>
+          <p>A check on closed-shell molecules, before the hard part.</p>
+        </div>
+      </div>
+      <div class="fx-2">
+        <figure class="fx-f">
+          <img src="../../assets/img/egatos_tcit.webp" srcset="/assets/img/egatos_tcit_720.webp 720w, /assets/img/egatos_tcit.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1028" loading="lazy" alt="Bar chart of EGAT train, test and validation MAE on the TCIT dataset: ΔHf at 0 K and 298 K and ΔGf around 2.2–2.4 kcal/mol, entropy about 1.1 cal/mol·K, Cv below 0.5 cal/mol·K.">
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Closed-shell thermochemistry on the TCIT dataset: mean absolute error for heat of formation at 0 and 298 K, entropy, free energy and heat capacity.</figcaption>
+        </figure>
+        <div class="fx-c" style="margin-top: 20px">
+          <h3>Closed-shell thermochemistry is easy</h3>
+          <p>On the TCIT set the test MAE is about 2.4 kcal/mol for ΔH<sub>f</sub>(298 K), about 1.1 cal/mol·K for entropy and under 0.5 cal/mol·K for C<sub>v</sub>, with training, validation and test errors close together.</p>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b>What it was trained on</b><small>The TCIT dataset, five properties.</small></summary>
+          <div class="si-b">
+        <p><b>Closed-shell check:</b> EGAT trained on the TCIT dataset for ΔH<sub>f</sub> at 0 and 298 K, S, ΔG<sub>f</sub> and C<sub>v</sub>.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>How it was trained</b><small>One property at a time, with an ensemble for uncertainty.</small></summary>
+          <div class="si-b">
+        <p>Atom and bond features go in as on the <a href="../egat-molecules/">molecules page</a>. Single-task models minimise the mean absolute error with Adam and stop early when validation error stops falling.</p>
+          </div>
+        </details>
+      </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-2">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 2 · Size</p>
+        <div class="fx-c">
+          <h2>Which molecules are harder?</h2>
+          <p>The same models, sorted by how many atoms a molecule has.</p>
+        </div>
+      </div>
+        <figure class="fx-f">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatos_trends_phone.webp" width="900" height="2503"><img src="../../assets/img/egatos_trends.webp" width="1600" height="479" loading="lazy" alt="Error against number of atoms with the size histogram: highest for the smallest molecules, flat from about 10 to 26 atoms, scattered above. Parity plots for ΔHf at 298 K and Cv on the TCIT set follow the diagonal."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · (A) Error by molecule size, under a histogram of how many molecules have each size. (B) Predicted against true ΔH<sub>f</sub> and (C) C<sub>v</sub>.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <p>Error is lowest for molecules of 10–20 atoms and climbs past about 25 atoms, where the data thin out.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="fx" id="fig-3">
+      <div class="fx-h">
+        <p class="fx-l"><span></span>Fig. 3 · Open-shell</p>
+        <div class="fx-c">
+          <h2>Can it learn radicals, ions and broken bonds?</h2>
+          <p>Each result sits beside a null model that only knows the average.</p>
+        </div>
+      </div>
+        <figure class="fx-f" style="max-width: 860px; margin-left: auto; margin-right: auto">
+          <picture><source media="(max-width: 760px)" srcset="/assets/img/egatos_openshell_phone.webp" width="900" height="1182"><img src="../../assets/img/egatos_openshell.webp" width="1600" height="1072" loading="lazy" alt="MAE for open-shell datasets: BDE (OS-TCIT, ALFABET, reaction variants), IP (OS-TCIT, NIST, Dandu), EA, HAE and HCE, with horizontal null-model lines."></picture>
+          <figcaption><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Open-shell properties against their mean-predictor baselines (horizontal lines). “Reaction” marks models that see parent and fragments.</figcaption>
+        </figure>
+      <div class="fx-h">
+        <p class="fx-l"></p>
+        <div class="fx-c">
+          <h3>Open-shell results range from good to barely better than a guess</h3>
+          <p>Test MAE for each open-shell set, with the mean predictor for comparison (values read from the chapter’s figure, kcal/mol):</p>
+          <div role="img" aria-label="Bar chart of test error for each open-shell set beside its null model, in kcal/mol. Bond dissociation: ALFABET 2.2, OS-TCIT as reactions 4.6, ALFABET-40K as reactions 4.9, OS-TCIT 7.1, null 8.1. Ionisation: Dandu 5.8, NIST 7, OS-TCIT 15.5, null 17.8. Electron affinity 8.3, null 16.2. HAE as reactions 14.3, HAE 14.4, null 15.7. HCE 15.7, null 19.6." style="margin: 8px 0 18px"><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 11.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">2.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 23.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.6 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET-40K (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 24.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.9 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 40.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · Dandu</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 29.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">5.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · NIST</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 77.5%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.5 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 89.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">17.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 41.5%; background: #AF7100; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 81.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">16.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 71.5%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 72.0%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.4 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #4D5F5F; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 98.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">19.6 </span></div><p style="margin: 6px 0 0; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">test MAE in kcal/mol; grey bars are the mean-predictor baselines</p></div>
+          <ul><li><b>BDE works.</b> On ALFABET the molecular model reaches about 2 kcal/mol. On OS-TCIT, framing BDE as a reaction cut the error from about 7 to under 5 kcal/mol.</li><li><b>IP depends on the dataset.</b> The two experimental sets reach 6–7 kcal/mol; open-shell TCIT ionisation potentials are only a little better than the mean.</li><li><b>HAE and HCE barely beat the null model</b>, and the reaction framing did nothing for HAE.</li></ul>
+          <p>The chapter as written in my thesis describes these results more generously than the figure supports. The honest reading is that the architecture is not the bottleneck: the same model does well on ALFABET and the experimental IP sets and poorly on several OS-TCIT targets, which points at those labels or their size.</p>
+          <p>That is the next thing to check, along with spin-aware inputs (multiplicity, radical-site flags) that the current features do not have.</p>
+        </div>
+      </div>
+      <div class="si">
+        <p>Methods</p>
+        <details>
+          <summary><i>Method</i><b>The group’s open-shell set</b><small>Five properties, each with its own model.</small></summary>
+          <div class="si-b">
+        <p><b>Open-shell TCIT (OS-TCIT):</b> bond dissociation energy (BDE), ionisation potential (IP), electron affinity (EA), hydrogen-atom exchange (HAE) and HCE, each as its own single-task model.</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Data from elsewhere</b><small>One bond-energy set and two ionisation sets.</small></summary>
+          <div class="si-b">
+        <p><b>External sets:</b> ALFABET bond dissociation energies, and two ionisation-potential sets (NIST and Dandu).</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>Molecule or reaction?</b><small>The same question, asked in two ways.</small></summary>
+          <div class="si-b">
+        <p><b>Two framings:</b> the molecular model from the <a href="../egat-molecules/">molecules work</a>, which for ALFABET predicts a molecule’s lowest BDE, and the reaction model, which sees parent and fragment graphs (marked “Reaction” in the figures).</p>
+          </div>
+        </details>
+        <details>
+          <summary><i>Method</i><b>The null model</b><small>The bar every result has to clear.</small></summary>
+          <div class="si-b">
+        <p><b>Baseline:</b> a null model that predicts the training-set mean, so each MAE can be read against “knows nothing”. All splits are random 80/10/10.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 72px">
-      <p style="flex: 1 1 200px; margin: 0; font: 500 13px 'IBM Plex Mono', monospace; color: #4D5F5F; display: flex; align-items: center; gap: 8px; align-self: flex-start"><span style="display: inline-block; width: 18px; height: 3px; background: #F6B84D"></span>Results</p>
-      <div style="flex: 999 1 620px; min-width: 0; max-width: 720px; font-size: 17.5px; line-height: 1.62">
-        <h2 style="margin: 0 0 20px; font: 720 30px/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em">What we found</h2>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Closed-shell thermochemistry is easy</h3>
-        <p style="margin: 0 0 16px">On the TCIT set the test MAE is about 2.4 kcal/mol for ΔH<sub>f</sub>(298 K), about 1.1 cal/mol·K for entropy and under 0.5 cal/mol·K for C<sub>v</sub>, with training, validation and test errors close together. Error is lowest for molecules of 10–20 atoms and climbs past about 25 atoms, where the data thin out.</p>
-        <h3 style="margin: 28px 0 10px; font: 700 21px/1.25 'Bricolage Grotesque', sans-serif">Open-shell results range from good to barely better than a guess</h3>
-        <p style="margin: 0 0 16px">Test MAE for each open-shell set, with the mean predictor for comparison (values read from the chapter’s figure, kcal/mol):</p>
-        <div role="img" style="margin: 8px 0 18px"><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 11.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">2.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 23.0%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.6 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · ALFABET-40K (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 24.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">4.9 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.5%; background: #007273; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">BDE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 40.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.1 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · Dandu</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 29.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">5.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · NIST</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 35.0%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 77.5%; background: #3568B2; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.5 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">IP · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 89.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">17.8 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 41.5%; background: #AF7100; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">8.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">EA · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 81.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">16.2 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT (reaction)</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 71.5%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.3 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 72.0%; background: #BD4238; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">14.4 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HAE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · OS-TCIT</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 78.5%; background: #4D5F5F; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">15.7 </span></div><div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 12px; align-items: center; margin: 0 0 8px"><span style="font-size: 15px">HCE · null</span><span style="display: block; height: 14px; background: #DFEDED; border-radius: 3px"><span style="display: block; height: 14px; width: 98.0%; background: #9BB0AF; border-radius: 3px"></span></span><span style="font: 500 13px 'IBM Plex Mono', monospace">19.6 </span></div><p style="margin: 6px 0 0; font: 400 12.5px 'IBM Plex Mono', monospace; color: #4D5F5F">test MAE in kcal/mol; grey bars are the mean-predictor baselines</p></div>
-        <ul style="margin: 0 0 16px; padding-left: 22px"><li style="margin: 0 0 10px"><b>BDE works.</b> On ALFABET the molecular model reaches about 2 kcal/mol. On OS-TCIT, framing BDE as a reaction cut the error from about 7 to under 5 kcal/mol.</li><li style="margin: 0 0 10px"><b>IP depends on the dataset.</b> The two experimental sets reach 6–7 kcal/mol; open-shell TCIT ionisation potentials are only a little better than the mean.</li><li style="margin: 0 0 10px"><b>HAE and HCE barely beat the null model</b>, and the reaction framing did nothing for HAE.</li></ul>
-        <p style="margin: 0 0 16px">The chapter as written in my thesis describes these results more generously than the figure supports. The honest reading is that the architecture is not the bottleneck: the same model does well on ALFABET and the experimental IP sets and poorly on several OS-TCIT targets, which points at those labels or their size. That is the next thing to check, along with spin-aware inputs (multiplicity, radical-site flags) that the current features do not have.</p>
-      </div>
-    </section>
-
-    <section style="margin-top: 56px">
-      <h2 style="margin: 0 0 24px; font: 720 24px 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em">Figures from the thesis</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px">
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatos_tcit_720.webp" srcset="/assets/img/egatos_tcit_720.webp 720w, /assets/img/egatos_tcit.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1028" loading="lazy" alt="Bar chart of EGAT train, test and validation MAE on the TCIT dataset: ΔHf at 0 K and 298 K and ΔGf around 2.2–2.4 kcal/mol, entropy about 1.1 cal/mol·K, Cv below 0.5 cal/mol·K." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 1</b> · Closed-shell thermochemistry on the TCIT dataset.</figcaption>
-        </figure>
-        <figure style="margin: 0">
-          <img src="../../assets/img/egatos_openshell_720.webp" srcset="/assets/img/egatos_openshell_720.webp 720w, /assets/img/egatos_openshell.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="1072" loading="lazy" alt="MAE for open-shell datasets: BDE (OS-TCIT, ALFABET, reaction variants), IP (OS-TCIT, NIST, Dandu), EA, HAE and HCE, with dashed null-model lines." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 2</b> · Open-shell properties against their mean-predictor baselines (dashed lines).</figcaption>
-        </figure>
-        <figure style="margin: 0; grid-column: 1 / -1">
-          <img src="../../assets/img/egatos_trends_720.webp" srcset="/assets/img/egatos_trends_720.webp 720w, /assets/img/egatos_trends.webp 1600w" sizes="(max-width: 760px) 100vw, 1116px" width="1600" height="479" loading="lazy" alt="Error against number of atoms with the size histogram, and parity plots for ΔHf at 298 K and Cv on the TCIT set." style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C5D5D5; border-radius: 6px">
-          <figcaption style="margin-top: 12px; font-size: 15.5px; line-height: 1.5"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">Fig. 3</b> · Error by molecule size, and parity for ΔH<sub>f</sub> and C<sub>v</sub>.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <p style="margin: 64px 0 0; padding-top: 20px; border-top: 1px solid #C5D5D5; font-size: 14.5px; line-height: 1.5; color: #4D5F5F">Figures 1–3: chapter 5 of <a href="https://doi.org/10.25394/PGS.30355885">my thesis</a>, Purdue, 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; panels are stacked on phones.</p>
 
     <p style="margin: 64px 0 0"><a href="../" style="font-size: 16px">← All projects</a></p>
   <aside class="fld-band" data-reveal><div class="fld-art" aria-hidden="true"><img src="../../assets/img/field-band.svg" alt="" width="1600" height="420" decoding="async" loading="lazy"><canvas data-field-art="interference:7739"></canvas></div><p class="fld-cap">Computed, not drawn<b>The field behind this page is a Monte Carlo sample of a hydrogenic <i>5s</i> density, |&#968;|&#178;; this band is two coherent sources added. The browser redraws both while you read.</b></p></aside></main>
