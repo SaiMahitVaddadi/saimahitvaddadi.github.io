@@ -16,6 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/field.css">
+<link rel="stylesheet" href="../../assets/kinetic.css">
 <style>
 body{background:#EEF8F8}
 a{color:#007273}a:hover{color:#122323}
@@ -38,6 +39,7 @@ a{color:#007273}a:hover{color:#122323}
 .m-rise{animation:mRise .9s ease-out both}
 @media (prefers-reduced-motion: reduce){.m-spin,.m-spin-fast,.m-spinr,.m-flow,.m-draw,.m-bob,.m-pulse,.m-breathe,.m-rise{animation:none!important;stroke-dashoffset:0}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("kin-wait")</script>
 <noscript><style>header nav[data-mn]>div{display:flex!important}.mn{display:none!important}</style></noscript>
 </head>
 <body>
@@ -302,6 +304,7 @@ a{color:#007273}a:hover{color:#122323}
 
 <script src="../../assets/motion.js" defer></script>
 <script src="../../assets/field.js" defer></script>
+<script src="../../assets/kinetic.js" defer></script>
 <script src="../../assets/dc.js"></script>
 <script src="../../assets/dc/ChemLab--projects-chemlab.js"></script>
 <script src="../../assets/nav.js"></script>
