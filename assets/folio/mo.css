@@ -1,0 +1,100 @@
+/* Patterns that grow, and the contact page. Own file, so the shared stylesheet's cache can't break it. */
+.mo-art{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.mo-art canvas,.mo-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:100% 50%}
+.mo-art canvas{opacity:0;transition:opacity .8s}.mo-art canvas[data-on]{opacity:1}
+.mo-top,.mo-hi{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(600px,calc(100svh - 62px),860px);padding:72px 0}
+.mo-top>.fo-wrap,.mo-hi>.fo-wrap{width:100%}
+.mo-say{width:fit-content;max-width:min(100%,560px)}
+.fo .mo-top h1{font-weight:780;font-size:clamp(58px,8.6vw,128px);line-height:.92;letter-spacing:-.045em;margin:14px 0 12px;max-width:none}
+.fo .mo-soon{font:730 clamp(24px,2.6vw,36px)/1.1 var(--disp);letter-spacing:-.015em;color:var(--hot);margin-bottom:18px}
+.mo-top .fo-lead{color:#D3E2E1;max-width:24em}
+.fo .mo-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:clamp(26px,3.4vw,46px)}
+.fo .mo-head h2,.fo .mo-two h2,.fo .mo-end h2{font-size:clamp(34px,5vw,68px);line-height:.98;letter-spacing:-.032em}
+.mo-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,90px);align-items:center}
+.mo-two .fo-lead{margin-top:18px}
+
+.mo-pick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,24px)}
+.mo-ab{position:relative}
+.mo-ab .mo-pic{border-radius:20px;overflow:hidden;aspect-ratio:4/5;outline:3px solid transparent;outline-offset:5px}
+.mo-ab img{width:100%;height:100%;object-fit:cover;display:block}
+.mo-tag{display:block;margin-top:16px;font:640 clamp(16px,1.5vw,20px)/1.25 var(--disp)}
+.mo-ok{position:absolute;top:14px;right:14px;width:46px;height:46px}
+.mo-ok circle{fill:var(--hot)}.mo-ok path{fill:none;stroke:#0a1919;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mo-a .mo-pic{outline-color:var(--hot)}.mo-b .mo-ok{opacity:0}.mo-b{opacity:.5}
+.mo-go .mo-pick.is-up .mo-a .mo-pic{animation:moRing 9s infinite}
+.mo-go .mo-pick.is-up .mo-b .mo-pic{animation:moRing 9s -4.5s infinite}
+.mo-go .mo-pick.is-up .mo-a{animation:moDim 9s infinite}.mo-go .mo-pick.is-up .mo-b{animation:moDim 9s -4.5s infinite}
+.mo-go .mo-pick.is-up .mo-a .mo-ok{animation:moOk 9s infinite}.mo-go .mo-pick.is-up .mo-b .mo-ok{animation:moOk 9s -4.5s infinite}
+@keyframes moRing{0%,4%{outline-color:transparent;transform:none}9%,46%{outline-color:#F6B84D;transform:scale(1.015)}50%,100%{outline-color:transparent;transform:none}}
+@keyframes moDim{0%,46%{opacity:1}52%,96%{opacity:.5}100%{opacity:1}}
+@keyframes moOk{0%,6%{opacity:0;transform:scale(.2)}10%{opacity:1;transform:scale(1.18)}13%,46%{opacity:1;transform:none}50%,100%{opacity:0;transform:scale(.6)}}
+
+.fo .mo-wall,.fo .mo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fo .mo-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mo-tile{position:relative;overflow:hidden;background:var(--bg);aspect-ratio:1}
+.mo-tile .mo-pic{position:absolute;inset:0;overflow:hidden}
+.mo-tile img,.mo-tile canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.mo-tile:hover img,.mo-tile:hover canvas{transform:scale(1.09)}
+.fo .mo-tile p{position:absolute;left:14px;bottom:14px;font:660 clamp(15px,1.35vw,19px)/1 var(--disp);letter-spacing:-.01em;color:var(--fg);background:var(--bg);padding:9px 13px 10px;border-radius:999px}
+.is-turn img,.mo-row img{animation:moTurn 90s linear infinite}.mo-row li:nth-child(even) img{animation-direction:reverse}
+.is-turn:hover img,.mo-row .mo-tile:hover img{animation-duration:90s}
+@keyframes moTurn{to{rotate:360deg}}
+.mo-go .mo-tile{clip-path:inset(50% round 50%);transition:clip-path 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*90ms)}
+.mo-go .mo-tile.is-up{clip-path:inset(0 round 0)}
+.fo .mo-draws{padding-bottom:0}.fo .mo-same{padding-bottom:0}
+
+.fo .mo-sw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border-radius:22px;overflow:hidden}
+.mo-sw li{display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 6px 0;min-height:330px}
+.mo-sw b{font:760 clamp(30px,3.6vw,50px)/1 var(--disp);letter-spacing:-.04em}
+.mo-sw i{display:grid;place-items:center;width:min(74px,84%);height:46px;border-radius:999px;font:680 18px/1 var(--disp);font-style:normal}
+.mo-sw span{margin-top:auto;width:calc(100% + 12px);height:88px}
+.mo-go .mo-sw li{clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*60ms)}
+.mo-go .mo-sw li.is-up{clip-path:inset(0)}
+
+.mo-screens{width:100%;height:auto;display:block;overflow:visible}
+.mo-screens .s{fill:#fff;stroke:#122323;stroke-width:3}.mo-screens .p{fill:#007273}.mo-screens .l{fill:#B9CCCC}
+.mo-screens g:nth-child(2) .p{fill:#B3542F}.mo-screens g:nth-child(3) .p{fill:#F6B84D}
+.mo-screens .ok circle{fill:#F6B84D;stroke:#122323;stroke-width:3}.mo-screens .ok path{fill:none;stroke:#122323;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mo-screens text{font:620 19px var(--disp);fill:#122323}
+.mo-screens .scan{fill:#F6B84D;opacity:0}
+.mo-go .mo-screens.is-up .scan{animation:moScan 1.3s cubic-bezier(.6,0,.3,1) both;animation-delay:calc(var(--i)*.55s + .2s)}
+.mo-go .mo-screens .ok>*{transform:scale(0)}
+.mo-go .mo-screens.is-up .ok>*{animation:moPop .5s cubic-bezier(.3,1.8,.45,1) both;animation-delay:calc(var(--i)*.55s + 1.35s)}
+@keyframes moScan{0%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(var(--d))}}
+@keyframes moPop{from{transform:scale(0)}to{transform:none}}
+
+.mo-end h2{margin-bottom:20px}
+.fo .mo-go2{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+
+/* these bands meet edge to edge, so the shared slanted entrance would cover the pictures above them */
+.mo-ask,.mo-draws,.mo-same{margin-top:0!important;padding-top:clamp(60px,7vw,104px)!important;animation:none!important}
+
+/* contact */
+.mo-hi .mo-say{max-width:min(100%,820px)}
+.fo .mo-hi h1{font-weight:780;font-size:clamp(60px,9.4vw,140px);line-height:.92;letter-spacing:-.045em;margin:0 0 18px;max-width:none}
+.fo .mo-mail{font:740 clamp(25px,4.7vw,66px)/1.12 var(--disp);letter-spacing:-.035em;margin:clamp(24px,4vw,44px) 0 26px}
+.mo-mail a{text-decoration:none;background:linear-gradient(#F6B84D,#F6B84D) 0 94%/100% .12em no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}
+.mo-mail a:hover{background-size:100% 1em}
+.fo .mo-acts,.fo .mo-else{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mo-copy{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:650 16px/1 var(--disp);cursor:pointer}
+.mo-copy[hidden]{display:none}.mo-copy:hover{border-color:var(--ours);color:var(--ours)}.mo-copy.is-done{background:var(--hot);border-color:var(--hot);color:#122323}
+.mo-copy svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.fo .mo-else{gap:8px 26px;margin-top:30px}
+.mo-else a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:640 17px/1 var(--disp);text-decoration:none}
+.mo-else a:hover{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:6px}
+.mo-else svg{width:23px;height:23px}
+
+@media(max-width:860px){
+  .fo .mo-head,.mo-two{grid-template-columns:minmax(0,1fr)}
+  .fo .mo-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fo .mo-row{grid-template-columns:repeat(6,minmax(0,1fr))}.mo-row li{grid-column:span 2}.mo-row li:nth-child(4),.mo-row li:nth-child(5){grid-column:span 3}
+  .fo .mo-sw{grid-template-columns:repeat(4,minmax(0,1fr))}.mo-sw li{min-height:210px;padding-top:24px;gap:16px}.mo-sw span{height:44px}
+  .mo-top{align-items:flex-start;min-height:max(700px,calc(100svh - 62px));padding-top:44px}
+  .mo-hi{align-items:flex-start;min-height:max(660px,calc(100svh - 62px));padding-top:48px}
+  .mo-art img{object-position:80% 100%}
+  .fo .mo-tile p{left:10px;bottom:10px;padding:8px 11px 9px}
+}
+@media(max-width:560px){.fo .mo-mail{font-size:min(8vw,34px)}.mo-screens text{display:none}.mo-screens .ok{scale:1.6}}
+[data-still] .mo-tile img,[data-still] .mo-pick *,[data-still] .mo-pick{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.mo-tile img,.mo-ab,.mo-ab *,.mo-screens *{animation:none!important}.mo-tile img,.mo-tile canvas,.mo-mail a,.mo-art canvas{transition:none!important}}
+@media print{.mo-art{display:none}}
