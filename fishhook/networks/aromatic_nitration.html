@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aromatic nitration cascade — reaction network</title>
+<title>Aromatic nitration cascade, a reaction network in Fishhook</title>
 <meta name="description" content="Benzene → nitrobenzene → aniline → acetanilide → p-nitroacetanilide.">
 <meta name="generator" content="InteractiveRxn examples/network_app/build_standalone.py">
 <meta name="color-scheme" content="light">
@@ -37,7 +37,7 @@
   --border: #e2e2df;
   --text: #1a1a1a;
   --muted: #6b6b6b;
-  --accent: #2a5db0;
+  --accent: #007273;
   --accent-hover: #1e4488;
   --chip-bg: #eef1f6;
   --chip-hover: #dfe5ee;
@@ -143,7 +143,7 @@ body {
 .gnode-step { font-size: 11px; font-weight: 700; fill: #ffffff; }
 
 .gnode-diamond { fill: #4b5563; stroke: #ffffff; stroke-width: 1.5; }
-.gnode-reaction.has-center .gnode-diamond { fill: #c4562c; }
+.gnode-reaction.has-center .gnode-diamond { fill: #B33A1A; }
 .gnode-dot { stroke: #ffffff; stroke-width: 1.5; }
 
 .gnode.is-focus .gnode-card,
@@ -247,7 +247,7 @@ body {
 /* -- the `+N` badge ------------------------------------------------------ */
 
 .gnode-more { cursor: pointer; }
-.gnode-more-box { fill: #2a5db0; opacity: 0.92; }
+.gnode-more-box { fill: #007273; opacity: 0.92; }
 .gnode-more:hover .gnode-more-box { opacity: 1; }
 
 .gnode-more-text {
@@ -720,7 +720,7 @@ body {
   cursor: pointer;
 }
 
-.sheet-inline-action:hover { border-color: #2a5db0; color: #2a5db0; }
+.sheet-inline-action:hover { border-color: #007273; color: #007273; }
 
 /* -- small viewports ----------------------------------------------------- */
 
@@ -761,6 +761,27 @@ body {
 }
 
 </style>
+<style id="fh-skin">
+@font-face{font-family:"Bricolage Grotesque";src:url(../../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ground:#fff;--ground-dot:#DFEDED;--border:#C5D5D5;--text:#122323;--muted:#4D5F5F;--accent:#007273;--accent-hover:#005B5C;--chip-bg:#EEF8F8;--chip-hover:#DFEDED;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.gnode-caption,.gnode-name,.gnode-formula,.gnode-step{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.gnode-card{filter:none}.gnode-diamond{fill:#122323}.gnode-reaction.has-center .gnode-diamond{fill:#B33A1A}.gnode-more-box{fill:#007273}
+.gedge,.gedge.is-reversible{stroke:#7E9292}.gedge-produces{stroke:#7E9292}.gedge-head{fill:#7E9292}
+.hud-island,.zoom-cluster,.hud-zoom>div,.hud-btn,.hud-coverage,.hud-legend,.hud-menu,.sheet{box-shadow:none!important;border-color:#C5D5D5!important}
+.hud-island,.hud-btn{border-radius:999px}.hud-menu,.sheet,.hud-coverage,.hud-legend{border-radius:14px}
+.island-mode,.island-control{border-radius:999px;font-size:15px;font-weight:600;min-height:36px;padding:0 15px}
+.island-mode.is-active,.island-mode.is-active:hover{background:#122323;color:#EEF8F8;font-weight:600}
+.hud-btn,.zoom-readout{font-size:15px;font-weight:600;min-height:38px}.zoom-step{min-width:38px;min-height:38px;font-size:18px;color:#122323}
+.menu-row{font-size:15px;min-height:36px}.menu-title,.legend-title,.sheet-section,.sheet-role{text-transform:none;letter-spacing:0;font-size:14px}
+.sheet-row,.sheet-note,.sheet-notes,.sheet-link-label,.legend-item,.hud-legend,.sheet-smiles,.menu-note{font-size:14px}.sheet-chip.is-active{background:#122323}
+.hud-coverage{padding:0;border:0;background:none;pointer-events:none}.coverage-line{font-size:14px;color:#4D5F5F}.coverage-notes{display:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #007273;outline-offset:2px}
+.fh-back{pointer-events:auto;align-self:flex-start;color:#007273;font:600 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;text-underline-offset:3px;margin-bottom:4px}
+.fh-in .hud-title{display:none}.fh-in .fh-back{display:none}
+@media (max-width:860px){.fh-in .hud-island{top:12px;right:auto}.fh-in .hud-zoom{top:auto;bottom:12px}.fh-in .hud-coverage{top:auto;bottom:14px;right:190px}.hud-coverage{top:132px}}
+@media (max-width:560px){.fh-in .hud-island{right:12px}.fh-in .hud-coverage{top:112px;bottom:auto;right:12px}}
+</style>
+<script id="fh-in">if (window.top !== window) document.documentElement.classList.add('fh-in');</script>
 </head>
 <body>
 <div id="app"></div>
@@ -3429,16 +3450,16 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
 
   // -- colour ---------------------------------------------------------------
 
-  var HEAT = ["#c8d6e8", "#8fb3d9", "#5f93c8", "#3f7cb8", "#d98a3c", "#c4562c", "#a32d22"];
+  var HEAT = ["#c8d6e8", "#8fb3d9", "#4E9CA0", "#3f7cb8", "#d98a3c", "#B33A1A", "#a32d22"];
   var CATEGORICAL = [
-    "#2a5db0", "#c4562c", "#3f8f5f", "#8a5cb8",
+    "#007273", "#B33A1A", "#3f8f5f", "#8a5cb8",
     "#b8912c", "#2f8f95", "#b03a6e", "#6b7280",
   ];
 
   var ELEMENT_CLASSES = [
     { id: "hydrocarbon", label: "C/H only", color: "#6b7280" },
-    { id: "oxygenate", label: "contains O", color: "#c4562c" },
-    { id: "nitrogen", label: "contains N", color: "#2a5db0" },
+    { id: "oxygenate", label: "contains O", color: "#B33A1A" },
+    { id: "nitrogen", label: "contains N", color: "#007273" },
     { id: "phosphorus", label: "contains P", color: "#b8912c" },
     { id: "sulfur", label: "contains S", color: "#8a5cb8" },
     { id: "halogen", label: "contains halogen", color: "#3f8f5f" },
@@ -3478,7 +3499,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
 
   /** What "degree" means for a node: in a bounded view, the *mechanism* degree.
    *
-   *  Colouring by in-view degree would paint the picture the budget drew rather
+   *  Coloring by in-view degree would paint the picture the budget drew rather
    *  than the mechanism it came from — every node on the outer ring would read
    *  as a dead end because the traversal stopped there. `degree_total` is on the
    *  node for exactly this, and the legend says which one it is. */
@@ -3490,7 +3511,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
     if (colorBy === "degree") return degreeColor(degreeOf(node), model.maxDegree);
     if (colorBy === "element") return elementClassOf(node.formula).color;
     if (colorBy === "component") return componentColor(model.component.get(node.id) || 0);
-    return node.role === "source" ? "#5f93c8" : node.role === "sink" ? "#3f8f5f" : "#7a8aa0";
+    return node.role === "source" ? "#4E9CA0" : node.role === "sink" ? "#3f8f5f" : "#7E9292";
   }
 
   // -- geometry -------------------------------------------------------------
@@ -3689,8 +3710,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
       line:
         payload.name + ": the whole network — " + species + " of " + species + " species, " +
         reactions + " of " + reactions + " reactions, " + ((payload.edges || []).length) +
-        " of " + ((payload.edges || []).length) + " edges. Nothing is subset, ranked or " +
-        "hidden; this file is the network.",
+        " of " + ((payload.edges || []).length) + " arrows. Nothing is hidden.",
       complete: true,
       counts: [
         { unit: "species", shown: species, total: species, complete: true },
@@ -4035,14 +4055,14 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
     // costs no pixels — and so the big title stays a non-blocking overlay.
     statLine.title = [
       DATA.description,
-      "InteractiveRxn — standalone export. No network requests, no backend.",
+      "Fishhook. This page works offline.",
       "depictions: RDKit " + (DATA.rdkit_version || "?") + " · template " + DATA.template,
       // Absent unless the build set SOURCE_DATE_EPOCH — see build_standalone.built_at.
       // The inherent provenance (source, sha256, licence, RDKit, template) is above.
       DATA.built_at ? "built " + DATA.built_at : "no build stamp (reproducible build)",
       DATA.center_matches
-        ? countOf(DATA.center_matches, "mapped reaction centre", "mapped reaction centres")
-        : "no mapped reaction centres matched",
+        ? countOf(DATA.center_matches, "mapped reaction center", "mapped reaction centers")
+        : "no mapped reaction centers matched",
       DATA.from_index
         ? "drag to pan · wheel or pinch to zoom · double-click a species to re-seed · " +
           "alt-click two species to chain between them"
@@ -4125,7 +4145,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
 
   var colourBtn = el("button", "island-control");
   colourBtn.type = "button";
-  colourBtn.title = "How species are coloured";
+  colourBtn.title = "How species are colored";
   colourBtn.appendChild(iconSvg([
     svgEl("circle", { cx: 12, cy: 12, r: 9 }),
     svgEl("path", { d: "M12 8v8M8 12h8" }),
@@ -4141,7 +4161,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
   var filterBtn = el("button", "island-control");
   filterBtn.type = "button";
   filterBtn.title = "Hide part of the graph";
-  filterBtn.appendChild(iconSvg([svgEl("path", { d: "M3 5h18l-7 8v6l-4 2v-8z" })], "#2a5db0"));
+  filterBtn.appendChild(iconSvg([svgEl("path", { d: "M3 5h18l-7 8v6l-4 2v-8z" })], "#007273"));
   filterBtn.appendChild(el("span", null, "Filters"));
   var filterBadge = el("span", "island-badge");
   filterBtn.appendChild(filterBadge);
@@ -4155,7 +4175,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
       b.el.className = b.id === displayMode ? "island-mode is-active" : "island-mode";
     });
     var mode = COLOR_MODES.filter(function (m) { return m.id === colorBy; })[0];
-    colourLabel.textContent = "Colour: " + (mode ? mode.label : "Role");
+    colourLabel.textContent = "Color: " + (mode ? mode.label : "Role");
     var n = filterCount();
     filterBadge.textContent = n ? String(n) : "";
     filterBadge.style.display = n ? "" : "none";
@@ -4208,7 +4228,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
   }
 
   function buildColourMenu(box) {
-    box.appendChild(el("div", "menu-title", "Colour species by"));
+    box.appendChild(el("div", "menu-title", "Color species by"));
     COLOR_MODES.forEach(function (m) {
       box.appendChild(menuRow(m.label, m.id === colorBy, function () {
         setColorBy(m.id);
@@ -4828,7 +4848,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
         DATA.from_index ? "Degree (mechanism)" : "Degree");
       if (DATA.from_index) {
         degreeTitle.title =
-          "Reactions in the whole mechanism, not in this view. Colouring by in-view " +
+          "Reactions in the whole mechanism, not in this view. Coloring by in-view " +
           "degree would paint every node on the outer ring as a dead end.";
       }
       legend.appendChild(degreeTitle);
@@ -4862,15 +4882,15 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
     } else {
       // Role is the default, and the default legend carries no title: the
       // three words are their own heading.
-      legend.appendChild(legendItem("#5f93c8", "source"));
-      legend.appendChild(legendItem("#7a8aa0", "intermediate"));
+      legend.appendChild(legendItem("#4E9CA0", "source"));
+      legend.appendChild(legendItem("#7E9292", "intermediate"));
       legend.appendChild(legendItem("#3f8f5f", "sink"));
     }
     legend.appendChild(legendItem("#4b5563", "reaction", true));
     // Only claim the orange diamond means something if some step actually
     // matched a mapped reference.
     if (DATA.center_matches) {
-      legend.appendChild(legendItem("#c4562c", "mapped centre", true));
+      legend.appendChild(legendItem("#B33A1A", "mapped centre", true));
     }
   }
 
@@ -5411,7 +5431,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
       unmountSheet();
       return;
     }
-    setSheetTitle(r.has_center ? "#c4562c" : "#4b5563", true, stepTitle(r));
+    setSheetTitle(r.has_center ? "#B33A1A" : "#4b5563", true, stepTitle(r));
     sheetBody.appendChild(el("code", "sheet-smiles mono",
       r.reaction_smiles || (r.from_index ? r.equation : "")));
     if (r.notes) sheetBody.appendChild(el("p", "sheet-notes", r.notes));
@@ -5561,5 +5581,6 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
 });
 
 </script>
+<script id="fh-back">(function(){var t=document.querySelector('.hud-title');if(!t)return;var a=document.createElement('a');a.className='fh-back';a.href='../networks.html';a.textContent='Back to Fishhook networks';t.insertBefore(a,t.firstChild)})();</script>
 </body>
 </html>

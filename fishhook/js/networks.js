@@ -1,6 +1,6 @@
 // Network explorer: one data model, six views (docs/network-view-modes.md).
-import { csvToNetwork } from './csv.js?v=e2cc662c';
-import { viewer3d } from './formats.js?v=e2cc662c';
+import { csvToNetwork } from './csv.js?v=7130b0e9';
+import { viewer3d } from './formats.js?v=7130b0e9';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -234,12 +234,12 @@ function barrierOf(r) {
 }
 
 // BFS over the oriented graph from the source (retro graphs: target -> precursors)
-function depths(src) {
+function depths(src, deep = S.depth) {
   const n = S.net, d = new Map([[src, 0]]);
   const queue = [src];
   while (queue.length) {
     const s = queue.shift(), k = d.get(s);
-    if (k >= S.depth) continue;
+    if (k >= deep) continue;
     const outs = n.kind === 'retro' ? n.prod.get(s) || [] : [...(n.cons.get(s) || []), ...(n.prod.get(s) || []).filter((r) => r.rev || (q(r) ?? 0) < 0)];
     for (const r of outs) {
       const o = n.kind === 'retro' ? { from: r.p, to: r.r } : oriented(r);
@@ -435,7 +435,7 @@ function paper() {
 
 // ---------------------------------------------------------------- 2. Flow
 function flow() {
-  const n = S.net, { d } = depths(S.src);
+  const n = S.net, { d } = depths(S.src, n.kind === 'example' ? 30 : S.depth);
   const layers = [];
   const far = Math.max(...d.values()) + 1;
   for (const s of n.species) {
@@ -469,7 +469,7 @@ function flow() {
   const weight = (s) => (n.sim ? (n.sim.frames[S.frame].drgep ? n.sim.frames[S.frame].drgep[+s] : n.sim.frames[S.frame].x[+s]) : (n.cons.get(s).length + n.prod.get(s).length));
   layers.forEach((L) => { if (!L) return; const live = L.filter((s) => used.has(s)); if (live.length > CAP) { live.sort((a, b) => weight(b) - weight(a)).slice(CAP).forEach((s) => { if (s !== S.src) { used.delete(s); capped++; } }); } });
   edges = edges.filter((e) => used.has(e.a) && used.has(e.b));
-  const pos = new Map(), colW = 150, rowH = 34;
+  const pos = new Map(), colW = n.kind === 'example' ? 118 : 150, rowH = 34;
   layers.forEach((L, k) => L && L.filter((s) => used.has(s)).forEach((s, i) => pos.set(s, [70 + k * colW, 40 + i * rowH])));
   for (let sweep = 0; sweep < 2; sweep++) {
     layers.forEach((L, k) => {
@@ -501,7 +501,7 @@ function flow() {
     svg += `<g data-sp="${esc(s)}" tabindex="0" role="button" class="node" transform="translate(${x},${y})"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="${fill}" stroke="#122323" stroke-width="1"${glow}/><text y="4" text-anchor="middle" class="nlabel" fill="${tc}">${esc(lab)}</text><title>${esc(sp.label)}${xf != null ? ` · mole fraction 1e${xf}` : ''}</title></g>`;
   }
   const hiddenE = E.size - edges.length;
-  $('nx-foot').innerHTML = `<span>Columns: steps from ${esc(n.sp.get(S.src).label)}; last column: not reached in that many steps.</span>${n.sim ? `<span>${S.fluxEl !== 'rates' && fr && fr.flux ? `Thicker line: more ${({ C: 'carbon', H: 'hydrogen', O: 'oxygen', N: 'nitrogen' })[S.fluxEl]} moving right now, from Cantera (log scale)` : 'Thicker line: a faster reaction right now (log scale)'}. Glow: how much is there. ${hiddenE} weaker links hidden.</span>` : ''}${capped ? `<span>${capped} less ${n.sim ? 'important (pyMARS DRGEP)' : 'connected'} species hidden (14 to a column).</span>` : ''}`;
+  $('nx-foot').innerHTML = `<span>Columns: steps from ${esc(n.sp.get(S.src).label)}; ${n.species.every((s) => d.has(s.id) || SIDE.has(s.smiles)) ? 'pick one to see more' : 'last column: not reached in that many steps'}.</span>${n.sim ? `<span>${S.fluxEl !== 'rates' && fr && fr.flux ? `Thicker line: more ${({ C: 'carbon', H: 'hydrogen', O: 'oxygen', N: 'nitrogen' })[S.fluxEl]} moving right now, from Cantera (log scale)` : 'Thicker line: a faster reaction right now (log scale)'}. Glow: how much is there. ${hiddenE} weaker links hidden.</span>` : ''}${capped ? `<span>${capped} less ${n.sim ? 'important (pyMARS DRGEP)' : 'connected'} species hidden (14 to a column).</span>` : ''}`;
   return frame(svg, Math.max(W, 400), Math.max(H, 200), 'Layered flow diagram');
 }
 
@@ -511,16 +511,16 @@ function matrix() {
   const rows = n.species.slice().sort((a, b) => ((n.cons.get(b.id).length + n.prod.get(b.id).length) - (n.cons.get(a.id).length + n.prod.get(a.id).length)));
   const cols = n.reactions.slice();
   if (n.sim) cols.sort((a, b) => (qmag(b) ?? 0) - (qmag(a) ?? 0));
-  const cell = Math.max(5, Math.min(14, Math.floor((($('nx-canvas').clientWidth || 900) - 140) / cols.length)));
-  const W = 130 + cols.length * cell, H = 30 + rows.length * cell;
+  const cell = Math.max(5, Math.min(rows.length < 20 ? 30 : 14, Math.floor((($('nx-canvas').clientWidth || 900) - 160) / cols.length)));
+  const W = 130 + cols.length * cell, H = 38 + rows.length * cell;
   const el = $('nx-canvas');
   el.innerHTML = `<div class="mx-wrap"><canvas id="nx-cv" width="${Math.round(W * devicePixelRatio)}" height="${Math.round(H * devicePixelRatio)}" style="width:${W}px;height:${H}px" role="img" aria-label="Species by reactions matrix"></canvas><div id="nx-tip" class="tip" hidden></div></div>`;
   const cv = $('nx-cv'), g = cv.getContext('2d');
   g.scale(devicePixelRatio, devicePixelRatio);
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-  g.font = `${Math.min(11, Math.max(8, cell))}px "Bricolage Grotesque",sans-serif`; g.fillStyle = '#122323'; g.textAlign = 'right';
+  g.font = `${cell > 20 ? '600 14' : Math.min(11, Math.max(8, cell))}px "Bricolage Grotesque",sans-serif`; g.fillStyle = '#122323'; g.textAlign = 'right';
   const ri = new Map(rows.map((s, i) => [s.id, i]));
-  rows.forEach((s, i) => { if (cell >= 9 || i % Math.ceil(9 / cell) === 0) g.fillText(s.label.slice(0, 18), 124, 30 + i * cell + cell * 0.9); });
+  rows.forEach((s, i) => { if (cell >= 9 || i % Math.ceil(9 / cell) === 0) g.fillText(s.label.slice(0, 18), 124, 30 + i * cell + cell * (cell > 20 ? 0.62 : 0.9)); });
   const qs = cols.map(qmag).filter((x) => x != null), qmax = Math.max(...qs, 1), qmin = Math.min(...qs, 0);
   cols.forEach((r, j) => {
     const x = 130 + j * cell, a = qmag(r), t = a == null ? 1 : (a - qmin) / (qmax - qmin || 1);
@@ -556,7 +556,7 @@ function ego() {
   const rank = (r) => qmag(r) ?? (r.r.length + r.p.length);
   prod.sort((a, b) => rank(b) - rank(a)); cons.sort((a, b) => rank(b) - rank(a));
   const cap = 14, P = prod.slice(0, cap), C = cons.slice(0, cap);
-  const W = Math.max(760, ($('nx-canvas').clientWidth || 900) - 4), H = 580, cx = W / 2, cy = H / 2 + 10, R1 = 150, R2 = 245;
+  const W = Math.max(760, ($('nx-canvas').clientWidth || 900) - 4), H = 540, cx = W / 2, cy = H / 2 + 6, R1 = 140, R2 = 225;
   let edges = '', nodes = '';
   const place = (list, side) => list.map((r, i) => {
     const span = Math.PI * 0.8, a0 = side < 0 ? Math.PI - span / 2 : -span / 2;
@@ -575,13 +575,14 @@ function ego() {
     const x = cx + R2 * Math.cos(p.a), y = cy + R2 * Math.sin(p.a);
     edges += `<line x1="${p.from.x}" y1="${p.from.y}" x2="${x}" y2="${y}" stroke="#B9CBCB" stroke-width="1"/>`;
     const o = n.sp.get(s); if (!o) continue;
-    nodes += `<g class="node" data-sp="${esc(s)}" tabindex="0" role="button" transform="translate(${x},${y})"><circle r="17" fill="#fff" stroke="#7E9292"/><text y="4" text-anchor="middle" class="nlabel">${esc(o.label.slice(0, 7))}</text><title>${esc(o.label)}</title></g>`;
+    const name = o.label.length > 13 ? o.label.slice(0, 12) + '…' : o.label, pill = Math.max(40, 18 + 7.4 * name.length);
+    nodes += `<g class="node" data-sp="${esc(s)}" tabindex="0" role="button" transform="translate(${x},${y})"><rect x="${-pill / 2}" y="-15" width="${pill}" height="30" rx="15" fill="#fff" stroke="#7E9292"/><text y="4.5" text-anchor="middle" class="nlabel">${esc(name)}</text><title>${esc(o.label)}</title></g>`;
   }
   for (const it of ring) nodes += `<g class="rnode" data-rx="${esc(it.r.id)}" tabindex="0" role="button" transform="translate(${it.x},${it.y})"><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${it.made ? '#D67A14' : '#007273'}"/><title>${esc(it.r.label)}</title></g>`;
   const pic = dep(sp, 120, 90);
   nodes += `<g class="node" data-sp="${esc(c)}" transform="translate(${cx},${cy})"><circle r="70" fill="#fff" stroke="#122323" stroke-width="2"/>${pic || `<text y="6" text-anchor="middle" class="nlabel big">${esc(sp.label)}</text>`}<text y="90" text-anchor="middle" class="nlabel big">${esc(sp.label)}</text></g>`;
   const head = `<text x="${cx - R2}" y="30" class="colhead" text-anchor="middle">made by (${prod.length})</text><text x="${cx + R2}" y="30" class="colhead" text-anchor="middle">used by (${cons.length})</text>`;
-  $('nx-foot').innerHTML = `<span>Left: what makes ${esc(sp.label)}. Right: what uses it${prod.length > cap || cons.length > cap ? ` (top ${cap} each by ${n.sim ? 'rate' : 'size'})` : ''}. Pick any circle to move there.</span>`;
+  $('nx-foot').innerHTML = `<span>Left: what makes ${esc(sp.label)}. Right: what uses it${prod.length > cap || cons.length > cap ? ` (top ${cap} each by ${n.sim ? 'rate' : 'size'})` : ''}. Pick any name to move there.</span>`;
   return frame(head + edges + nodes, W, H, 'Neighbors of ' + sp.label);
 }
 
