@@ -26,5 +26,3 @@
 - https://saimahitvaddadi.github.io/research/few-shot-chemistry/
 - https://saimahitvaddadi.github.io/research/gin-rummy/
 - https://saimahitvaddadi.github.io/research/github-mirror/
-- https://saimahitvaddadi.github.io/research/morphogen/
-- https://saimahitvaddadi.github.io/contact/
