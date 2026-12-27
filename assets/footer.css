@@ -5,7 +5,7 @@
 .ft a{color:var(--ft-ink);text-decoration:none}
 .ft a:focus-visible,.ft button:focus-visible{outline:3px solid #F6B84D;outline-offset:4px;border-radius:4px}
 /* the dark band that closes a project page runs straight into the footer, with only the amber line between them */
-main:has(>.fld-band:last-child){padding-bottom:0!important;margin-bottom:0!important}.fld-band:last-child{margin-bottom:0!important}
+html body main:has(>.fld-band:last-child){padding-bottom:0!important;margin-bottom:0!important}.fld-band:last-child{margin-bottom:0!important}
 .ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:36px 48px}
 .ft-mail p{margin:0 0 10px;font:500 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#F6B84D}
 .ft-mail a{display:inline-block;padding:4px 0 8px;font:650 clamp(26px,3.3vw,46px)/1.05 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em;background:linear-gradient(#F6B84D,#F6B84D) 0 100%/100% 3px no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1),color .2s}
