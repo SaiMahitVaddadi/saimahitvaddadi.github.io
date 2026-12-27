@@ -58,10 +58,11 @@ function Painter(F, W, H, c) { // c: bg, old, top, neu, and how hard the light i
       for (x = 0; x < W; x++) { h1[x] = b[1] * P[x] + b[2] * Q[x] + b[3] * R[x]; g1[x] = b[1] * p2[x] + b[2] * q2[x] + b[3] * r2[x] }
       h1[W] = h1[W - 1]; if (!y) h0.set(h1); if (wave) dy = (y - wy0) * (y - wy0);
       for (x = 0; x < W; x++, o += 4) {
-        var h = h1[x], e = (h - .085) * 3.2 * S; // edge, about one pixel wide
+        var h = h1[x], e;
         if (h < .02) { px[o] = c.bg[0]; px[o + 1] = c.bg[1]; px[o + 2] = c.bg[2]; continue }
-        var nx = (h1[x + 1] - h) * amp, ny = (h - h0[x]) * amp, L = 1 / Math.sqrt(1 + nx * nx + ny * ny),
+        var nx = (h1[x + 1] - h) * amp, ny = (h - h0[x]) * amp, st = nx * nx + ny * ny, L = 1 / Math.sqrt(1 + st),
           d = (.62 + nx * .55 + ny * .62) * L, m = h * 3.1; d = d < 0 ? 0 : d; m = m > 1 ? 1 : m;
+        e = (h - .085) * amp / Math.sqrt(st + .02) * .8 + .5; // an edge about one pixel wide, however big the picture is
         var sp = d - .74; sp = sp > 0 ? sp * sp * 9 : 0; if (sp > .6) sp = .6;
         var g = g1[x]; g = g > 1 ? 1 : g; var w = 1 - g; w = w * w; var k = c.lo + d * c.hi, lift = m * m * m,
           al = e < 0 ? 0 : e > 1 ? 1 : e, gl = (1 - al) * (h > .04 ? h - .04 : 0) * 6 * w, i;
@@ -93,7 +94,7 @@ var night = { bg: [12, 19, 19], lo: .1, hi: 1.22, sp: 1 }, day = { bg: [238, 248
 function look(base, old, top, neu) { return { bg: base.bg, lo: base.lo, hi: base.hi, sp: base.sp, old: old, top: top, neu: neu } }
 var LOOKS = {
   night: [look(night, [0, 86, 88], [86, 214, 202], [246, 184, 77]), look(night, [116, 28, 8], [255, 150, 120], [95, 216, 204]), look(night, [104, 62, 0], [252, 196, 92], [255, 129, 98]), look(night, [62, 40, 124], [190, 158, 255], [246, 184, 77])],
-  day: [look(day, [168, 208, 207], [206, 230, 229], [246, 184, 77])]
+  day: [look(day, [226, 208, 168], [252, 238, 206], [246, 180, 66])]
 };
 // feed and kill for coral, worms, maze and holes: the generator's presets, nudged so one can turn into the next
 var KINDS = [[.0545, .062], [.058, .065], [.029, .057], [.039, .058]];
