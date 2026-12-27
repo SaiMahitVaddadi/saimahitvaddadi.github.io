@@ -1,6 +1,6 @@
 /* "Outside work" on /about/: one card per interest. .is-wide fills the row, two plain cards share one.
    --g is the card's ground. A photo is an <img class="life-photo"> as the card's first child. */
-.life{margin-top:64px;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+.life{margin-top:64px;scroll-margin-top:28px;--disp:'Bricolage Grotesque',system-ui,sans-serif}
 .life *{box-sizing:border-box}
 .life>h2{margin:0 0 20px;font:720 26px var(--disp)}
 .life-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
