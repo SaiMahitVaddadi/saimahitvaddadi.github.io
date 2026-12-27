@@ -109,7 +109,7 @@ function race() {
   drawRace();
   const ms = D.traces.methods, rows = Object.entries(ms).sort((a, b) => b[1].best - a[1].best);
   $('race-tab').innerHTML = `<thead><tr><th>Search</th><th>Best yield</th><th>Runs</th><th>90% converted?</th></tr></thead><tbody>${rows.map(([k, m]) => `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COL[k]};margin-right:6px"></i>${NAME[k]}</td><td>${f2(m.best, 3)}</td><td>${m.n_sim}</td><td>${m.constraint ? (m.feasible ? '✓' : '✗') : 'not asked'}</td></tr>`).join('')}</tbody>`;
-  $('race-note').textContent = 'A gradient step costs 4 simulations. After 20, Bayesian optimization is already within 0.02 of the best. Differential evolution needs the most.';
+  $('race-note').textContent = 'A gradient step costs 4 simulations. After 20, Bayesian optimization is already within 0.02 of the best. trust-constr climbs highest and takes the most runs, 178.';
   $('rc-play').onclick = () => {
     if (reduced) { R.shown = Infinity; drawRace(); return; }
     const N = Math.max(...Object.values(D.traces.methods).map((m) => m.points.length));

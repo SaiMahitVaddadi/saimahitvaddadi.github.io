@@ -1,6 +1,6 @@
 // Network explorer: one data model, six views (docs/network-view-modes.md).
-import { csvToNetwork } from './csv.js?v=f17375fc';
-import { viewer3d } from './formats.js?v=f17375fc';
+import { csvToNetwork } from './csv.js?v=3474c39d';
+import { viewer3d } from './formats.js?v=3474c39d';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -294,7 +294,7 @@ const rampB = (t) => { // barrier colour: low (dark blue) -> high (amber)
   const a = [0, 114, 115], b = [205, 110, 20];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 };
-const V = '?v=f17375fc'; // stamp.py puts the build's tag here
+const V = '?v=3474c39d'; // stamp.py puts the build's tag here
 const vkey = () => S.net.id + ':' + S.mode;
 function frame(body, w, h, label) {
   S.content = { w, h };
