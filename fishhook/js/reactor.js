@@ -4,7 +4,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const f2 = (v, n = 2) => (v == null || !isFinite(v) ? '–' : (+v).toFixed(n));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COL = { bo: '#007273', random: '#7E9292', 'nelder-mead': '#7A5BA8', slsqp: '#1B7A43', 'trust-constr': '#7BAE46', de: '#D67A14' };
-const NAME = { bo: 'Bayesian optimisation', random: 'Random search', 'nelder-mead': 'Nelder–Mead', slsqp: 'SLSQP', 'trust-constr': 'trust-constr', de: 'Differential evolution' };
+const NAME = { bo: 'Bayesian optimization', random: 'Random search', 'nelder-mead': 'Nelder–Mead', slsqp: 'SLSQP', 'trust-constr': 'trust-constr', de: 'Differential evolution' };
 const FONT = 'font-family="Bricolage Grotesque,sans-serif"';
 
 function svg(w, h, body, label) { return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`; }

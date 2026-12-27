@@ -50,6 +50,33 @@ export async function loadOctet(base = 'vendor/octet.js') {
   return O;
 }
 export const octetReady = () => !!O;
+// Octet stops a bond where it meets the points of a letter's outline, and its Arial metrics give only
+// the four corners of each letter's box: a bond straight up, down or sideways slips between them and
+// runs through the letter. So trace the outline: an ellipse for the round letters, a full box for the rest.
+const INKS = new Map();
+function letterInk(size) {
+  if (INKS.has(size)) return INKS.get(size);
+  const base = O.arialInk(size), seen = new Map();
+  const ink = (text) => {
+    if (seen.has(text)) return seen.get(text);
+    const m = base(text), out = [], letters = [...text];
+    letters.forEach((ch, i) => {
+      const c = m.outline.slice(i * 4, i * 4 + 4);
+      if (c.length < 4) { out.push(...c); return; }
+      const xs = c.map((p) => p[0]), ys = c.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const round = /[OCGQS036890oce]/.test(ch), n = 32;
+      for (let k = 0; k < n; k++) {
+        const t = (k * 2 * Math.PI) / n, cx = Math.cos(t), cy = Math.sin(t), q = round ? 1 : Math.max(Math.abs(cx), Math.abs(cy));
+        out.push([(x0 + x1) / 2 + (cx / q) * (x1 - x0) / 2, (y0 + y1) / 2 + (cy / q) * (y1 - y0) / 2]);
+      }
+    });
+    const r = { ...m, outline: out };
+    seen.set(text, r);
+    return r;
+  };
+  INKS.set(size, ink);
+  return ink;
+}
 
 const f1 = (v) => Math.round(v * 10) / 10;
 const key = (a, b) => (a < b ? a + '-' + b : b + '-' + a);
@@ -107,7 +134,7 @@ function drawOctet(side, opt) {
       return { type: b.order, atoms: [idx.get(b.a), idx.get(b.b)], ...(c ? { colour: c } : {}) };
     }),
   };
-  const d = O.render(mol, STYLE, O.arialInk(STYLE.size));
+  const d = O.render(mol, STYLE, letterInk(STYLE.size));
   const s = d.scale;
   const px = (m) => { const a = side.atoms[idx.get(m)]; return [a.x * s, -a.y * s]; };
   let body = haloSvg(side, px, opt.halo, s);

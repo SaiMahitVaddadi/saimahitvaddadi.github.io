@@ -69,18 +69,18 @@ yarp-out -ima verify.pkl results.csv       # when the loop reports no active tas
     if (!sim) return chart();
     const st = sim.setup;
     const row = (a) => rowOf(sim, a);
-    return `<p class="small"><b style="color:#B33A1A">Simulated.</b> ${esc(sim.note)} ${st.starts.length} starts, ${st.tasks} targets, ${st.steps.toLocaleString()} steps, ${st.rounds - 1} rounds of ${st.batch} requests, anchor batch ${st.anchor}, reservoir ${st.reservoir}.</p>
-      <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0"><span class="seg" role="group" aria-label="Metric">${Object.keys(METRIC).map((k) => `<button type="button" data-m="${k}" aria-pressed="${k === metric}">${esc(METRIC[k][0].split(' (')[0])}</button>`).join('')}</span></div>
+    return `<p class="small"><b style="color:#B33A1A">Simulated.</b> No real YARP results here.</p>
+      <div class="row" style="margin:10px 0"><label class="pick">Show<select data-metric>${Object.keys(METRIC).map((k) => `<option value="${k}"${k === metric ? ' selected' : ''}>${esc(METRIC[k][0].split(' (')[0])}</option>`).join('')}</select></label></div>
       <div id="ex-yarp-chart">${chart()}</div>
       <div class="ex-tw"><table class="ex" style="margin-top:6px"><thead><tr><th>Selection</th><th>Labels</th><th>Regret</th><th>Error on paths</th><th>Calls / path</th><th style="text-transform:none">Within 2σ</th></tr></thead><tbody>${Object.keys(sim.arms).map(row).join('')}</tbody></table></div>
       ${(d.sims || []).slice(1).map((o) => `<p class="small" style="margin:10px 0 2px"><b>Same study, seed ${o.setup.seed}</b> (another hidden truth and anchor batch)</p><div class="ex-tw"><table class="ex"><thead><tr><th>Selection</th><th>Labels</th><th>Regret</th><th>Error on paths</th><th>Calls / path</th><th style="text-transform:none">Within 2σ</th></tr></thead><tbody>${Object.keys(o.arms).map((a) => rowOf(o, a)).join('')}</tbody></table></div>`).join('')}
-      <p class="small muted">First → last round. Regret = true barrier of the model's chosen path minus the true best; the chosen path changes only because the model's barriers change.</p>`;
+      <details style="margin-top:10px"><summary class="plus">How to read it</summary><p class="small"><b style="color:#B33A1A">Simulated.</b> ${esc(sim.note)} ${st.starts.length} starts, ${st.tasks} targets, ${st.steps.toLocaleString()} steps, ${st.rounds - 1} rounds of ${st.batch} requests, anchor batch ${st.anchor}, reservoir ${st.reservoir}.</p><p class="small muted">First → last round. Regret = true barrier of the model's chosen path minus the true best; the chosen path changes only because the model's barriers change.</p></details>`;
   }
 
   function render() {
     el.innerHTML = `<div class="ex-res"><div class="ex-card"><h3>Steps to send</h3>${tiers.length ? batchHtml() : '<p class="small muted">No batch exported.</p>'}</div><div class="ex-card"><h3>Does checking the right steps help?</h3>${simHtml()}</div></div>`;
     el.querySelectorAll('[data-tier]').forEach((b) => (b.onclick = () => { tier = b.dataset.tier; render(); }));
-    el.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { metric = b.dataset.m; render(); }));
+    el.querySelectorAll('[data-metric]').forEach((b) => (b.onchange = () => { metric = b.value; render(); el.querySelector('[data-metric]').focus(); }));
     el.querySelectorAll('[data-dl]').forEach((b) => (b.onclick = () => {
       const f = b.dataset.dl, a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([d.batch[tier][f]], { type: f.endsWith('.json') ? 'application/json' : 'text/plain' }));

@@ -32,33 +32,34 @@
 <main id="main" class="wrap page">
   <div class="page-head">
     <div><h1>Follow a molecule through a <mark>whole network</mark></h1></div>
-    <button type="button" class="btn" id="nx-add">Add your own reactions</button>
   </div>
 
   <div class="nx-top">
-    <label class="hide" for="nx-sources">Network</label><select id="nx-sources"></select>
-    <div class="seg" id="nx-modes" role="group" aria-label="How to look at it"></div>
+    <label class="hide" for="nx-sources">Network</label><select id="nx-sources"><option>Loading…</option></select>
+    <button type="button" class="btn" id="nx-add">Add your own reactions</button>
   </div>
   <p class="muted" id="nx-about" style="margin:0 4px 12px"></p>
 
   <section class="nx-panel" id="nx-panel" aria-label="Network">
+    <div class="nx-bar"><div class="seg" id="nx-modes" role="group" aria-label="How to look at it"></div>
+      <div class="nx-tools">
+      <div class="pop-wrap">
+        <button type="button" class="ib" aria-expanded="false" aria-controls="nx-pop" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+        <div class="pop" id="nx-pop" hidden>
+          <label class="pick">Find a species<input type="search" id="nx-find" list="nx-find-list" placeholder="Name or SMILES"></label><datalist id="nx-find-list"></datalist>
+          <div id="nx-paperopts"><label class="range">Steps from the start <span id="nx-depthv">4</span><input type="range" id="nx-depth" min="1" max="8" value="4"></label><label class="check"><input type="checkbox" id="nx-side" checked> Hide side products</label></div>
+          <div id="nx-thrrow" hidden><label class="pick">Lines show<select id="nx-el"><option value="C">Carbon moving</option><option value="H">Hydrogen moving</option><option value="O">Oxygen moving</option><option value="N">Nitrogen moving</option><option value="rates">Reaction rates</option></select></label><label class="range">Hide weak links<span></span><input type="range" id="nx-thr" min="0" max="90" value="25"></label></div>
+          <label class="pick">Drawing style<select id="nx-styles"><option value="acs">Journal (ACS-like)</option><option value="classic">ChemDraw classic</option><option value="present">Slides</option><option value="wire">Thin lines</option></select></label>
+          <label class="check"><input type="checkbox" id="nx-mono"> Black and white, for print</label>
+        </div>
+      </div>
+      <button type="button" class="ib" id="nx-copy" aria-label="Copy the picture (SVG)" title="Copy the picture (SVG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg></button>
+      <button type="button" class="ib" data-full="nx-panel" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    </div>
     <div class="nx-time" id="nx-timerow" hidden><button type="button" class="chip" id="nx-play">Play the ignition</button><input type="range" id="nx-time" min="0" max="63" value="0" aria-label="Time in the ignition run"><span class="mono" id="nx-tlabel"></span></div>
     <div class="nx-body">
       <div class="nx-stage">
-        <div class="nx-tools">
-          <div class="pop-wrap">
-            <button type="button" class="ib" aria-expanded="false" aria-controls="nx-pop" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
-            <div class="pop" id="nx-pop" hidden>
-              <label class="pick">Find a species<input type="search" id="nx-find" list="nx-find-list" placeholder="Name or SMILES"></label><datalist id="nx-find-list"></datalist>
-              <div id="nx-paperopts"><label class="range">Steps from the start <span id="nx-depthv">4</span><input type="range" id="nx-depth" min="1" max="8" value="4"></label><label class="check"><input type="checkbox" id="nx-side" checked> Hide side products</label></div>
-              <div id="nx-thrrow" hidden><label class="pick">Lines show<select id="nx-el"><option value="C">Carbon moving</option><option value="H">Hydrogen moving</option><option value="O">Oxygen moving</option><option value="N">Nitrogen moving</option><option value="rates">Reaction rates</option></select></label><label class="range">Hide weak links<span></span><input type="range" id="nx-thr" min="0" max="90" value="25"></label></div>
-              <label class="pick">Drawing style<select id="nx-styles"><option value="acs">Journal (ACS-like)</option><option value="classic">ChemDraw classic</option><option value="present">Slides</option><option value="wire">Thin lines</option></select></label>
-              <label class="check"><input type="checkbox" id="nx-mono"> Black and white, for print</label>
-            </div>
-          </div>
-          <button type="button" class="ib" id="nx-copy" aria-label="Copy the picture (SVG)" title="Copy the picture (SVG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg></button>
-          <button type="button" class="ib" data-full="nx-panel" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        </div>
         <div class="nx-canvas" id="nx-canvas"><div class="loading" role="status" style="min-height:440px;align-content:center"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading the network…</div></div>
         <div class="nx-zoom" id="nx-zoom"><button type="button" class="ib" id="nx-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" class="ib" id="nx-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" class="chip" id="nx-fit">Fit</button><button type="button" class="chip" id="nx-reset">Reset</button></div>
       </div>

@@ -296,11 +296,11 @@ const vkey = () => S.net.id + ':' + S.mode;
 function frame(body, w, h, label) {
   S.content = { w, h };
   if (!S.view[vkey()]) { // first look: shrink a wide scheme to the panel width, but never past legibility
-    const cw = ($('nx-canvas') && $('nx-canvas').clientWidth) || w, k = Math.max(0.5, Math.min(1, (cw - 16) / w));
-    S.view[vkey()] = { k, x: Math.max(8, (cw - w * k) / 2), y: 8 };
+    const cw = ($('nx-canvas') && $('nx-canvas').clientWidth) || w, k = Math.max(0.5, Math.min(1.5, (cw - 32) / w, h < 560 ? 680 / h : 1));
+    S.view[vkey()] = { k, x: Math.max(8, (cw - w * k) / 2), y: 12 };
   }
   const v = S.view[vkey()];
-  const vh = Math.max(420, Math.min(h + 20, 720));
+  const vh = Math.max(440, Math.min(h * Math.max(1, v.k) + 28, 720));
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${vh}" role="group" aria-label="${esc(label)} — drag to pan, Ctrl and scroll to zoom, drag a species to move it" class="nx-svg${S.mono ? ' mono' : ''} st-${S.styleName}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect class="bg" width="100%" height="100%" fill="#fff"/><g class="vp" transform="translate(${v.x},${v.y}) scale(${v.k})">${body}</g></svg>`;
 }
 // positions moved by hand, per network and view

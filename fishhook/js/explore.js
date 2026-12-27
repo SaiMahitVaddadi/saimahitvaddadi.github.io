@@ -6,8 +6,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NS = 'http://www.w3.org/2000/svg';
 const STRATS = {
-  dijkstra: 'Full graph', lazy_best_first: 'Lazy best-first', prior_best_first: 'Online prior',
-  beam5: 'Beam (width 5)', mcts: 'MCTS',
+  dijkstra: 'Check everything', lazy_best_first: 'Best first', prior_best_first: 'Best first, with a hunch',
+  beam5: 'Keep the best 5', mcts: 'Monte Carlo tree',
 };
 const S = { idx: [], net: null, sum: null, task: 0, strat: 'dijkstra', sigma: false, view: { k: 1, x: 0, y: 0 } };
 

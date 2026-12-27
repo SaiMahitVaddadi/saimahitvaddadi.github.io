@@ -6,6 +6,8 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#122323';
 // Octet draws at print size (14.4 pt bonds), small on a screen: scale the view, not the drawing
 const zoomNow = () => (octetReady() ? 2.1 : 1.15) * styleZoom();
+// a small reaction grows to fill a wide stage, up to a point; `room` is the width it has
+const grow = (w, h, room) => (room ? Math.max(zoomNow(), Math.min(zoomNow() * 1.75, (room - 40) / w, 400 / h)) : zoomNow());
 export function frame(parts, w, h, label, zoom = zoomNow()) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(w)} ${Math.ceil(h)}" width="${Math.ceil(w * zoom)}" height="${Math.ceil(h * zoom)}" role="img" aria-label="${esc(label)}">${parts}</svg>`;
 }
@@ -24,12 +26,12 @@ export function pair(rs, ps, optR, optP, { overlay = null, label = 'Reaction', w
     const W = Math.max(rW + 2 * extra, pW) + 2 * pad, H = rH + 2 * extra + 64 + pH + 2 * pad, c = W / 2, y0 = pad + 2 * extra + rH + 10, y1 = y0 + 44;
     return frame(at(c - (R.bbox[0] + R.bbox[2]) / 2, pad + extra - R.bbox[1], R.svg + over)
       + `<line x1="${c}" y1="${y0}" x2="${c}" y2="${y1 - 8}" ${line}/><path d="M${c} ${y1}l-4.5 -11h9z" fill="${INK}"/>`
-      + at(c - (P.bbox[0] + P.bbox[2]) / 2, y1 + 10 - P.bbox[1], P.svg), W, H, label);
+      + at(c - (P.bbox[0] + P.bbox[2]) / 2, y1 + 10 - P.bbox[1], P.svg), W, H, label, grow(W, H, width));
   }
   const H = Math.max(rH + 2 * extra, pH) + 2 * pad, x0 = pad + 2 * extra + rW + 18, x1 = x0 + gap - 36, y = H / 2;
   return frame(at(pad + extra - R.bbox[0], y - (R.bbox[1] + R.bbox[3]) / 2, R.svg + over)
     + `<line x1="${x0}" y1="${y}" x2="${x1 - 8}" y2="${y}" ${line}/><path d="M${x1} ${y}l-11 -4.5v9z" fill="${INK}"/>`
-    + at(pad + 2 * extra + rW + gap - P.bbox[0], y - (P.bbox[1] + P.bbox[3]) / 2, P.svg), across, H, label);
+    + at(pad + 2 * extra + rW + gap - P.bbox[0], y - (P.bbox[1] + P.bbox[3]) / 2, P.svg), across, H, label, grow(across, H, width));
 }
 
 export function arrowsScene(f, o) {
@@ -68,7 +70,9 @@ export function changeItems(f, maps) {
     ...num(c.charge).map(([m, r, p]) => [COLOURS.atom, `${el(m)} charge ${sign(r)} to ${sign(p)}`, 0]),
     ...num(c.radical).map(([m, d]) => [COLOURS.atom, `${el(m)} ${d > 0 ? 'gains' : 'loses'} ${Math.abs(d)} unpaired electron${Math.abs(d) > 1 ? 's' : ''}`, 0]),
     ...num(c.lone_pairs).map(([m, r, p]) => [COLOURS.atom, `${el(m)} lone pairs ${r} to ${p}`, 0]),
-  ].map(([col, text, main]) => ({ col, text, main: !!main }));
+  ].map(([col, text, main]) => ({ col, text, main: !!main }))
+    .reduce((out, c) => { const same = out.find((x) => x.text === c.text); if (same) same.n++; else out.push({ ...c, n: 1 }); return out; }, []) // without atom numbers, two alike read as one, counted
+    .map(({ n, ...c }) => (n > 1 ? { ...c, text: `${n} × ${c.text}` } : c));
 }
 
 // ------------------------------------------------------------ arrows that draw themselves, electrons in front

@@ -8,8 +8,10 @@
 .rx-map,.rx-detail,.rx-viewer,.ex-net,.ex-side,.ex-card,.rc-fig,.dg-card,.dg-tree,.dg-rxn,.dt-tier,.fig{background:#fff;border:1px solid var(--rule);border-radius:18px}
 .rx-detail,.rx-viewer,.ex-side,.ex-card,.dg-card,.dg-tree,.dg-rxn,.dt-tier{padding:18px 20px}
 .rx-viewer,.dg-tree,.dg-rxn,.ex-card{margin-top:18px}
-.page h2+.sub{margin-top:6px}
+.page h2+.sub{margin-top:6px}.page section>h2+:not(p){margin-top:16px}.page section>h2+p:not(.sub){margin-top:10px}.trail+section{margin-top:44px}
 .rx-tip,.ex-tip,.rc-tip{white-space:nowrap;transform:translate(12px,-34px)}
+
+.page .seg{overflow-x:auto;scrollbar-width:none}
 
 /* filter bars */
 .rx-ctl,.ex-ctl,.dg-ctl,.dt-ctl,.rc-ctl,.dg-tctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
@@ -91,6 +93,8 @@ table.heat td[data-r]{cursor:pointer}table.heat td.y{background:#DDF0E4}table.he
 table.mappa{font-size:15.5px}table.mappa .bar{width:calc(var(--w)*1.1);max-width:110px;background:#B9CBCB}table.mappa .bar.g{background:var(--accent)}
 .evidence{display:none}
 
+.pic svg{margin:0 auto}
+
 /* about */
 .trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:8px 0 0;padding:0}
 .trail li{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:14px 20px 18px}.trail svg{width:100%;height:auto;max-height:130px;display:block}.trail h2{font-size:21px;margin-top:4px}.trail p{margin:6px 0 0;font-size:17px;line-height:1.4;color:var(--muted)}
@@ -103,5 +107,4 @@ table.mappa{font-size:15.5px}table.mappa .bar{width:calc(var(--w)*1.1);max-width
   .rx-ctl label,.dg-ctl label,.ex-ctl label,.dt-ctl label{flex:1 1 100%}.rx-ctl label.check,.dg-ctl label.check,.ex-ctl label.check{flex:0 1 auto}
   .rx-ctl select,.dg-ctl select,.ex-ctl select,.dt-ctl select,.rx-ctl input[type=search],.dt-ctl input[type=search]{flex:1;width:auto;min-width:0}
   .rx-viewer,.dg-tree,.dg-rxn,.fig,.rc-fig{padding:14px}
-  .seg{overflow-x:auto;scrollbar-width:none}
 }
