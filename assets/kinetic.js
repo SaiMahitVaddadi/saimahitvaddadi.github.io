@@ -364,11 +364,11 @@
     root.classList.add("kin", "kin-go");
     const night = document.querySelector(".fo-half.is-night .fo-h1");
     $$("main h1, .fo-half .fo-h1").forEach((e) => { if (e.textContent.trim()) add(e, "title"); });
-    $$("main h2, .fo-card h3, .fo-slot h3").forEach((e) => { if (!e.closest("details,.fo-demo")) add(e, "words"); });
+    $$("main h2, .fo-card h3, .fo-slot h3, .life-card h3").forEach((e) => { if (!e.closest("details,.fo-demo")) add(e, "words"); });
     $$("main p").forEach((e) => { if (/\d/.test(e.textContent) && e.textContent.trim().length < 17 && parseFloat(getComputedStyle(e).fontSize) >= 30) add(e, "roll"); });
     $$(".fo-row b, .fo-crow b, .cv-nums b").forEach((e) => add(e, "roll"));
     $$(".cv-lane i").forEach((e) => add(e, "grow"));
-    $$(".fo-card, .fo-door, .fo-papers li, .fo-tiles li, .fo-panel, .cv-card, .cv-repos li, .mg-steps li").forEach((e) => add(e, "rise"));
+    $$(".fo-card, .fo-door, .fo-papers li, .fo-tiles li, .fo-panel, .cv-card, .cv-repos li, .mg-steps li, .life-stops li").forEach((e) => add(e, "rise"));
     $$("main svg").forEach((e) => { if (!e.closest(".fo-pic,.fo-demo,button,nav,a,.fo-open,.wb,[data-up]") && e.getBoundingClientRect().width > 22 && !e.parentElement.closest("svg")) add(e, "trace"); });
     for (const p of PHRASES) {
       const hit = phrase(p); if (!hit) continue;

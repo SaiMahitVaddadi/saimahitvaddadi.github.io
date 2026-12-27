@@ -1,0 +1,34 @@
+/* "Outside work" on /about/: one card per interest. .is-wide fills the row, two plain cards share one.
+   --g is the card's ground. A photo is an <img class="life-photo"> as the card's first child. */
+.life{margin-top:64px;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+.life *{box-sizing:border-box}
+.life>h2{margin:0 0 20px;font:720 26px var(--disp)}
+.life-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.life-card{background:var(--g,#DFEDED);border-radius:18px;overflow:hidden}
+.life-card.is-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px 40px;align-items:center;padding:36px 36px 28px 44px}
+.life-card h3{margin:0;font:760 clamp(32px,3.9vw,50px)/1.03 var(--disp);letter-spacing:-.024em;text-wrap:balance}
+.life-photo{display:block;width:100%;height:auto}
+
+.life-stops{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
+.life-stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;text-align:left;cursor:pointer;background:#fff;color:#122323;border:3px solid #122323;border-radius:16px;padding:14px 18px 15px 16px;transition:transform .35s cubic-bezier(.3,1.7,.45,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}
+.life-stop svg{width:32px;height:42px;display:block}
+.life-stop b{display:block;font:720 21px/1.2 var(--disp);letter-spacing:-.012em}
+.life-stop em{font:500 13.5px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:#4D5F5F;display:block;margin-bottom:3px}
+.life-stop span{display:block;font:400 17.5px/1.38 'STIX Two Text',Georgia,serif;margin-top:2px}
+.life-stop[aria-pressed=true]{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #122323}
+.life-stop:focus-visible{outline:3px solid #AF7100;outline-offset:4px}
+
+.life-globe{position:relative;margin:0;width:100%;max-width:540px;justify-self:center}
+.life-globe>img{display:block;width:100%;height:auto}
+.life-globe>canvas{position:absolute;left:0;top:0;width:100%;aspect-ratio:600/640;cursor:grab;touch-action:pan-y}
+.life-globe>canvas.is-held{cursor:grabbing}
+.life-globe.is-live>img{visibility:hidden}
+.life-globe>figcaption{display:none;text-align:center;font:500 13px 'IBM Plex Mono',ui-monospace,monospace;color:#4D3A12;margin-top:2px}
+.life-globe.is-live>figcaption{display:block}
+@media(max-width:860px){
+  .life-grid{grid-template-columns:minmax(0,1fr)}
+  .life-card.is-wide{grid-template-columns:minmax(0,1fr);padding:28px 18px 22px}
+  .life-globe{order:1;max-width:460px}
+  .life-stops{margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){.life-stop{transition:none}}

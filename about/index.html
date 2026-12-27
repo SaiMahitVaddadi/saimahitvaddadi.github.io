@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../assets/field.css">
 <link rel="stylesheet" href="../assets/kinetic.css">
 <link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="../assets/about/life.css">
 <style>
 body{background:#EEF8F8}
 a{color:#007273}a:hover{color:#122323}
@@ -84,7 +85,26 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 56px">
+    <section class="life" id="outside-work">
+      <h2>Outside work</h2>
+      <div class="life-grid">
+        <article class="life-card is-wide" style="--g: #FFE3B0">
+          <div>
+            <h3>Before molecules, there were maps</h3>
+            <ol class="life-stops">
+            <li><button class="life-stop" type="button" data-stop="0" aria-pressed="false"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 55C18 41 3 31 3 21a19 19 0 0 1 38 0c0 10-15 20-19 34z" fill="#D9694A" stroke="#122323" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="22" cy="21" r="6.5" fill="#fff" stroke="#122323" stroke-width="3"></circle></svg><span><em>2013</em><b>Washington, DC</b><span>I was in the 25th National Geographic Bee.</span></span></button></li>
+            <li><button class="life-stop" type="button" data-stop="1" aria-pressed="false"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 55C18 41 3 31 3 21a19 19 0 0 1 38 0c0 10-15 20-19 34z" fill="#F6B84D" stroke="#122323" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="22" cy="21" r="6.5" fill="#fff" stroke="#122323" stroke-width="3"></circle></svg><span><em>2015</em><b>Tver, Russia</b><span>I was in the International Geography Olympiad.</span></span></button></li>
+            </ol>
+          </div>
+          <figure class="life-globe" data-globe="">
+            <img src="../assets/about/globe.svg" alt="A desk globe with a pin on Washington, DC, marked 2013, and a pin on Tver, Russia, marked 2015, joined by a line" width="600" height="640" loading="lazy" decoding="async">
+            <figcaption>Drag to spin it</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 64px">
       <h2 style="flex: 1 1 200px; margin: 0; font: 720 26px 'Bricolage Grotesque', sans-serif">This site</h2>
       <div style="flex: 999 1 620px; max-width: 720px; font-size: 17.5px; line-height: 1.6">
         <p style="margin: 0 0 14px">Its colors are solved for contrast and its figures are computed at build time. It uses no cookies or third-party scripts, and the build fails if a fact or link drifts.</p>
@@ -152,7 +172,26 @@ a{color:#007273}a:hover{color:#122323}
       </div>
     </section>
 
-    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 56px">
+    <section class="life" id="outside-work">
+      <h2>Outside work</h2>
+      <div class="life-grid">
+        <article class="life-card is-wide" style="--g: #FFE3B0">
+          <div>
+            <h3>Before molecules, there were maps</h3>
+            <ol class="life-stops">
+            <li><button class="life-stop" type="button" data-stop="0" aria-pressed="false"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 55C18 41 3 31 3 21a19 19 0 0 1 38 0c0 10-15 20-19 34z" fill="#D9694A" stroke="#122323" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="21" r="6.5" fill="#fff" stroke="#122323" stroke-width="3"/></svg><span><em>2013</em><b>Washington, DC</b><span>I was in the 25th National Geographic Bee.</span></span></button></li>
+            <li><button class="life-stop" type="button" data-stop="1" aria-pressed="false"><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 55C18 41 3 31 3 21a19 19 0 0 1 38 0c0 10-15 20-19 34z" fill="#F6B84D" stroke="#122323" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="21" r="6.5" fill="#fff" stroke="#122323" stroke-width="3"/></svg><span><em>2015</em><b>Tver, Russia</b><span>I was in the International Geography Olympiad.</span></span></button></li>
+            </ol>
+          </div>
+          <figure class="life-globe" data-globe>
+            <img src="../assets/about/globe.svg" alt="A desk globe with a pin on Washington, DC, marked 2013, and a pin on Tver, Russia, marked 2015, joined by a line" width="600" height="640" loading="lazy" decoding="async">
+            <figcaption>Drag to spin it</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 64px">
       <h2 style="flex: 1 1 200px; margin: 0; font: 720 26px 'Bricolage Grotesque', sans-serif">This site</h2>
       <div style="flex: 999 1 620px; max-width: 720px; font-size: 17.5px; line-height: 1.6">
         <p style="margin: 0 0 14px">Its colors are solved for contrast and its figures are computed at build time. It uses no cookies or third-party scripts, and the build fails if a fact or link drifts.</p>
@@ -192,5 +231,7 @@ a{color:#007273}a:hover{color:#122323}
 <script src="../assets/dc.js"></script>
 <script src="../assets/dc/About--about.js"></script>
 <script src="../assets/nav.js"></script>
+<script src="../assets/about/land.js"></script>
+<script src="../assets/about/globe.js"></script>
 </body>
 </html>
