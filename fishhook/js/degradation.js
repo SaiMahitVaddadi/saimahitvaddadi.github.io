@@ -1,6 +1,6 @@
 // The Degradation page: BRICS / RECAP / rule / retro cuts of each molecule, every cut written as
 // a balanced reaction and scored by whichever thermochemistry models cover its species.
-import { drawSide, loadOctet, setDrawStyle, octetReady, styleWeight, styleZoom, COLOURS, bondKey } from './mech-render.js?v=3474c39d';
+import { drawSide, loadOctet, setDrawStyle, octetReady, styleWeight, styleZoom, COLOURS, bondKey } from './mech-render.js?v=357fd794';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -1,6 +1,6 @@
 // Network explorer: one data model, six views (docs/network-view-modes.md).
-import { csvToNetwork } from './csv.js?v=3474c39d';
-import { viewer3d } from './formats.js?v=3474c39d';
+import { csvToNetwork } from './csv.js?v=357fd794';
+import { viewer3d } from './formats.js?v=357fd794';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -294,7 +294,7 @@ const rampB = (t) => { // barrier colour: low (dark blue) -> high (amber)
   const a = [0, 114, 115], b = [205, 110, 20];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 };
-const V = '?v=3474c39d'; // stamp.py puts the build's tag here
+const V = '?v=357fd794'; // stamp.py puts the build's tag here
 const vkey = () => S.net.id + ':' + S.mode;
 function frame(body, w, h, label) {
   S.content = { w, h };
@@ -352,7 +352,7 @@ function paper() {
   const score = (s) => { const rs = [...(n.cons.get(s) || []), ...(n.prod.get(s) || [])]; const m = rs.map(qmag).filter((x) => x != null); return (onPath.has(s) ? 1e9 : 0) + (m.length ? Math.max(...m) : rs.length); };
   let hidden = 0;
   cols.forEach((c, i) => { if (c && c.length > cap) { c.sort((a, b) => score(b) - score(a)); hidden += c.length - cap; cols[i] = c.slice(0, cap); } });
-  const W = n.kind === 'mechanism' ? 104 : 150, H = n.kind === 'mechanism' ? 92 : 112, gx = n.kind === 'mechanism' ? 128 : 116, gy = 18;
+  const W = n.kind === 'mechanism' ? 104 : 150, H = n.kind === 'mechanism' ? 92 : 112, gx = n.kind === 'mechanism' ? 128 : 128, gy = 18;
   const pos = new Map();
   function bary(s) {
     const ps = [...(n.prod.get(s) || []), ...(n.cons.get(s) || [])].flatMap((r) => [...r.r, ...r.p]).filter((x) => pos.has(x));
@@ -395,12 +395,12 @@ function paper() {
       edges += `<path data-rx="${esc(r.id)}" tabindex="0" class="edge${hot ? ' hot' : ''}" d="M${sx} ${y0}H${tx}V${y1}H${ex}" fill="none" stroke="${col}" stroke-width="${hot ? 3.2 : 1.5}" stroke-linejoin="round" marker-end="url(#ah)"${fade}><title>${esc(r.label)}${B ? ` · ${B.what} ${B.v}${B.unit}` : ''}</title></path>`;
       const co = o.from.filter((s) => s !== a).map((s) => n.sp.get(s)).filter(Boolean).map((s) => s.label).slice(0, 2);
       const txt = B ? `${B.what === 'Ea' ? 'Ea ' : ''}${B.v}` : (n.kind === 'retro' ? r.label : (() => { const t = String(r.label).replace(/^\d+\.\s*/, ''); return t; })());
-      const ly = y1 - 6, mx2 = (tx + ex) / 2 + 4;
+      const ly = y1 - 6, mx2 = (tx + ex) / 2 - 2;
       // several parents can feed one child along the same last segment: label it once
       const into = (labelled[b] = labelled[b] || { n: 0, v: [], x: mx2, y: ly, fade, hot: false, at: labels.length });
       into.n++; if (B) into.v.push(B.v); into.hot = into.hot || hot;
       if (into.n > 1) continue;
-      labels += `<g data-into="${esc(b)}"${fade}><text x="${mx2}" y="${ly}" text-anchor="middle" class="elab${hot ? ' hot' : ''}">${two(txt).map((t, i, all) => `<tspan x="${mx2}" dy="${i ? 14 : (1 - all.length) * 14}">${esc(t)}</tspan>`).join('')}</text>${co.length ? `<text x="${mx2}" y="${ly + 20}" text-anchor="middle" class="elab co">+ ${esc(co.join(' + ').slice(0, 14))}</text>` : ''}</g>`;
+      labels += `<g data-into="${esc(b)}"${fade}><text x="${mx2}" y="${ly}" text-anchor="middle" class="elab${hot ? ' hot' : ''}">${two(txt).map((t, i, all) => `<tspan x="${mx2}" dy="${i ? 14 : (1 - all.length) * 14}">${esc(t)}</tspan>`).join('')}</text>${co.length ? `<text x="${mx2}" y="${ly + 20}" text-anchor="middle" class="elab co">+ ${esc(((c) => (c.length > 11 ? c.slice(0, 10) + '…' : c))(co.join(' + ')))}</text>` : ''}</g>`;
     }
   }
   for (const L of Object.values(labelled)) L.merged = L.n > 1;
