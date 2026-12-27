@@ -117,6 +117,7 @@ function haloSvg(side, pos, halo, s) {
 }
 
 // ------------------------------------------------------------------ Octet
+const ADV = { r: 0.33, l: 0.22, i: 0.22, I: 0.28, '–': 0.56, '-': 0.33, '+': 0.58, O: 0.78, N: 0.72 };
 function drawOctet(side, opt) {
   const idx = new Map(side.atoms.map((a, i) => [a.map, i]));
   const showLp = (a) => opt.electrons || (opt.lpAtoms && opt.lpAtoms.has(a.map));
@@ -169,7 +170,9 @@ function drawOctet(side, opt) {
     dots.get(m).push({ at: e.at, kind: k.startsWith('pair') ? 'lp' : 'rad', key: k });
   }
   const [x0, y0, x1, y1] = d.box;
-  return { svg: body, px, dots, bbox: [x0, y0, x1, y1], scale: s, engine: 'octet', mol };
+  // where the letters sit, so arrows can go round them
+  const ink = d.labels.map((l) => ({ x0: l.x, y0: l.y - l.size * 0.74, x1: l.x + l.size * [...String(l.text)].reduce((t, c) => t + (ADV[c] || (/[A-Z]/.test(c) ? 0.72 : 0.54)), 0), y1: l.y + l.size * 0.03 }));
+  return { svg: body, px, dots, ink, bbox: [x0, y0, x1, y1], scale: s, engine: 'octet', mol };
 }
 
 // ------------------------------------------------------------------ map-number placement
@@ -306,47 +309,81 @@ export function drawSide(side, opt = {}) {
 function mid(R, a, b) { const p = R.px(a), q = R.px(b); return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }
 function unit(x, y) { const L = Math.hypot(x, y) || 1; return [x / L, y / L]; }
 
+// points along the arc an arrow follows: bulge side is sign * (dy, -dx)
+function arcPoints(from, to, sign, sweep, n = 24) {
+  const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1, half = (sweep * Math.PI) / 360;
+  const r = L / (2 * Math.sin(half)), u = [dx / L, dy / L], v = [(sign * dy) / L, (-sign * dx) / L];
+  const c = [(from[0] + to[0]) / 2 - v[0] * r * Math.cos(half), (from[1] + to[1]) / 2 - v[1] * r * Math.cos(half)];
+  return Array.from({ length: n + 1 }, (_, k) => { const t = -half + (2 * half * k) / n; return [c[0] + r * (v[0] * Math.cos(t) + u[0] * Math.sin(t)), c[1] + r * (v[1] * Math.cos(t) + u[1] * Math.sin(t))]; });
+}
+// Each arrow tries a few ways round (which lone pair, which side to bulge, where to land) and keeps
+// the one that crosses the fewest letters, dots and atoms. What it says about the electrons is the same.
 export function arrowGeometry(arrows, R, side) {
-  const s = R.scale;
-  const all = side.atoms.map((a) => R.px(a.map));
-  const geo = arrows.map((A, i) => {
-    let from, to;
-    // start
-    if (A.from.bond) from = mid(R, ...A.from.bond);
+  const s = R.scale, ink = R.ink || [];
+  const all = side.atoms.map((a) => ({ m: a.map, at: R.px(a.map) }));
+  const dots = [...R.dots.values()].flat();
+  const inLetter = (q, pad) => ink.some((b) => q[0] > b.x0 - pad && q[0] < b.x1 + pad && q[1] > b.y0 - pad && q[1] < b.y1 + pad);
+  const turn = ([x, y], deg) => { const t = (deg * Math.PI) / 180; return [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]; };
+  // landing spots round an atom: straight on first, then swinging to either side, just clear of its letters
+  const around = (p, dir, base) => [0, 30, -30, 60, -60, 90, -90].map((deg) => {
+    const d = turn(dir, deg);
+    let r = base;
+    const spot = () => [p[0] + d[0] * r, p[1] + d[1] * r];
+    if (inLetter(p, 0)) { r = 0.25 * s; while (r < 1.1 * s && inLetter(spot(), 0.1 * s)) r += 0.05 * s; }
+    return { at: spot(), cost: Math.abs(deg) / 30 };
+  });
+  const bonds = side.bonds.map((b) => ({ k: key(b.a, b.b), p: R.px(b.a), q: R.px(b.b) }));
+  const geo = [];
+  arrows.forEach((A, i) => {
+    const own = A.from.bond ? key(...A.from.bond) : '';
+    let froms, tos;
+    if (A.from.bond) froms = [{ at: mid(R, ...A.from.bond), cost: 0 }];
     else {
       const p = R.px(A.from.atom);
       const target = A.to.bond ? (A.to.toward != null ? R.px(A.to.toward) : mid(R, ...A.to.bond)) : R.px(A.to.atom);
       const ds = (R.dots.get(A.from.atom) || []).filter((d) => (A.from.what === 'rad' ? d.kind === 'rad' : d.kind === 'lp'));
-      if (ds.length) from = ds.slice().sort((u, v) => Math.hypot(u.at[0] - target[0], u.at[1] - target[1]) - Math.hypot(v.at[0] - target[0], v.at[1] - target[1]))[0].at;
-      else { const [ux, uy] = unit(target[0] - p[0], target[1] - p[1]); from = [p[0] + ux * 0.35 * s, p[1] + uy * 0.35 * s]; }
+      if (ds.length) froms = ds.slice().sort((u, v) => Math.hypot(u.at[0] - target[0], u.at[1] - target[1]) - Math.hypot(v.at[0] - target[0], v.at[1] - target[1])).slice(0, 2).map((d, k) => ({ at: d.at, cost: 2 * k }));
+      else { const [ux, uy] = unit(target[0] - p[0], target[1] - p[1]); froms = [{ at: [p[0] + ux * 0.35 * s, p[1] + uy * 0.35 * s], cost: 0 }]; }
     }
-    // end
     if (A.to.bond) {
       const [a, b] = A.to.bond;
       if (A.to.toward != null && A.from.atom != null) {
         const t = R.px(A.to.toward), src = R.px(A.to.toward === a ? b : a);
-        const [ux, uy] = unit(src[0] - t[0], src[1] - t[1]);
-        to = [t[0] + ux * 0.45 * s, t[1] + uy * 0.45 * s];
-      } else to = mid(R, a, b);
+        tos = around(t, unit(src[0] - t[0], src[1] - t[1]), 0.45 * s);
+      } else tos = [{ at: mid(R, a, b), cost: 0 }];
     } else {
       const p = R.px(A.to.atom);
       const otherKey = A.from.bond ? (A.from.bond[0] === A.to.atom ? A.from.bond[1] : A.from.bond[0]) : null;
-      const o = otherKey != null ? R.px(otherKey) : from;
-      let [ux, uy] = unit(p[0] - o[0], p[1] - o[1]);
-      to = [p[0] + ux * 0.5 * s, p[1] + uy * 0.5 * s];
+      const o = otherKey != null ? R.px(otherKey) : froms[0].at;
+      tos = around(p, unit(p[0] - o[0], p[1] - o[1]), 0.5 * s);
     }
-    const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1;
-    // bulge away from the atoms near the chord (Octet's positive bend is n = (dy, -dx))
-    const mx = (from[0] + to[0]) / 2, my = (from[1] + to[1]) / 2;
-    const near = all.filter((q) => Math.hypot(q[0] - mx, q[1] - my) < 1.8 * s);
-    const c = near.length ? [near.reduce((t, q) => t + q[0], 0) / near.length, near.reduce((t, q) => t + q[1], 0) / near.length] : [mx, my + 1];
-    const sideSign = (dy * (mx - c[0]) - dx * (my - c[1])) >= 0 ? 1 : -1;
-    return { i, kind: A.kind, from, to, sign: sideSign, L, mx, my };
+    let best = null;
+    for (const f of froms) for (const t of tos) {
+      const from = f.at, to = t.at, dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1;
+      if (L < 0.35 * s) continue;
+      const mx = (from[0] + to[0]) / 2, my = (from[1] + to[1]) / 2;
+      // by habit, bulge away from the atoms near the chord
+      const near = all.filter((q) => Math.hypot(q.at[0] - mx, q.at[1] - my) < 1.8 * s);
+      const c = near.length ? [near.reduce((n, q) => n + q.at[0], 0) / near.length, near.reduce((n, q) => n + q.at[1], 0) / near.length] : [mx, my + 1];
+      const habit = (dy * (mx - c[0]) - dx * (my - c[1])) >= 0 ? 1 : -1;
+      for (const sign of [habit, -habit]) {
+        const g = { i, kind: A.kind, from, to, sign, L, mx, my }, pts = arcPoints(from, to, sign, sweepOf(g, s));
+        let cost = f.cost + t.cost + (sign === habit ? 0 : 1.6);
+        pts.forEach((q, k) => {
+          if (k > 1 && inLetter(q, 0.05 * s)) cost += 1.5;
+          if (dots.some((d) => d.at !== from && Math.hypot(d.at[0] - q[0], d.at[1] - q[1]) < 0.1 * s)) cost += 0.7;
+          if (k > 2 && k < 22 && all.some((d) => Math.hypot(d.at[0] - q[0], d.at[1] - q[1]) < 0.15 * s)) cost += 1;
+          if (k > 1 && k < 24 && bonds.some((b) => b.k !== own && segDist(q[0], q[1], b.p, b.q) < 0.06 * s)) cost += 0.6;
+        });
+        g.top = pts[12];
+        // two arrows bulging into the same spot
+        if (geo.some((h) => Math.hypot(h.top[0] - g.top[0], h.top[1] - g.top[1]) < 0.3 * s || (Math.hypot(h.mx - mx, h.my - my) < 0.35 * s && h.sign === sign))) cost += 8;
+        if (!best || cost < best.cost - 1e-6) best = { g, cost };
+      }
+    }
+    if (!best) { const from = froms[0].at, to = tos[0].at; best = { g: { i, kind: A.kind, from, to, sign: 1, L: Math.hypot(to[0] - from[0], to[1] - from[1]) || 1, mx: (from[0] + to[0]) / 2, my: (from[1] + to[1]) / 2, top: from } }; }
+    geo.push(best.g);
   });
-  // two arrows bulging into the same spot: flip the later one
-  for (let i = 0; i < geo.length; i++) for (let j = 0; j < i; j++) {
-    if (Math.hypot(geo[i].mx - geo[j].mx, geo[i].my - geo[j].my) < 0.35 * s && geo[i].sign === geo[j].sign) geo[i].sign *= -1;
-  }
   return geo;
 }
 

@@ -1,10 +1,10 @@
 // The first screen: one reaction (or molecule) on a stage, four ways to look at it, and a box to bring your own.
-import { drawSide, arrowGeometry, sourceAtoms, loadOctet, octetReady, COLOURS, setDrawStyle, esc } from './mech-render.js?v=8b78e33d';
-import { arrowsScene, changesScene, centerScene, pair, playScene, playPhase, playArrows, stopArrows, changeItems, forExport, still } from './scene.js?v=8b78e33d';
-import { inferFlow, readSide, splitReaction } from './arrows.js?v=8b78e33d';
-import { autoMap, isMapped, balanceMessage, counts } from './automap.js?v=8b78e33d';
-import { FORMATS, detect, selfiesToSmiles, parseXYZ, molblockAtoms, is3D, viewer3d } from './formats.js?v=8b78e33d';
-import { loadJSON, loadRDKit, rdkitStarted, apiBase, apiReady, post } from './chem.js?v=8b78e33d';
+import { drawSide, arrowGeometry, sourceAtoms, loadOctet, octetReady, COLOURS, setDrawStyle, esc } from './mech-render.js?v=a9faddba';
+import { arrowsScene, changesScene, centerScene, pair, playScene, playPhase, playArrows, stopArrows, changeItems, forExport, still } from './scene.js?v=a9faddba';
+import { inferFlow, readSide, splitReaction } from './arrows.js?v=a9faddba';
+import { autoMap, isMapped, balanceMessage, counts } from './automap.js?v=a9faddba';
+import { FORMATS, detect, selfiesToSmiles, parseXYZ, molblockAtoms, is3D, viewer3d } from './formats.js?v=a9faddba';
+import { loadJSON, loadRDKit, rdkitStarted, apiBase, apiReady, post } from './chem.js?v=a9faddba';
 
 const $ = (id) => document.getElementById(id);
 const strip = (s) => String(s || '').replace(/:\d+\]/g, ']');

@@ -1,5 +1,5 @@
 // Figures for benchmark.html. Data: data/benchmark.json, data/bench_extra.json, data/mechanisms.json.
-import { drawSide, drawArrows, arrowGeometry, sourceAtoms, loadOctet, COLOURS, bondKey } from './mech-render.js?v=8b78e33d';
+import { drawSide, drawArrows, arrowGeometry, sourceAtoms, loadOctet, COLOURS, bondKey } from './mech-render.js?v=a9faddba';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

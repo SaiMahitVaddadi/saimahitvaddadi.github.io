@@ -1,6 +1,6 @@
 // The networks page: starts the explorer and sends a picked reaction to the first page, where its arrows are drawn.
-import { initNetworks } from './networks.js?v=8b78e33d';
-import { loadJSON, loadRDKit } from './chem.js?v=8b78e33d';
+import { initNetworks } from './networks.js?v=a9faddba';
+import { loadJSON, loadRDKit } from './chem.js?v=a9faddba';
 
 const strip = (s) => String(s || '').replace(/:\d+\]/g, ']');
 async function toArrows(r) {
