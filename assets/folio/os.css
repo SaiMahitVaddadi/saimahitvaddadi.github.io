@@ -25,7 +25,7 @@
 .os .os-gh:hover,.os .os-gh:focus-visible{background:#fff;color:var(--a)}
 .os-uses-band{background:var(--g)}
 .os-uses-band .os-card{border-color:#fff}
-.os-uses{grid-template-columns:repeat(2,minmax(0,1fr))}
+.os .os-uses{grid-template-columns:repeat(2,minmax(0,1fr))}
 .os-res-band{background:#fff;padding-top:30px}
 .os-res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 48px;align-items:center}
 .os .os-plot{margin:0;background:var(--g);border-radius:18px;padding:30px 32px 26px}
@@ -103,7 +103,7 @@
   .os-steps li,.os-early{grid-template-columns:minmax(0,1fr)}
   .os-step-pic,.os-early-pic{max-width:340px}
   .os-hero,.os-res,.os-cards{grid-template-columns:minmax(0,1fr)}
-  .os-uses{grid-template-columns:minmax(0,1fr)}
+  .os .os-uses{grid-template-columns:minmax(0,1fr)}
   .os .os-plot{padding:18px 16px 14px}
 }
 
