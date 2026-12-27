@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow a reaction network, Fishhook</title>
+<meta name="description" content="Start from one molecule and let a barrier model pick the way through.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/explore.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Grow a reaction network, Fishhook">
+<meta property="og:description" content="Start from one molecule and let a barrier model pick the way through.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/explore.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="css/labs.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html">Networks</a><div class="nv" data-here><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html" aria-current="page">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head"><div><h1>Grow a network <mark>from one molecule</mark></h1><p class="lede">Every step costs energy. Pick a start and a target, and see the easiest way through.</p></div></div>
+
+  <div class="ex-ctl" role="group" aria-label="What to look for">
+    <label>Start <select id="ex-start"></select></label>
+    <label>Target <select id="ex-task"></select></label>
+    <label>Search <select id="ex-strat">
+      <option value="dijkstra">Check everything (exact)</option>
+      <option value="lazy_best_first">Best first (exact)</option>
+      <option value="prior_best_first">Best first, with a hunch</option>
+      <option value="beam5">Keep the best 5</option>
+      <option value="mcts">Monte Carlo tree search</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="ex-sigma"> Thicker line, less sure</label>
+  </div>
+
+  <div class="ex-top">
+    <div>
+      <div class="ex-net"><svg id="ex-svg" role="img" aria-label="Network grown from the start molecule"></svg><div class="ex-tip" id="ex-tip" hidden></div></div>
+      <div class="ex-key" id="ex-key"></div>
+      <p class="small muted" style="margin:8px 2px 0">Rings are steps from the start. Green is easy to reach, red is hard.</p>
+    </div>
+    <div class="ex-side" id="ex-side"><div class="loading" role="status"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading…</div></div>
+  </div>
+
+  <section class="ex-card">
+    <h2>The path, step by step</h2>
+    <p class="muted" style="margin:6px 0 0">Barriers are a model’s guess, in kcal/mol. It is off by about 10.7 on average, and no step here was checked with quantum chemistry.</p>
+    <div class="ex-steps" id="ex-steps"></div>
+  </section>
+
+  <section><h2>Which search is cheapest?</h2>
+    <div class="ex-res" id="ex-res"></div>
+  </section>
+
+  <section id="verify"><h2>What to check with real chemistry</h2>
+    <p class="sub">Check only the steps that could change the answer. The files are a real export for YARP. The curves are a simulation, not YARP results.</p>
+    <div id="ex-yarp"><div class="loading" role="status"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading…</div></div>
+  </section>
+
+  <details class="more-on"><summary>How this was made</summary>
+    <ul class="tight">
+      <li><b>Steps:</b> break two bonds, form two bonds, with every hydrogen written out. Strained rings are dropped. Pieces stay together, so they can rejoin.</li>
+      <li><b>Barrier model:</b> five gradient-boosted models, trained on Grambow et al.’s barriers (<i>Sci. Data</i> 2020, ωB97X-D3, through Heid and Green’s reaction database). The barrier is their average. The spread between them says how unsure they are.</li>
+      <li><b>Cost of a step:</b> the barrier plus one spread, so a search can’t win by finding places where the model is wrong.</li>
+      <li><b>Network:</b> three steps deep, steps of 100 kcal/mol or less. “Best” means best on the model.</li>
+    </ul>
+  </details>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/explore.js"></script>
+<script type="module" src="js/explore-yarp.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

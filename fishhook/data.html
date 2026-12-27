@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction datasets, Fishhook</title>
+<meta name="description" content="The reaction datasets behind this tool, with their licenses.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/data.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Reaction datasets, Fishhook">
+<meta property="og:description" content="The reaction datasets behind this tool, with their licenses.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/data.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="css/labs.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html">Networks</a><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv" data-here><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html" aria-current="page">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head"><div><h1>The <mark>data</mark> behind it</h1><p class="lede">Reaction energies, rates and yields, each with its source and its license.</p></div></div>
+
+  <div class="dt-note" id="dt-note"></div>
+  <div class="dt-tiers" id="dt-tiers"></div>
+  <section><div class="dt-ctl">
+      <label>Find <input type="search" id="dt-q" placeholder="Name or license"></label>
+      <label>Tier <select id="dt-tier"><option value="">All</option><option value="1">1, public</option><option value="2">2, ask first</option><option value="3">3, private</option></select></label>
+      <label>Status <select id="dt-built"><option value="">All</option><option value="built">Ready</option><option value="script">Needs a download</option></select></label>
+      <span class="muted" id="dt-count"></span>
+    </div>
+    <div class="dt-wrap" tabindex="0" role="region" aria-label="Datasets"><table class="dt" id="dt-table"></table></div>
+    <p class="small muted" style="margin-top:10px">Nothing is uploaded as a package yet. The source links go to the original data.</p>
+  </section>
+
+  <section><h2>Small apps on the way</h2>
+    <p class="sub">Web apps for three energy models. None is online yet.</p>
+    <div class="dt-wrap" tabindex="0" role="region" aria-label="Models"><table class="dt" id="sp-table"></table></div>
+    <p class="small muted" id="sp-models" style="margin-top:10px"></p>
+  </section>
+
+  <section><h2>More open chemistry data</h2>
+    <p class="sub">Barriers, bond strengths, radicals, yields, enzymes and more. Licenses were read at the source where they could be.<span id="sv-docwrap" hidden> <a id="sv-doc" href="#">The full survey</a></span></p>
+    <div id="sv-bars"></div>
+    <div class="dt-ctl" style="margin-top:14px">
+      <label>Find <input type="search" id="sv-q" placeholder="Dataset or property"></label>
+      <label>Kind <select id="sv-class"><option value="">All</option></select></label>
+      <span class="muted" id="sv-count"></span>
+    </div>
+    <div class="dt-wrap" tabindex="0" role="region" aria-label="Survey"><table class="dt" id="sv-table"></table></div>
+  </section>
+  <p class="small muted" style="margin-top:26px">Each dataset belongs to the people who made it. Please cite them.</p>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/data.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

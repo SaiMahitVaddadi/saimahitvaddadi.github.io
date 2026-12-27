@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction networks, Fishhook</title>
+<meta name="description" content="Walk through whole reaction networks: glycolysis, combustion, routes to a drug, or your own list of reactions.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/networks.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Reaction networks, Fishhook">
+<meta property="og:description" content="Walk through whole reaction networks: glycolysis, combustion, routes to a drug, or your own list of reactions.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/networks.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html" aria-current="page">Networks</a><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head">
+    <div><h1>Follow a molecule through a <mark>whole network</mark></h1></div>
+    <button type="button" class="btn" id="nx-add">Add your own reactions</button>
+  </div>
+
+  <div class="nx-top">
+    <label class="hide" for="nx-sources">Network</label><select id="nx-sources"></select>
+    <div class="seg" id="nx-modes" role="group" aria-label="How to look at it"></div>
+  </div>
+  <p class="muted" id="nx-about" style="margin:0 4px 12px"></p>
+
+  <section class="nx-panel" id="nx-panel" aria-label="Network">
+    <div class="nx-time" id="nx-timerow" hidden><button type="button" class="chip" id="nx-play">Play the ignition</button><input type="range" id="nx-time" min="0" max="63" value="0" aria-label="Time in the ignition run"><span class="mono" id="nx-tlabel"></span></div>
+    <div class="nx-body">
+      <div class="nx-stage">
+        <div class="nx-tools">
+          <div class="pop-wrap">
+            <button type="button" class="ib" aria-expanded="false" aria-controls="nx-pop" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+            <div class="pop" id="nx-pop" hidden>
+              <label class="pick">Find a species<input type="search" id="nx-find" list="nx-find-list" placeholder="Name or SMILES"></label><datalist id="nx-find-list"></datalist>
+              <div id="nx-paperopts"><label class="range">Steps from the start <span id="nx-depthv">4</span><input type="range" id="nx-depth" min="1" max="8" value="4"></label><label class="check"><input type="checkbox" id="nx-side" checked> Hide side products</label></div>
+              <div id="nx-thrrow" hidden><label class="pick">Lines show<select id="nx-el"><option value="C">Carbon moving</option><option value="H">Hydrogen moving</option><option value="O">Oxygen moving</option><option value="N">Nitrogen moving</option><option value="rates">Reaction rates</option></select></label><label class="range">Hide weak links<span></span><input type="range" id="nx-thr" min="0" max="90" value="25"></label></div>
+              <label class="pick">Drawing style<select id="nx-styles"><option value="acs">Journal (ACS-like)</option><option value="classic">ChemDraw classic</option><option value="present">Slides</option><option value="wire">Thin lines</option></select></label>
+              <label class="check"><input type="checkbox" id="nx-mono"> Black and white, for print</label>
+            </div>
+          </div>
+          <button type="button" class="ib" id="nx-copy" aria-label="Copy the picture (SVG)" title="Copy the picture (SVG)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg></button>
+          <button type="button" class="ib" data-full="nx-panel" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <div class="nx-canvas" id="nx-canvas"><div class="loading" role="status" style="min-height:440px;align-content:center"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading the network…</div></div>
+        <div class="nx-zoom" id="nx-zoom"><button type="button" class="ib" id="nx-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" class="ib" id="nx-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" class="chip" id="nx-fit">Fit</button><button type="button" class="chip" id="nx-reset">Reset</button></div>
+      </div>
+      <aside class="nx-detail" id="nx-detail" aria-live="polite" aria-label="What you picked"></aside>
+    </div>
+    <div class="nx-foot" id="nx-foot"></div>
+  </section>
+  <p class="status" id="nx-status" role="status" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="box" id="nx-csv" aria-labelledby="nx-csv-h">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="nx-csv-h" style="font-size:26px">Add your own reactions</h2><button type="button" class="ib" id="nx-csvclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p style="margin:8px 0 0">One reaction to a line: a name, then the reaction. Barriers and energies are optional. It all stays in your browser.</p>
+    <div class="drop" id="nx-drop"><p>Drop a CSV file here</p><div class="row" style="justify-content:center"><button type="button" class="btn" onclick="document.getElementById('nx-file').click()">Choose a file</button><button type="button" class="btn" id="nx-sample">Try the sample</button></div><input type="file" id="nx-file" class="hide" tabindex="-1" aria-label="Choose a CSV file" accept=".csv,.tsv,text/csv"></div>
+    <label class="lbl" for="nx-paste">Or paste it</label>
+    <textarea id="nx-paste" rows="5" spellcheck="false" placeholder="label,reaction_smiles,notes,barrier,dG&#10;Kolbe–Schmitt,Oc1ccccc1.O=C=O>>OC(=O)c1ccccc1O,,,"></textarea>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="nx-pastego">Draw the network</button></div>
+    <p class="status" id="nx-csvstatus" aria-live="polite"></p>
+  </dialog>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/networks-page.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

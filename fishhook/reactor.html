@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best conditions for a reaction, Fishhook</title>
+<meta name="description" content="Six optimizers race for the best yield on a real combustion mechanism.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/reactor.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Best conditions for a reaction, Fishhook">
+<meta property="og:description" content="Six optimizers race for the best yield on a real combustion mechanism.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/reactor.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="css/labs.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html">Networks</a><div class="nv" data-here><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html" aria-current="page">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head"><div><h1>Find the <mark>best conditions</mark></h1><p class="lede">Turning methane into carbon monoxide, on a real combustion mechanism. Where is the yield highest, and who finds it first?</p></div></div>
+
+  <section class="rc-sec" id="race"><h2>Six ways to search, racing</h2><p class="sub">Each one pays for every simulation it runs. Watch who gets to the top first.</p>
+    <div class="rc-ctl"><button type="button" class="btn primary" id="rc-play">Play the race</button><span class="muted" id="rc-step"></span></div>
+    <div class="rc-grid"><div class="rc-fig" id="race-fig"><div class="rc-tip" hidden></div></div><div><div style="overflow-x:auto"><table class="rc" id="race-tab"></table></div><p class="small muted" id="race-note" style="margin-top:10px"></p></div></div>
+  </section>
+  <section class="rc-sec" id="surface"><h2>The hill they climb</h2><p class="sub">Each square is one simulation. Darker is not better or worse: read the scale, or point at a square for its numbers.</p>
+    <div class="rc-ctl"><div class="seg" id="sf-q" role="group" aria-label="What to show"></div><span class="lbl">Time inside</span><div class="seg" id="sf-tau" role="group" aria-label="Residence time"></div><select id="sf-over" aria-label="Show where one search looked"></select></div>
+    <div class="rc-fig" id="sf-fig"><div class="rc-tip" hidden></div></div><p class="small muted" id="sf-cap" style="margin:8px 2px 0"></p>
+  </section>
+  <section class="rc-sec" id="sens"><h2>Which reactions matter most</h2><p class="sub">Nudge each rate and see how much the carbon monoxide moves. These are the rates worth measuring better.</p>
+    <div class="rc-fig" id="sens-fig"></div>
+  </section>
+  <section class="rc-sec" id="diluent"><h2>What if you swap the nitrogen?</h2><p class="sub">The best conditions again, for four gases that only dilute the mix.</p>
+    <div class="rc-grid"><div class="rc-fig" id="dil-fig"></div><div class="rc-note" id="dil-note"></div></div>
+  </section>
+  <section class="rc-sec" id="calib"><h2>Can a model’s guess help a small experiment?</h2><p class="sub">Six noisy data points alone can’t pin down the rates. A rough guess from a model helps, as long as the data can overrule it.</p>
+    <div class="rc-ctl"><span class="lbl">Temperature</span><div class="seg" id="cal-T" role="group" aria-label="Temperature"></div></div>
+    <div class="rc-grid"><div class="rc-fig" id="cal-fig"><div class="rc-tip" hidden></div></div><div><div class="rc-fig" id="cal-err"></div><div style="overflow-x:auto;margin-top:10px"><table class="rc" id="cal-tab"></table></div></div></div>
+  </section>
+  <section class="rc-sec" id="design"><h2>Which four experiments to run?</h2><p class="sub">Out of 27 you could run, these four teach you the most.</p>
+    <div class="rc-ctl"><button type="button" class="btn" id="dz-play">Pick the four</button><span class="muted" id="dz-step"></span></div>
+    <div class="rc-grid"><div class="rc-fig" id="dz-fig"><div class="rc-tip" hidden></div></div><div class="rc-fig" id="dz-hist"></div></div>
+  </section>
+  <section class="rc-sec" id="robust"><h2>Safe beats perfect</h2><p class="sub">The very best spot can sit on a cliff. This one still works when the numbers are a little off.</p>
+    <div class="rc-grid"><div class="rc-fig" id="rb-fig"><div class="rc-tip" hidden></div></div><div style="overflow-x:auto"><table class="rc" id="rb-tab"></table></div></div>
+  </section>
+  <section id="map"><details class="more-on"><summary>Which search suits which job</summary><div class="rc-map" id="rc-map" style="max-width:none"></div></details>
+  <details class="more-on"><summary>How this was made</summary>
+    <ul class="tight">
+      <li><b>Reactor:</b> adiabatic plug flow, CH<sub>4</sub> : O<sub>2</sub> : N<sub>2</sub> = 1 : <i>x</i> : 2.26 at 1 atm, GRI-Mech 3.0 (Smith et al.) in Cantera. These are stored runs. <span id="rc-api"></span></li>
+      <li><b>Race:</b> Bayesian optimization, random search and Nelder–Mead maximize yield, 20 simulations each. SLSQP, trust-constr and differential evolution also have to convert at least 90% of the methane.</li>
+      <li><b>Rates that matter:</b> d ln X<sub>CO</sub> / d ln k at 1300 K, O<sub>2</sub> ratio 0.6, 5 ms, by central differences.</li>
+      <li><b>Other gases:</b> one SLSQP run for each, conversion at least 0.9.</li>
+      <li><b>Small experiment:</b> A → B → C with a known answer. Two temperatures, three times, 3% noise, 20 seeds. The model’s guess is the truth plus an error, used as a Gaussian prior on ln k and E<sub>a</sub>.</li>
+      <li><b>Four experiments:</b> greedy D-optimal design over 9 temperatures and 3 concentrations, against 50 random picks.</li>
+      <li><b>Safe spot:</b> the best mean minus 2 standard deviations, with ±8 kJ/mol on the first step’s activation energy.</li>
+    </ul>
+    <p class="small muted"><a href="about.html#credits">Credits and licenses</a></p>
+  </details></section>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/reactor.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

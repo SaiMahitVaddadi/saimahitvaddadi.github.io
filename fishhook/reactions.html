@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction map, Fishhook</title>
+<meta name="description" content="Reactions with known atom maps, laid out so similar ones sit together. Open any of them.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/reactions.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Reaction map, Fishhook">
+<meta property="og:description" content="Reactions with known atom maps, laid out so similar ones sit together. Open any of them.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/reactions.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="css/labs.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html">Networks</a><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv" data-here><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html" aria-current="page">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head"><div><h1>Every test reaction, <mark>on one map</mark></h1><p class="lede">Similar reactions sit together. Pick a dot to see its arrows, and which programs got its atom map right.</p></div></div>
+
+  <div class="rx-ctl" role="group" aria-label="Filters">
+    <label>Find <input type="search" id="rx-q" placeholder="ID or part of a SMILES"></label>
+    <label>Color by <select id="rx-c"><option value="set">Dataset</option><option value="bf">Bonds changed</option><option value="nright">How many programs are right</option></select></label>
+    <label>Bonds changed <select id="rx-bf"><option value="">Any</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></label>
+    <details class="ctl-more"><summary class="plus">More options</summary><div>
+      <label class="check"><input type="checkbox" data-set="rgd1" checked> RGD1</label>
+      <label class="check"><input type="checkbox" data-set="rdb7" checked> RDB7</label>
+      <label class="check"><input type="checkbox" data-set="indist" checked> Literature</label>
+      <label>Right means <select id="rx-m"><option value="0">every atom, with hydrogens</option><option value="1">every heavy atom</option><option value="2">the reaction center</option></select></label>
+      <label>Fingerprint <select id="rx-fp"><option value="drfp">DRFP</option></select></label>
+      <label>Layout <select id="rx-proj"><option value="umap">UMAP</option></select></label>
+    </div></details>
+  </div>
+
+  <div class="rx-top">
+    <div>
+      <div class="rx-map"><canvas id="rx-map" role="img" aria-label="Map of the reactions. Pick a dot to open it. The table below lists the same reactions."></canvas><div class="rx-tip" id="rx-tip" hidden></div></div>
+      <div class="rx-key" id="rx-key"></div>
+    </div>
+    <div class="rx-detail" id="rx-detail"><div class="loading" role="status"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading…</div></div>
+  </div>
+
+  <section class="rx-viewer" id="rx-viewer" hidden aria-label="The reaction you picked">
+    <div class="rv-head">
+      <div style="min-width:0"><h2 id="rv-title" style="font-size:22px"></h2><p class="small muted" id="rv-sub" style="margin:2px 0 0"></p></div>
+      <div class="seg" id="rv-view" role="group" aria-label="View">
+        <button type="button" data-view="arrows" aria-pressed="true">Arrows</button><button type="button" data-view="changes" aria-pressed="false">Changes</button><button type="button" data-view="animate" aria-pressed="false">Play it</button><button type="button" data-view="plain" aria-pressed="false">Plain</button>
+      </div>
+    </div>
+    <div class="canvas" id="rv-canvas" aria-live="polite"></div>
+    <div class="scrub" id="rv-animctl" hidden style="padding-left:0;padding-right:0;border:0">
+      <button type="button" class="chip" id="rv-play" aria-pressed="false">Play</button><input type="range" id="rv-t" min="0" max="100" value="0" aria-label="How far along"><output id="rv-tlabel">reactants</output>
+    </div>
+    <p class="status" id="rv-status" aria-live="polite"></p>
+    <div class="row" style="margin-top:12px"><span class="lbl">Atom map from</span><div class="row" id="rv-src" role="group" aria-label="Atom map from" style="gap:6px"></div></div>
+    <ul class="mx-changes" id="rv-changes" style="margin-top:14px"></ul>
+    <div class="rv-foot">
+      <span class="row" style="gap:4px 18px"><label class="check"><input type="checkbox" id="rv-maps" checked> Atom numbers</label><label class="check"><input type="checkbox" id="rv-elec"> Lone pairs</label><label class="check"><input type="checkbox" id="rv-wrong" checked> Mark wrong atoms</label></span>
+      <span class="row"><select id="rv-style" aria-label="Drawing style"><option value="acs1996">Journal (ACS-like)</option><option value="acs1996_bw">Black and white</option><option value="chemdraw_classic">ChemDraw classic</option><option value="presentation">Slides</option><option value="wireframe">Thin lines</option></select><button type="button" class="chip" id="rv-copy">Copy picture</button></span>
+    </div>
+    <details class="more-on"><summary>Notes, center and files</summary>
+      <ul class="tight" id="rv-notes"></ul>
+      <div id="rv-shell"></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="chip" id="rv-cdxml" hidden>Copy for ChemDraw</button><button type="button" class="chip" id="rv-rxn">Save RXN file</button><button type="button" class="chip" id="rv-smi">Copy SMILES with map</button></div>
+      <p class="mono-wrap" id="rv-smiles" style="margin-top:12px"></p>
+      <p class="small muted" id="rv-engine"></p>
+    </details>
+  </section>
+
+  <section aria-label="Table of reactions" style="margin-top:36px">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><p class="muted" id="rx-count" style="margin:0"></p><button type="button" class="chip" id="rx-csv">Save as CSV</button></div>
+    <div class="rx-tablewrap" tabindex="0" role="region" aria-label="All reactions"><table class="rx" id="rx-table"></table></div>
+    <button type="button" class="chip" id="rx-more" hidden style="margin-top:10px">Show 200 more</button>
+  </section>
+
+  <details class="more-on"><summary>How this was made</summary>
+    <p>Each program got the reaction with no map. ✓ means its map matches the known one, ✗ means it doesn’t, and – means it can’t be judged that way.</p>
+    <p>Six kinds of reaction fingerprint, each laid out with UMAP, t-SNE and FloDR. Two of them (reaction-center Morgan and CGR-Morgan) use the known map. <span id="rx-method"></span></p>
+    <p id="rx-mapscore"></p>
+    <p>The table shows how many of each reaction’s 10 nearest neighbors stay close on the map. Pick a cell to switch to that map. A high score means the map is faithful to its fingerprint, not that the fingerprint sorts chemistry well.</p>
+    <div id="rx-compare"></div>
+    <p class="small muted">Data: RGD1 (Zhao et al. 2023) and RDB7 (Spiekermann et al. 2022), both CC BY 4.0. <a href="about.html#credits">All credits</a></p>
+  </details>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/reactions.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

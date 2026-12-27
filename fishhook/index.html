@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishhook: see where the electrons go</title>
+<meta name="description" content="Pick a reaction or paste your own, and watch the curved arrows draw themselves. It runs in your browser.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="Fishhook: see where the electrons go">
+<meta property="og:description" content="Pick a reaction or paste your own, and watch the curved arrows draw themselves. It runs in your browser.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<!-- /shell:head -->
+<link rel="modulepreload" href="js/scene.js"><link rel="modulepreload" href="js/mech-render.js"><link rel="modulepreload" href="vendor/octet.js">
+<link rel="preload" href="data/first.json" as="fetch" crossorigin>
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./" aria-current="page">Arrows</a><a href="networks.html">Networks</a><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main">
+  <div class="wrap">
+    <div class="st-head">
+      <h1>See where the <mark>electrons go</mark></h1>
+      <p>Pick a reaction, or paste your own.</p>
+    </div>
+
+    <form class="st-input" id="ask" autocomplete="off">
+      <label class="hide" for="smi">Your reaction or molecule</label>
+      <textarea id="smi" rows="1" spellcheck="false" autocapitalize="off" aria-describedby="msg" placeholder="Paste a reaction, like CBr.[OH-]&gt;&gt;CO.[Br-]"></textarea>
+      <div class="pop-wrap">
+        <button type="button" class="ib" aria-expanded="false" aria-controls="pop-in" aria-label="Open a file, and what you can paste" title="Open a file, and what you can paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5 12.5 19a5 5 0 0 1-7-7l7.8-7.8a3.3 3.3 0 0 1 4.7 4.7l-7.7 7.7a1.7 1.7 0 0 1-2.4-2.4l7-7"/></svg></button>
+        <div class="pop" id="pop-in" hidden>
+          <button type="button" class="item" onclick="document.getElementById('file').click()"><b>Open a file…</b></button>
+          <input type="file" id="file" class="hide" tabindex="-1" aria-label="Open a chemistry file" accept=".mol,.sdf,.sd,.xyz,.pdb,.ent,.mol2,.rxn,.smi,.smiles,.inchi,.txt">
+          <p class="small muted" style="margin:4px 0 8px">In ChemDraw, use Edit, Copy As, SMILES, then paste here. RXN, MOL, SDF, SELFIES, SMARTS and 3D XYZ work too.</p>
+          <label class="pick">What it is<select id="fmt"></select></label>
+        </div>
+      </div>
+      <button type="submit" class="btn primary">Show the arrows</button>
+    </form>
+
+    <div class="st-row" id="chips" role="group" aria-label="Examples"><button type="button" class="chip all" id="all" disabled>All <span id="all-n"></span> examples</button></div>
+    <p class="status" id="msg" role="status" aria-live="polite"></p>
+
+    <section class="stage" id="stage" aria-labelledby="title">
+      <div class="stage-bar">
+        <div class="stage-name"><h2 id="title">Hydroxide swaps out bromide (SN2)</h2><span class="tag" id="tag" hidden></span></div>
+        <div class="seg" id="view" role="group" aria-label="How to look at it">
+          <button type="button" data-view="arrows" aria-pressed="true">Arrows</button><button type="button" data-view="changes" aria-pressed="false">Changes</button><button type="button" data-view="play" aria-pressed="false">Play it</button><button type="button" data-view="plain" aria-pressed="false">Plain</button>
+        </div>
+        <div class="stage-tools">
+          <button type="button" class="ib" id="replay" aria-label="Draw the arrows again" title="Draw the arrows again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg></button>
+          <div class="pop-wrap">
+            <button type="button" class="ib" aria-expanded="false" aria-controls="pop-look" aria-label="Drawing style" title="Drawing style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+            <div class="pop" id="pop-look" hidden>
+              <label class="pick">Drawing style<select id="style"><option value="acs1996">Journal (ACS-like)</option><option value="acs1996_bw">Journal, black and white</option><option value="chemdraw_classic">ChemDraw classic</option><option value="wireframe">Thin lines</option><option value="presentation">Slides</option></select></label>
+              <label class="check"><input type="checkbox" id="maps"> Number the atoms</label>
+              <label class="check"><input type="checkbox" id="elec"> Show every lone pair</label>
+            </div>
+          </div>
+          <div class="pop-wrap">
+            <button type="button" class="ib" id="save" aria-expanded="false" aria-controls="pop-save" aria-label="Copy or save" title="Copy or save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
+            <div class="pop" id="pop-save" hidden>
+              <button type="button" class="item" data-out="svg">Copy the picture (SVG)</button><button type="button" class="item" data-out="file">Save the picture (SVG)</button><button type="button" class="item" id="cd" data-out="cdxml">Copy for ChemDraw</button><button type="button" class="item" data-out="rxn">Save an RXN file</button><button type="button" class="item" data-out="smiles">Copy the SMILES</button><button type="button" class="item" data-out="link">Copy a link to this</button>
+            </div>
+          </div>
+          <button type="button" class="ib" data-full="stage" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <div class="stage-canvas" id="canvas"><noscript><div class="say"><b>This needs JavaScript.</b>The arrows are worked out in your browser.</div></noscript></div>
+      <div class="scrub" id="scrub" hidden>
+        <button type="button" class="ib" id="go" aria-label="Play"><svg class="p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <input type="range" id="t" min="0" max="200" value="0" aria-label="How far the reaction has gone"><output id="phase" for="t">Start</output>
+      </div>
+      <div class="stage-foot">
+        <ul class="chg" id="changes" aria-label="What changes"></ul>
+        <div class="info" id="info" hidden></div>
+        <p class="trust" id="trust" hidden>Arrows are only as good as the atom map. <a href="benchmark.html">Why?</a></p>
+      </div>
+    </section>
+    <div id="v3d" class="panel" style="margin-top:14px" hidden></div>
+
+    <section class="closer" id="closer" aria-label="Look closer" hidden>
+      <div class="seg" id="tabs" role="tablist" aria-label="Look closer"></div>
+      <div class="tab" id="tab-body" role="tabpanel" tabindex="-1"></div>
+    </section>
+  </div>
+
+  <section class="more" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">More to play with</h2>
+      <ul class="cards">
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" fill="none" stroke="#122323" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="150" fill="#DFEDED" stroke="none"/><path d="M62 75 122 40M62 75l60 36M142 40h56M142 111h56M218 40l50 35M218 111l50-36M132 50v50"/><circle cx="54" cy="75" r="15" fill="#F6B84D"/><circle cx="132" cy="38" r="13" fill="#fff"/><circle cx="132" cy="112" r="13" fill="#fff"/><circle cx="208" cy="38" r="13" fill="#fff"/><circle cx="208" cy="112" r="13" fill="#8CCBC2"/><circle cx="272" cy="75" r="15" fill="#007273"/></svg><div><h3><a href="networks.html">Networks</a></h3><p>Follow one molecule through hundreds of reactions.</p></div></li>
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" fill="none" stroke="#122323" stroke-width="3" stroke-linecap="round"><rect width="320" height="150" fill="#FFE3B0" stroke="none"/><path d="M160 122V92M160 92 108 62M160 92l52-30M108 62 74 34M108 62l24-32M212 62l-22-32M212 62l36-28"/><circle cx="160" cy="122" r="13" fill="#007273"/><circle cx="160" cy="92" r="9" fill="#fff"/><circle cx="108" cy="62" r="9" fill="#fff"/><circle cx="212" cy="62" r="9" fill="#fff"/><circle cx="74" cy="34" r="9" fill="#fff"/><circle cx="132" cy="30" r="9" fill="#fff"/><circle cx="190" cy="30" r="9" fill="#fff"/><circle cx="248" cy="34" r="11" fill="#F6B84D"/></svg><div><h3><a href="explore.html">Grow a network</a></h3><p>Start with one molecule and search for the easiest way through.</p></div></li>
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" stroke="#122323" stroke-width="3" stroke-linecap="round" fill="none"><rect width="320" height="150" fill="#DFEDED" stroke="none"/><path d="M40 118C92 118 96 34 160 34s70 84 120 84" /><path d="M86 118V84M126 118V48M198 118V50M238 118V92" stroke-dasharray="3 8"/><circle cx="86" cy="84" r="9" fill="#fff"/><circle cx="126" cy="46" r="9" fill="#fff"/><circle cx="198" cy="50" r="9" fill="#fff"/><circle cx="238" cy="92" r="9" fill="#fff"/><circle cx="160" cy="34" r="13" fill="#F6B84D"/></svg><div><h3><a href="reactor.html">Best conditions</a></h3><p>Six ways to search race for the best yield.</p></div></li>
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" stroke="#122323" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect width="320" height="150" fill="#F9DDD2" stroke="none"/><path d="M96 44l28 16v32l-28 16-28-16V60z" fill="#fff"/><path d="M124 76h26M178 76h24"/><path d="M156 52l16 48" stroke="#B33A1A" stroke-width="4" stroke-dasharray="2 9"/><path d="M202 76l20-14 20 14 20-14" /><circle cx="262" cy="60" r="11" fill="#F6B84D"/></svg><div><h3><a href="degradation.html">Break it down</a></h3><p>See where drugs, pesticides and plastics come apart.</p></div></li>
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" stroke="#122323" stroke-width="2.4"><rect width="320" height="150" fill="#DFEDED" stroke="none"/><g fill="#007273"><circle cx="70" cy="52" r="8"/><circle cx="92" cy="38" r="8"/><circle cx="98" cy="64" r="8"/><circle cx="74" cy="80" r="8"/><circle cx="118" cy="50" r="8"/></g><g fill="#F6B84D"><circle cx="206" cy="92" r="8"/><circle cx="228" cy="78" r="8"/><circle cx="234" cy="104" r="8"/><circle cx="256" cy="92" r="8"/><circle cx="212" cy="116" r="8"/></g><g fill="#fff"><circle cx="150" cy="98" r="8"/><circle cx="168" cy="54" r="8"/><circle cx="136" cy="118" r="8"/></g></svg><div><h3><a href="reactions.html">Reaction map</a></h3><p>Similar reactions sit side by side. Open any dot.</p></div></li>
+        <li><svg viewBox="0 0 320 150" aria-hidden="true" stroke="#122323" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect width="320" height="150" fill="#FFE3B0" stroke="none"/><rect x="58" y="30" width="86" height="90" rx="14" fill="#fff"/><rect x="176" y="30" width="86" height="90" rx="14" fill="#fff"/><path d="M82 76l14 15 26-32" stroke="#1B7A43" stroke-width="6"/><path d="M204 60l30 30M234 60l-30 30" stroke="#B33A1A" stroke-width="6"/></svg><div><h3><a href="benchmark.html">Which maps to trust</a></h3><p>Eight programs, 2,100 reactions, and how often each one is right.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-top">
+    <div class="row"><h2 id="sheet-h" style="font-size:24px">Examples</h2><button type="button" class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <input type="search" id="find" placeholder="Search, like radical or Claisen" aria-label="Search the examples">
+    <div class="sheet-sets" id="sets" role="group" aria-label="Kinds of example"></div>
+  </div>
+  <div class="sheet-list" id="list" role="group" aria-label="Examples"></div>
+</dialog>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/studio.js"></script>
+<!-- /shell:end -->
+</body>
+</html>

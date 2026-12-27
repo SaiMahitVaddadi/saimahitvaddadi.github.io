@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- shell:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a molecule comes apart, Fishhook</title>
+<meta name="description" content="See where drugs, pesticides and plastics break, and what four energy models say about each cut.">
+<meta name="author" content="Mahit Vaddadi">
+<link rel="canonical" href="https://saimahitvaddadi.github.io/fishhook/degradation.html">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fishhook">
+<meta property="og:title" content="How a molecule comes apart, Fishhook">
+<meta property="og:description" content="See where drugs, pesticides and plastics break, and what four energy models say about each cut.">
+<meta property="og:url" content="https://saimahitvaddadi.github.io/fishhook/degradation.html">
+<meta property="og:image" content="https://saimahitvaddadi.github.io/fishhook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF8F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4' stroke='%23122323' stroke-width='2.7'/%3E%3Ccircle cx='8' cy='5.6' r='3.1' fill='%23F6B84D' stroke='%23122323' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fishhook.css">
+<link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="css/labs.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><div class="crumb"><a class="home" href="../" aria-label="Mahit Vaddadi, back to the main site"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Mahit Vaddadi</span></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8.5V15a6.5 6.5 0 0 0 13 0V7.5l-5.2 5.4" stroke="#122323" stroke-width="2.7"/><circle cx="8" cy="5.6" r="3.1" fill="#F6B84D" stroke="#122323" stroke-width="1.7"/></svg>Fishhook</a></div><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button><div class="links"><a href="./">Arrows</a><a href="networks.html">Networks</a><div class="nv" data-here><button type="button" aria-expanded="false" aria-controls="nv-labs"><span>Labs</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-labs" hidden><a href="explore.html">Grow a network<small>From one molecule, step by step</small></a><a href="reactor.html">Best conditions<small>Six ways to search a reactor</small></a><a href="degradation.html" aria-current="page">Break it down<small>How 30 molecules come apart</small></a></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="nv-data"><span>Data</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-data" hidden><a href="reactions.html">Reaction map<small>Every test reaction on one map</small></a><a href="benchmark.html">Which maps to trust<small>Eight programs, 2,100 reactions</small></a><a href="data.html">Datasets<small>What’s behind all this</small></a></div></div><a href="about.html">About</a></div></nav></header>
+<!-- /shell:top -->
+
+<main id="main" class="wrap page">
+  <div class="page-head"><div><h1>How a molecule <mark>comes apart</mark></h1><p class="lede">Pick a drug, a pesticide or a plastic. See where it can break, and what four models say each cut costs.</p></div></div>
+
+  <div class="dg-ctl" role="group" aria-label="What to look at">
+    <label>Molecule <select id="dg-mol"></select></label>
+    <label>Kind <select id="dg-class"><option value="">All</option></select></label>
+    <details class="ctl-more"><summary class="plus">More options</summary><div>
+      <label>Cut by <select id="dg-method"><option value="">Every method</option><option value="brics">BRICS</option><option value="recap">RECAP</option><option value="rule">Breakdown rules</option><option value="retro">Synthesis, run backwards</option></select></label>
+      <label>Type of cut <select id="dg-mode"><option value="">All</option><option value="hydrolysis">With water (hydrolysis)</option><option value="hydrogenolysis">With hydrogen (hydrogenolysis)</option><option value="homolysis">Split in half (homolysis)</option><option value="rule">Rule</option><option value="retro">Synthesis step</option></select></label>
+      <label>Drawing style <select id="dg-style" aria-label="Drawing style"><option value="acs1996">Journal (ACS-like)</option><option value="acs1996_bw">Black and white</option><option value="chemdraw_classic">ChemDraw classic</option><option value="presentation">Slides</option><option value="wireframe">Thin lines</option></select></label>
+      <label class="check"><input type="checkbox" id="dg-known"> Only the known route</label>
+      <label class="check"><input type="checkbox" id="dg-scored" checked> Only cuts a model can score</label>
+    </div></details>
+  </div>
+
+  <div class="dg-top">
+    <div class="dg-card" id="dg-molcard"><div class="loading" role="status"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="hk" pathLength="1" d="M8 8v7a6.5 6.5 0 0 0 13 0V8l-5 5"/></svg>Loading…</div></div>
+    <div>
+      <div class="dg-wrap" style="max-height:470px" tabindex="0" role="region" aria-label="Cuts"><table class="dg" id="dg-table"></table></div>
+      <div class="row" style="margin-top:10px;justify-content:space-between"><span class="small muted" id="dg-count"></span><button type="button" class="chip" id="dg-csv">Save as CSV</button></div>
+    </div>
+  </div>
+
+  <section class="dg-rxn" id="dg-rxn" hidden aria-label="The cut you picked"></section>
+
+  <section class="dg-tree" id="dg-tree" aria-label="The whole breakdown">
+    <h2>All the way down</h2>
+    <p class="muted" style="margin:6px 0 12px">Cut every piece again until nothing is left to cut. Pick a piece to open it, or a cut to see what it costs.</p>
+    <div class="dg-tctl">
+      <button type="button" class="btn primary" id="dg-tplay">▶ Play</button>
+      <div class="seg" id="dg-tmethod" role="group" aria-label="Cut by"><button type="button" data-m="brics" aria-pressed="true">BRICS</button><button type="button" data-m="recap" aria-pressed="false">RECAP</button><button type="button" data-m="rule" aria-pressed="false">Rules</button><button type="button" data-m="retro" aria-pressed="false">Synthesis</button></div>
+      <button type="button" class="chip" id="dg-texpand">Open all</button><button type="button" class="chip" id="dg-tcollapse">Close all</button>
+      <label>Energy from <select id="dg-tmodel"><option value="cons">All models, middle value</option><option value="ga">Group additivity</option><option value="alf">ALFABET</option><option value="tcit">TCIT</option><option value="rmg">RMG libraries</option></select></label>
+      <label class="check"><input type="checkbox" id="dg-tpath" checked> Easiest route only</label>
+    </div>
+    <div class="dg-graph" id="dg-graph" tabindex="0" role="region" aria-label="Breakdown tree"></div>
+    <div class="dg-tlegend"><span><i style="background:#1B7A43"></i>gives off heat</span><span><i style="background:#8A5A00"></i>close to even (within 20 kJ/mol)</span><span><i style="background:#B33A1A"></i>takes heat</span><span><i style="background:#B9CBCB"></i>another way to cut</span><span>Green tile: nothing left to cut. ●: the known route.</span></div>
+    <div id="dg-tsum"></div>
+  </section>
+
+  <section><h2>Which models could answer?</h2>
+    <p class="sub">A lookup table only knows what is in it. Most models can’t score every cut.</p>
+    <div class="dg-stats" id="dg-stats"></div>
+  </section>
+
+  <section><h2>Did any method find the real route?</h2>
+    <p class="sub">For molecules whose main breakdown is well known.</p>
+    <div id="dg-known-table" style="overflow-x:auto"></div>
+  </section>
+
+  <details class="more-on"><summary>Every tree in one table</summary>
+    <p>Order spread is how much the total changes with the order of the cuts, in kJ/mol. It should be zero, so a big number means a model disagrees with itself. Pick a row to open that tree.</p>
+    <p id="dg-known-trees"></p>
+    <div class="dg-wrap" style="max-height:520px;max-width:none"><table class="dg" id="dg-trees-table"></table></div>
+  </details>
+  <details class="more-on"><summary>How this was made</summary>
+    <ul class="tight" id="dg-notes"></ul>
+    <p class="small muted">BRICS: Degen 2008. RECAP: Lewell 1998. Energies: pgradd, TCIT, RMG-database, ALFABET. <a href="about.html#credits">All credits</a></p>
+  </details>
+</main>
+
+<!-- shell:end -->
+<div class="made"><div class="wrap"><p><b>Fishhook</b> is drawn with RDKit and Octet-Draw. <a href="about.html#credits">Credits and licenses</a></p><p>What you paste stays in your browser.</p></div></div>
+<footer class="ft">
+    <div class="ft-top">
+      <div class="ft-mail"><p>Say hello</p><a href="mailto:vsaimahit@gmail.com">vsaimahit@gmail.com</a></div>
+      <div class="ft-links">
+        <a href="../">Home</a><a href="../work/">Day work</a><a href="../research/">Own AI</a><a href="../papers/">Papers and talks</a><a href="../blog/">Writing</a><a href="../resume/">CV</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="https://github.com/SaiMahitVaddadi">GitHub</a>
+      </div>
+    </div>
+    <div class="ft-name"><a href="../" aria-label="Mahit Vaddadi, home"><span>Mahit</span> <span>Vaddadi</span></a><canvas aria-hidden="true"></canvas></div>
+    <div class="ft-base">
+      <span>© 2026 Sai Mahit Vaddadi</span><span>Set in Bricolage Grotesque, STIX Two Text and IBM Plex Mono.</span><span>No cookies, no analytics, no third-party scripts.</span>
+    </div>
+  </footer>
+<script src="js/ui.js"></script>
+<script src="../assets/footer.js" defer></script>
+<script type="module" src="js/degradation.js"></script>
+<!-- /shell:end -->
+</body>
+</html>
