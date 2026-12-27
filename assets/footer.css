@@ -13,10 +13,10 @@ main:has(>.fld-band:last-child){padding-bottom:0!important;margin-bottom:0!impor
 .ft-links{display:grid;grid-template-columns:repeat(3,auto);gap:2px clamp(28px,4vw,64px);font:600 16px/1.3 'Bricolage Grotesque',system-ui,sans-serif}
 .ft .ft-links a{display:block;padding:7px 0;background:linear-gradient(#5FD8CC,#5FD8CC) 0 calc(100% - 4px)/0 2px no-repeat;transition:background-size .35s cubic-bezier(.16,1,.3,1)}
 .ft .ft-links a:hover{background-size:100% 2px}
-/* "Mahit Vaddadi" is 5.86em wide and "Vaddadi" 3.34em at this weight and tracking, so the size follows the window */
-.ft-name{position:relative;margin:clamp(34px,5vw,72px) 0 clamp(20px,2.4vw,34px)}
-.ft-name>a{display:block;width:max-content;max-width:100%;white-space:nowrap;font:800 calc((100vw - 2*var(--ft-pad))/5.86)/.84 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em;margin-left:-.035em}
-.ft-name canvas{position:absolute;left:calc(-1*var(--ft-pad));top:-60px;width:100vw;height:calc(100% + 100px);pointer-events:none;display:none}
+/* "Mahit Vaddadi" is 5.99em wide and "Vaddadi" 3.41em at this weight and tracking, so the size follows the footer */
+.ft-name{position:relative;container-type:inline-size;margin:clamp(34px,5vw,72px) 0 clamp(20px,2.4vw,34px)}
+.ft-name>a{display:block;width:max-content;max-width:100%;white-space:nowrap;font:800 calc(100cqw/5.99)/.84 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em;margin-left:-.035em}
+.ft-name canvas{position:absolute;left:calc(-1*var(--ft-pad));top:-60px;width:calc(100% + 2*var(--ft-pad));height:calc(100% + 100px);pointer-events:none;display:none}
 .ft.is-live .ft-name canvas{display:block}
 .ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;font:400 13px/1.5 'IBM Plex Mono',ui-monospace,monospace}
 .ft-base a{text-decoration:underline;text-underline-offset:3px}
@@ -24,7 +24,7 @@ main:has(>.fld-band:last-child){padding-bottom:0!important;margin-bottom:0!impor
 .ft-top{display:block}
 .ft .ft-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:34px;font-size:17px}
 .ft .ft-links a{padding:11px 0;background-position:0 calc(100% - 8px)}
-.ft-name>a{font-size:calc((100vw - 2*var(--ft-pad))/3.34)}
+.ft-name>a{font-size:calc(100cqw/3.41)}
 .ft-name>a span{display:block}
 .ft-base{flex-direction:column;align-items:flex-start}
 }
