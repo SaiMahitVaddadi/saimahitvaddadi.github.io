@@ -1,6 +1,6 @@
 // Network explorer: one data model, six views (docs/network-view-modes.md).
-import { csvToNetwork } from './csv.js';
-import { viewer3d } from './formats.js';
+import { csvToNetwork } from './csv.js?v=e2cc662c';
+import { viewer3d } from './formats.js?v=e2cc662c';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -88,7 +88,7 @@ export async function initNetworks({ loadJSON, getRDKit, showMechanismFor }) {
       drag.x = e.clientX; drag.y = e.clientY;
       cancelAnimationFrame(raf); raf = requestAnimationFrame(() => render(true));
     } else {
-      S.view[vkey()] = { ...drag.v, x: drag.v.x + dx, y: drag.v.y + dy };
+      S.view[vkey()] = { ...drag.v, x: drag.v.x + dx, y: drag.v.y + dy, auto: false };
       const g = cv.querySelector('g.vp'); if (g) g.setAttribute('transform', `translate(${S.view[vkey()].x},${S.view[vkey()].y}) scale(${S.view[vkey()].k})`);
     }
   });
@@ -127,6 +127,7 @@ export async function initNetworks({ loadJSON, getRDKit, showMechanismFor }) {
       return;
     }
     const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'shut') { closeDetail(); $('nx-canvas').querySelector('.node')?.focus({ preventScroll: true }); return; }
     if (b.dataset.act === 'src') { S.src = b.dataset.id; S.tgt = null; render(); }
     if (b.dataset.act === 'tgt') { S.tgt = b.dataset.id; render(); }
     if (b.dataset.act === 'ego') { S.mode = 'ego'; remember(); render(); }
@@ -193,7 +194,8 @@ async function open(id) {
 }
 
 function summary(n) {
-  const base = `${n.species.length} species, ${n.reactions.length} reactions.`, say = n.description && !/^\d+ reactions/.test(n.description) ? n.description.replace(/\.?$/, '. ') : '';
+  const us = (t) => t.replace(/catalys(?=ed|es|ing)/g, 'catalyz').replace(/isomeris/g, 'isomeriz').replace(/hydrolys(?=ed|es )/g, 'hydrolyz');
+  const base = `${n.species.length} species, ${n.reactions.length} reactions.`, say = n.description && !/^\d+ reactions/.test(n.description) ? us(n.description).replace(/\.?$/, '. ') : '';
   if (n.kind === 'retro') return say + base + ` ${n.stats.total_paths} complete routes. Green outline: you can buy it.`;
   return say + base;
 }
@@ -295,12 +297,15 @@ const rampB = (t) => { // barrier colour: low (dark blue) -> high (amber)
 const vkey = () => S.net.id + ':' + S.mode;
 function frame(body, w, h, label) {
   S.content = { w, h };
-  if (!S.view[vkey()]) { // first look: shrink a wide scheme to the panel width, but never past legibility
-    const cw = ($('nx-canvas') && $('nx-canvas').clientWidth) || w, k = Math.max(0.5, Math.min(1.5, (cw - 32) / w, h < 560 ? 680 / h : 1));
-    S.view[vkey()] = { k, x: Math.max(8, (cw - w * k) / 2), y: 12 };
+  const full = !!document.querySelector('.fs-on'), high = full ? innerHeight - 190 : 720;
+  // until the reader pans or zooms, keep the drawing fitted to the panel, but never past legibility
+  if (!S.view[vkey()] || S.view[vkey()].auto) {
+    const cw = ($('nx-canvas') && $('nx-canvas').clientWidth) || w, k = Math.max(cw < 560 ? 0.62 : 0.5, Math.min(full ? 1.8 : 1.35, (cw - 24) / w, Math.max(1, (high - 40) / h)));
+    S.view[vkey()] = { k, x: Math.max(8, (cw - w * k) / 2), y: 12, auto: true };
   }
   const v = S.view[vkey()];
-  const vh = Math.max(440, Math.min(h * Math.max(1, v.k) + 28, 720));
+  const vh = Math.round(full ? high : Math.max(360, Math.min(h * Math.max(v.auto ? v.k : 1, 0.5) + 76, 720)));
+  if (v.auto && h * v.k + 76 < vh) v.y = Math.max(12, (vh - 56 - h * v.k) / 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${vh}" role="group" aria-label="${esc(label)} — drag to pan, Ctrl and scroll to zoom, drag a species to move it" class="nx-svg${S.mono ? ' mono' : ''} st-${S.styleName}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect class="bg" width="100%" height="100%" fill="#fff"/><g class="vp" transform="translate(${v.x},${v.y}) scale(${v.k})">${body}</g></svg>`;
 }
 // positions moved by hand, per network and view
@@ -346,7 +351,7 @@ function paper() {
   const score = (s) => { const rs = [...(n.cons.get(s) || []), ...(n.prod.get(s) || [])]; const m = rs.map(qmag).filter((x) => x != null); return (onPath.has(s) ? 1e9 : 0) + (m.length ? Math.max(...m) : rs.length); };
   let hidden = 0;
   cols.forEach((c, i) => { if (c && c.length > cap) { c.sort((a, b) => score(b) - score(a)); hidden += c.length - cap; cols[i] = c.slice(0, cap); } });
-  const W = n.kind === 'mechanism' ? 104 : 150, H = n.kind === 'mechanism' ? 92 : 112, gx = 150, gy = 18;
+  const W = n.kind === 'mechanism' ? 104 : 150, H = n.kind === 'mechanism' ? 92 : 112, gx = n.kind === 'mechanism' ? 128 : 116, gy = 18;
   const pos = new Map();
   function bary(s) {
     const ps = [...(n.prod.get(s) || []), ...(n.cons.get(s) || [])].flatMap((r) => [...r.r, ...r.p]).filter((x) => pos.has(x));
@@ -363,6 +368,12 @@ function paper() {
   const bars = n.reactions.map(barrierOf).filter(Boolean).map((b) => b.v);
   const bmin = Math.min(...bars), bmax = Math.max(...bars);
   let edges = '', labels = '';
+  // a long name takes two short lines over its arrow
+  const two = (t) => {
+    if (t.length <= 12) return [t];
+    const words = t.split(/\s+/), a = [words.shift()]; while (words.length && (a.join(' ') + ' ' + words[0]).length <= 12) a.push(words.shift());
+    return [a.join(' '), words.join(' ')].filter(Boolean).map((x) => (x.length > 13 ? x.slice(0, 12) + '…' : x));
+  };
   const seen = new Set(), labelled = {};
   for (const r of n.reactions) {
     const o = n.kind === 'retro' ? { from: r.p, to: r.r } : oriented(r);
@@ -382,13 +393,13 @@ function paper() {
       edges += `<path data-rx="${esc(r.id)}" class="hit" d="M${sx} ${y0}H${tx}V${y1}H${ex}" fill="none" stroke="transparent" stroke-width="14"/>`;
       edges += `<path data-rx="${esc(r.id)}" tabindex="0" class="edge${hot ? ' hot' : ''}" d="M${sx} ${y0}H${tx}V${y1}H${ex}" fill="none" stroke="${col}" stroke-width="${hot ? 3.2 : 1.5}" stroke-linejoin="round" marker-end="url(#ah)"${fade}><title>${esc(r.label)}${B ? ` · ${B.what} ${B.v}${B.unit}` : ''}</title></path>`;
       const co = o.from.filter((s) => s !== a).map((s) => n.sp.get(s)).filter(Boolean).map((s) => s.label).slice(0, 2);
-      const txt = B ? `${B.what === 'Ea' ? 'Ea ' : ''}${B.v}` : (n.kind === 'retro' ? r.label : (() => { const t = String(r.label).replace(/^\d+\.\s*/, ''); return t.length > 17 ? t.slice(0, 16) + '…' : t; })());
+      const txt = B ? `${B.what === 'Ea' ? 'Ea ' : ''}${B.v}` : (n.kind === 'retro' ? r.label : (() => { const t = String(r.label).replace(/^\d+\.\s*/, ''); return t; })());
       const ly = y1 - 6, mx2 = (tx + ex) / 2 + 4;
       // several parents can feed one child along the same last segment: label it once
       const into = (labelled[b] = labelled[b] || { n: 0, v: [], x: mx2, y: ly, fade, hot: false, at: labels.length });
       into.n++; if (B) into.v.push(B.v); into.hot = into.hot || hot;
       if (into.n > 1) continue;
-      labels += `<g data-into="${esc(b)}"${fade}><text x="${mx2}" y="${ly}" text-anchor="middle" class="elab${hot ? ' hot' : ''}">${esc(txt)}</text>${co.length ? `<text x="${mx2}" y="${ly + 20}" text-anchor="middle" class="elab co">+ ${esc(co.join(' + ').slice(0, 26))}</text>` : ''}</g>`;
+      labels += `<g data-into="${esc(b)}"${fade}><text x="${mx2}" y="${ly}" text-anchor="middle" class="elab${hot ? ' hot' : ''}">${two(txt).map((t, i, all) => `<tspan x="${mx2}" dy="${i ? 14 : (1 - all.length) * 14}">${esc(t)}</tspan>`).join('')}</text>${co.length ? `<text x="${mx2}" y="${ly + 20}" text-anchor="middle" class="elab co">+ ${esc(co.join(' + ').slice(0, 14))}</text>` : ''}</g>`;
     }
   }
   for (const L of Object.values(labelled)) L.merged = L.n > 1;
@@ -417,7 +428,7 @@ function paper() {
   const foot = [];
   if (hidden) foot.push(`${hidden} less ${n.sim ? 'active' : 'connected'} species are hidden (${cap} to a column).`);
   if (bars.length) foot.push(`Arrow color: ${n.kind === 'mechanism' ? 'activation energy, kJ/mol. It is a fitted number, not a computed barrier' : 'the barrier in the data'}, low${S.mono ? '' : ' (teal)'} to high${S.mono ? '' : ' (amber)'}.`);
-  foot.push(path ? `Heavy line: the easiest route to ${esc(n.sp.get(S.tgt).label)} (${path.length} steps, by ${bars.length ? 'adding up barriers' : n.kind === 'retro' ? 'the planner’s confidence' : 'fewest steps'}).` : (S.tgt ? 'There is no route to that species from the start.' : 'Pick a species, then “Route to here”, to see the easiest path.'));
+  foot.push(path ? `Heavy line: the easiest route to ${esc(n.sp.get(S.tgt).label)} (${path.length} steps, by ${bars.length ? 'adding up barriers' : n.kind === 'retro' ? 'the planner’s confidence' : 'fewest steps'}).` : (S.tgt ? 'There is no route to that species from the start.' : 'Pick a molecule or an arrow to see more. Drag to move around.'));
   $('nx-foot').innerHTML = foot.map((x) => `<span>${x}</span>`).join('');
   return frame(head + edges + labels + nodes, Math.max(Wt, 400), Math.max(Ht, 200), 'Paper-style reaction scheme');
 }
@@ -637,22 +648,32 @@ function refitForce(canvas) {
 }
 
 // ---------------------------------------------------------------- selection + detail
-function selectSpecies(id) { S.sel = { sp: id }; render(); }
-function selectReaction(id) { S.sel = { rx: id }; render(); }
+// the side panel opens on the first pick, so make room for it before drawing
+function selectSpecies(id) { S.sel = { sp: id }; $('nx-detail').hidden = false; render(); keepInView(`[data-sp="${CSS.escape(id)}"]`); }
+function selectReaction(id) { S.sel = { rx: id }; $('nx-detail').hidden = false; render(); keepInView(`[data-rx="${CSS.escape(id)}"].edge`); }
+function closeDetail() { S.sel = null; $('nx-detail').hidden = true; render(); }
+function keepInView(q) {
+  const cv = $('nx-canvas'), el = cv.querySelector('svg.nx-svg ' + q), v = S.view[vkey()]; if (!el || !v || !el.getBoundingClientRect) return;
+  const a = el.getBoundingClientRect(), b = cv.getBoundingClientRect(); if (!a.width) return;
+  const dx = a.right > b.right - 12 ? b.right - 12 - a.right : a.left < b.left + 12 ? b.left + 12 - a.left : 0; if (!dx) return;
+  S.view[vkey()] = { ...v, x: v.x + dx, auto: false }; cv.querySelector('g.vp').setAttribute('transform', `translate(${v.x + dx},${v.y}) scale(${v.k})`);
+}
 function findSpecies() {
   const v = $('nx-find').value.trim().toLowerCase();
   if (!v) return;
   const s = S.net.species.find((x) => x.label.toLowerCase() === v) || S.net.species.find((x) => x.label.toLowerCase().includes(v) || (x.smiles || '').toLowerCase() === v);
   if (s) selectSpecies(s.id); else note('No species matches “' + $('nx-find').value + '”.');
 }
+const SHUT = '<button type="button" class="ib nx-shut" data-act="shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 function detail() {
   const n = S.net, el = $('nx-detail');
-  if (!S.sel) { el.innerHTML = `<p class="status" style="margin:0">Pick a molecule or an arrow. Starting from <b>${esc(n.sp.get(S.src).label)}</b>${S.tgt ? `, going to <b>${esc(n.sp.get(S.tgt).label)}</b>` : ''}.</p>`; return; }
+  if (!S.sel) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
   if (S.sel.sp) {
     const s = n.sp.get(S.sel.sp); if (!s) return;
     const pic = dep(s, 180, 130);
     const xf = n.sim ? n.sim.frames[S.frame].x[+s.id] : null;
-    el.innerHTML = `<div class="nd">${pic ? `<svg viewBox="-90 -65 180 130" width="180" height="130">${pic}</svg>` : ''}<div><h3>${esc(s.label)}</h3><p class="mono small">${esc(s.smiles || 'no structure for this label')}</p><p class="small">${(n.prod.get(s.id) || []).length} reactions make it, ${(n.cons.get(s.id) || []).length} use it${s.hf != null ? ` · ΔH°f(298 K) ${s.hf} kJ/mol` : ''}${xf != null ? ` · mole fraction now 10^${xf}` : ''}${n.sim && n.sim.frames[S.frame].drgep ? ` · DRGEP importance now ${n.sim.frames[S.frame].drgep[+s.id]} (pyMARS)` : ''}${s.stock ? ' · purchasable' : ''}</p><div class="row"><button type="button" class="chip" data-act="src" data-id="${esc(s.id)}">Start from here</button><button type="button" class="chip" data-act="tgt" data-id="${esc(s.id)}">Route to here</button><button type="button" class="chip" data-act="ego" data-id="${esc(s.id)}">Neighbors</button></div></div></div>`;
+    el.innerHTML = SHUT + `<div class="nd">${pic ? `<svg viewBox="-90 -65 180 130" width="180" height="130">${pic}</svg>` : ''}<div><h3>${esc(s.label)}</h3><p class="mono small">${esc(s.smiles || 'no structure for this label')}</p><p class="small">${(n.prod.get(s.id) || []).length} reactions make it, ${(n.cons.get(s.id) || []).length} use it${s.hf != null ? ` · ΔH°f(298 K) ${s.hf} kJ/mol` : ''}${xf != null ? ` · mole fraction now 10^${xf}` : ''}${n.sim && n.sim.frames[S.frame].drgep ? ` · DRGEP importance now ${n.sim.frames[S.frame].drgep[+s.id]} (pyMARS)` : ''}${s.stock ? ' · purchasable' : ''}</p><div class="row"><button type="button" class="chip" data-act="src" data-id="${esc(s.id)}">Start from here</button><button type="button" class="chip" data-act="tgt" data-id="${esc(s.id)}">Route to here</button><button type="button" class="chip" data-act="ego" data-id="${esc(s.id)}">Neighbors</button></div></div></div>`;
   } else {
     const r = n.rx.get(S.sel.rx); if (!r) return;
     const names = (ids) => ids.map((x) => (n.sp.get(x) || { label: x }).label).join(' + ');
@@ -660,7 +681,7 @@ function detail() {
     const facts = [r.ea != null ? `Ea ${r.ea} kJ/mol` : '', r.dh != null ? `ΔH° ${r.dh} kJ/mol` : '', r.barrier != null ? `barrier ${r.barrier}` : '', r.dG != null ? `dG ${r.dG}` : '', v != null ? `net rate now 10^${(Math.abs(v) - 30).toFixed(1)} kmol/m³/s${v < 0 ? ' (running backwards)' : ''}` : '', r.plausibility != null ? `plausibility ${r.plausibility.toFixed(2)}` : ''].filter(Boolean).join(' · ');
     const pic = r.svg ? r.svg.replace('<svg', '<svg class="rxn-pic"') : rxnPicture(r);
     const enz = S.enzymes && S.enzymes.steps && S.enzymes.steps[r.label];
-    el.innerHTML = `<div><h3>${esc(r.label)}</h3>${pic ? `<div class="rxn-wrap">${pic}</div>` : ''}<p class="mono small">${esc(names(r.r))} ${r.rev ? '⇌' : '→'} ${esc(names(r.p))}</p>${facts ? `<p class="small">${facts}</p>` : ''}${r.notes ? `<p class="small">${esc(r.notes)}</p>` : ''}
+    el.innerHTML = SHUT + `<div><h3>${esc(r.label)}</h3>${pic ? `<div class="rxn-wrap">${pic}</div>` : ''}<p class="mono small">${esc(names(r.r))} ${r.rev ? '⇌' : '→'} ${esc(names(r.p))}</p>${facts ? `<p class="small">${facts}</p>` : ''}${r.notes ? `<p class="small">${esc(r.notes)}</p>` : ''}
       <div class="row">${r.mech_id || r.smiles ? `<button type="button" class="btn primary" data-act="mech" data-id="${esc(r.id)}">See the electrons move</button>` : ''}</div>
       ${enz && !enz.error ? `<div class="enz"><h4>Enzyme</h4><p class="small" style="margin:0"><b>${esc(enz.name)}</b> (${esc(enz.gene)}, human) · EC ${esc(enz.ec.join(', '))} · <a href="${enz.uniprot_url}" target="_blank" rel="noopener">UniProt ${esc(enz.accession)}</a> · ${enz.pdb_count} PDB entries${enz.pdb.length ? ` (e.g. ${enz.pdb.slice(0, 3).map((p) => `<a href="https://www.rcsb.org/structure/${p}" target="_blank" rel="noopener">${p}</a>`).join(', ')})` : ''}</p>${siteControls(enz)}<div class="enz3d" id="nx-enz3d"></div><div id="nx-enz-key"></div><p class="small" style="color:var(--muted);margin:4px 0 0">AlphaFold model ${esc(enz.alphafold.model || '')}: one line per residue (C-alpha trace). Sites are UniProt’s curated catalytic residues and ligand contacts. <a href="${enz.alphafold.url}" target="_blank" rel="noopener">AlphaFold DB ↗</a></p></div>` : ''}</div>`;
     if (enz && !enz.error) drawEnzyme(enz);

@@ -3,7 +3,7 @@
 // (hydrogens that move count too), by branch and bound. That is a rule of thumb, not one of the
 // trained mappers the benchmark page grades: it is reported as "simplest map, not checked", and
 // when several different answers tie, the page says so.
-import { readSide, splitReaction, ArrowError } from './arrows.js';
+import { readSide, splitReaction, ArrowError } from './arrows.js?v=e2cc662c';
 
 const LIMIT = 40, MS = 1500;
 

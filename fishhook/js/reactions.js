@@ -1,7 +1,7 @@
 // The reaction explorer: a UMAP map of the 2,100 gold reactions, a sortable table, and a detail
 // panel that draws the gold-mapped reaction and shows how each mapper did on it.
-import { initEmbed, extentOf } from './reactions-embed.js';
-import { drawSide, loadOctet, setDrawStyle, octetReady, styleWeight, styleZoom, arrowGeometry, drawArrows, sourceAtoms, shellHalos, COLOURS, bondKey } from './mech-render.js';
+import { initEmbed, extentOf } from './reactions-embed.js?v=e2cc662c';
+import { drawSide, loadOctet, setDrawStyle, octetReady, styleWeight, styleZoom, arrowGeometry, drawArrows, sourceAtoms, shellHalos, COLOURS, bondKey } from './mech-render.js?v=e2cc662c';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

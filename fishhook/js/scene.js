@@ -1,6 +1,6 @@
 // Pictures of one reaction: the scheme with arrows, the bonds that changed, the reaction center, and the play-through.
 // Everything here takes a flow (see arrows.js) and returns SVG text; playArrows and Player then move it on the page.
-import { drawSide, drawArrows, arrowGeometry, sourceAtoms, octetReady, COLOURS, bondKey, esc, shellHalos, styleWeight, styleZoom } from './mech-render.js';
+import { drawSide, drawArrows, arrowGeometry, sourceAtoms, octetReady, COLOURS, bondKey, esc, shellHalos, styleWeight, styleZoom } from './mech-render.js?v=e2cc662c';
 
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#122323';
