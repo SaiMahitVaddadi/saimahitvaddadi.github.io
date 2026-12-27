@@ -13,7 +13,6 @@
 - https://saimahitvaddadi.github.io/projects/ablab/
 - https://saimahitvaddadi.github.io/projects/chemlab/
 - https://saimahitvaddadi.github.io/projects/model-gateway/
-- https://saimahitvaddadi.github.io/projects/interactiverxn/
 - https://saimahitvaddadi.github.io/papers/
 - https://saimahitvaddadi.github.io/about/
 - https://saimahitvaddadi.github.io/
@@ -28,3 +27,4 @@
 - https://saimahitvaddadi.github.io/research/github-mirror/
 - https://saimahitvaddadi.github.io/research/morphogen/
 - https://saimahitvaddadi.github.io/contact/
+- https://saimahitvaddadi.github.io/projects/fishhook/

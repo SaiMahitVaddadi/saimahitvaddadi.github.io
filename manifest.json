@@ -12,7 +12,7 @@
   "/projects/egat-molecules/",
   "/projects/egat-open-shell/",
   "/projects/egat/",
-  "/projects/interactiverxn/",
+  "/projects/fishhook/",
   "/projects/model-gateway/",
   "/projects/rgd1/",
   "/research/",
@@ -26,7 +26,7 @@
   "/resume/",
   "/work/"
  ],
- "built": 64,
+ "built": 65,
  "posts": [],
  "external_origins": [],
  "dev_only_rules": {},

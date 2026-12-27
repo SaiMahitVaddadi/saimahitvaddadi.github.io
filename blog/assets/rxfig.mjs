@@ -1,7 +1,7 @@
 // rxfig — small animated SVG figures for the "Reaction data, honestly" series.
-// One module for the blog and InteractiveRxn: each <figure class="rxf" data-rxfig="fig/x.json"> gets drawn
+// One module for the blog and Fishhook: each <figure class="rxf" data-rxfig="fig/x.json"> gets drawn
 // from its JSON spec, animates once when scrolled into view, redraws on resize, and carries a data table.
-// No dependencies. Reaction panels lazy-load InteractiveRxn's renderer from ./irxn/.
+// No dependencies. Reaction panels lazy-load Fishhook's renderer from ./irxn/.
 // Mahit Vaddadi, 2026.
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -10,7 +10,7 @@ const reduced = () => RM.matches;
 const THEME = window.RXFIG_THEME || {}; // pages may set the palette before loading this module
 const INK = THEME.ink || '#1a1a1a', MUT = THEME.muted || '#6b6660', RULE = THEME.rule || '#d9d4cb', BG = THEME.bg || '#faf8f3', ACC = THEME.accent || '#b33a1a';
 const BASE = new URL('.', import.meta.url).href;
-export const config = { appBase: window.RXFIG_APP || null }; // where InteractiveRxn is hosted (links hidden when null)
+export const config = { appBase: window.RXFIG_APP || null }; // where Fishhook is hosted (links hidden when null)
 
 // ------------------------------------------------------------------ small utilities
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -558,7 +558,7 @@ T.flow = (host, s, W, ctx) => {
   return { height: H, play: () => Promise.all(items.map((it) => tween(900, it.set, it.d, easeIO))) };
 };
 
-// reaction panels: InteractiveRxn's renderer, arrows drawn one by one, then the products
+// reaction panels: Fishhook's renderer, arrows drawn one by one, then the products
 let MR = null;
 async function mechRender() {
   if (!MR) { MR = await import(new URL('irxn/mech-render.js', BASE).href); await MR.loadOctet(new URL('irxn/octet.js', BASE).href); }
@@ -724,7 +724,7 @@ async function mount(fig) {
   const ctrls = controls(spec, state, (anim) => { draw(anim); if (anim) current.forEach((c) => c.play()); });
   ctrls.forEach((c) => bar.appendChild(c));
   if (!reduced()) bar.appendChild(replay);
-  if (spec.app && config.appBase) { const a = h('a', { class: 'rxf-app', href: config.appBase + spec.app, target: '_blank', rel: 'noopener' }, 'open in InteractiveRxn ↗'); bar.appendChild(a); }
+  if (spec.app && config.appBase) { const a = h('a', { class: 'rxf-app', href: config.appBase + spec.app, target: '_blank', rel: 'noopener' }, 'open in Fishhook ↗'); bar.appendChild(a); }
   replay.onclick = () => { draw(true); current.forEach((c) => c.play()); };
   if (spec.stage) { const st = h('p', { class: 'rxf-stage' }); st.textContent = spec.stage; body.after(st); }
   const det = h('details', { class: 'rxf-data' }, `<summary>Data behind this figure</summary>${table(spec)}<p class="rxf-src"><a href="${esc(fig.dataset.rxfig)}">${esc(fig.dataset.rxfig.split('/').pop())}</a></p>`);
