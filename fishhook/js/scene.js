@@ -1,6 +1,6 @@
 // Pictures of one reaction: the scheme with arrows, the bonds that changed, the reaction center, and the play-through.
 // Everything here takes a flow (see arrows.js) and returns SVG text; playArrows and Player then move it on the page.
-import { drawSide, drawArrows, arrowGeometry, sourceAtoms, octetReady, COLOURS, bondKey, esc, shellHalos, styleWeight, styleZoom } from './mech-render.js?v=a9faddba';
+import { drawSide, drawArrows, arrowGeometry, sourceAtoms, octetReady, COLOURS, bondKey, esc, shellHalos, styleWeight, styleZoom, elColour, ADV } from './mech-render.js?v=f17375fc';
 
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#122323';
@@ -113,7 +113,8 @@ export function playArrows(svg, { each = 820, wait = 250, done = () => {} } = {}
 
 // ------------------------------------------------------------ play-through: arrows first, then the bonds move
 const half = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
-export function playScene(f, t, { maps, label }) {
+const wide = (t, fs) => [...t].reduce((n, c) => n + (ADV[c] || (/[A-Z]/.test(c) ? 0.72 : /[₀-₉]/.test(c) ? 0.34 : 0.54)), 0) * fs;
+export function playScene(f, t, { maps, label, width = 0 }) {
   const S = 42, A = new Map(f.reactants.atoms.map((a) => [a.map, a])), B = new Map(f.products.atoms.map((a) => [a.map, a]));
   const n = f.arrows.length, cut = n ? 0.45 : 0, m = half(Math.max(0, (t - cut) / (1 - cut))), P = new Map();
   for (const [k, a] of A) { const b = B.get(k) || a; P.set(k, [(a.x + (b.x - a.x) * m) * S, -(a.y + (b.y - a.y) * m) * S]); }
@@ -130,17 +131,20 @@ export function playScene(f, t, { maps, label }) {
     for (const w of order === 2 ? [-3.6, 3.6] : order === 3 ? [-5.5, 0, 5.5] : [0]) s += `<line x1="${(p[0] + ux * w).toFixed(1)}" y1="${(p[1] + uy * w).toFixed(1)}" x2="${(q[0] + ux * w).toFixed(1)}" y2="${(q[1] + uy * w).toFixed(1)}" stroke="${col}" stroke-opacity="${op.toFixed(2)}" stroke-width="${col === INK ? 1.8 : 2.8}" stroke-linecap="round"/>`;
   }
   const sub = '₀₁₂₃₄₅₆₇₈₉';
+  const ink = [], near = new Map([...A.keys()].map((k) => [k, 0]));
+  (m < 0.5 ? f.reactants : f.products).bonds.forEach((b) => { const p = P.get(b.a), q = P.get(b.b); if (p && q) { near.set(b.a, near.get(b.a) + q[0] - p[0]); near.set(b.b, near.get(b.b) + p[0] - q[0]); } });
   for (const [k, a0] of A) {
-    const b0 = B.get(k) || a0, a = m < 0.5 ? a0 : b0, [x, y] = P.get(k);
+    const b0 = B.get(k) || a0, a = m < 0.5 ? a0 : b0, [x, y] = P.get(k), FS = 18;
     if (a.el === 'C' && !a0.charge && !b0.charge && !a0.radical && !b0.radical) continue;
-    const q = a.charge ? (a.charge > 0 ? '+' : '−') : '', h = a.el !== 'C' && a.h ? 'H' + (a.h > 1 ? sub[a.h] : '') : '', name = a.el === 'C' && !a.charge && !a.radical ? '' : a.el + h;
-    if (name) s += `<rect x="${(x - 8).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${(8 + 9.5 * name.length - (name.length > 1 ? 3 : 0)).toFixed(1)}" height="20" rx="8" fill="#fff"/><text x="${(x - 6).toFixed(1)}" y="${(y + 6).toFixed(1)}" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="${INK}">${name}</text>`;
-    if (q) s += `<text x="${(x - 4 + 10.5 * name.length).toFixed(1)}" y="${(y - 5).toFixed(1)}" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="${INK}">${q}</text>`;
-    if (a.radical) s += `<circle cx="${(x + 2).toFixed(1)}" cy="${(y - 15).toFixed(1)}" r="2.6" fill="${INK}"/>`;
+    const q = a.charge ? (a.charge > 0 ? '+' : '−') : '', h = a.el !== 'C' && a.h ? 'H' + (a.h > 1 ? sub[a.h] : '') : '', name = a.el === 'C' && !a.charge && !a.radical ? '' : a.el, left = near.get(k) > 4; // the H goes on the free side
+    const text = left ? h + name : name + h, w = wide(text, FS), x0 = x - (left ? wide(h, FS) : 0) - wide(name, FS) / 2, col = elColour(a.el) || INK;
+    if (name) { ink.push({ x0, y0: y - 7, x1: x0 + w, y1: y + 7 }); s += `<rect x="${(x0 - 3).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${(w + 6).toFixed(1)}" height="20" rx="8" fill="#fff"/><text x="${x0.toFixed(1)}" y="${(y + 6.4).toFixed(1)}" font-family="Arial,Helvetica,sans-serif" font-size="${FS}" fill="${col}">${text}</text>`; }
+    if (q) s += `<text x="${(x0 + (name ? w : 0) + 1).toFixed(1)}" y="${(y - 4).toFixed(1)}" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="${col}">${q}</text>`;
+    if (a.radical) s += `<circle cx="${(x + 2).toFixed(1)}" cy="${(y - 15).toFixed(1)}" r="2.6" fill="${col}"/>`;
   }
   if (maps) for (const [k] of A) { const [x, y] = P.get(k); s += `<text x="${(x + 11).toFixed(1)}" y="${(y - 11).toFixed(1)}" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="${COLOURS.map}">${k}</text>`; }
   if (n && m < 0.35) {
-    const R = { scale: S, dots: new Map(), engine: 'basic', px: (k) => { const a = A.get(k); return [a.x * S, -a.y * S]; } };
+    const R = { scale: S, dots: new Map(), ink, engine: 'basic', px: (k) => { const a = A.get(k); return [a.x * S, -a.y * S]; } };
     const g = document.createElementNS(NS, 'g'); g.innerHTML = drawArrows(arrowGeometry(f.arrows, R, f.reactants), R);
     [...g.children].forEach((e, i) => {
       const x = Math.max(0, Math.min(1, (t / cut) * n - i)); if (!x) return;
@@ -154,6 +158,7 @@ export function playScene(f, t, { maps, label }) {
   // one frame for the whole run, so the drawing never jumps in size
   const xs = [], ys = []; for (const side of [f.reactants, f.products]) side.atoms.forEach((a) => { xs.push(a.x * S); ys.push(-a.y * S); });
   const x0 = Math.min(...xs) - 48, y0 = Math.min(...ys) - 48;
-  return frame(at(-x0, -y0, s), Math.max(...xs) - x0 + 48, Math.max(...ys) - y0 + 48, label, 1.35);
+  const W = Math.max(...xs) - x0 + 48, H = Math.max(...ys) - y0 + 48;
+  return frame(at(-x0, -y0, s), W, H, label, width ? Math.max(1.1, Math.min(1.9, (width - 30) / W, 400 / H)) : 1.35);
 }
 export const playPhase = (f, t) => (t < 0.02 ? 'Start' : f.arrows.length && t < 0.45 ? 'Electrons move' : t < 0.98 ? 'Bonds change' : 'Products');

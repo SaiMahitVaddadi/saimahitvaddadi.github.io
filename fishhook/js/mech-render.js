@@ -36,7 +36,7 @@ export function setDrawStyle(name) {
 // relative weight for the built-in renderer and the scheme's own reaction arrow
 export const styleWeight = () => DRAW_STYLES[CUR].line / 0.6;
 export const styleZoom = () => Math.sqrt(14.4 / DRAW_STYLES[CUR].bond);
-function elColour(el) {
+export function elColour(el) {
   const c = DRAW_STYLES[CUR].colour;
   if (c === 'none' || (c === 'classic' && (el === 'N' || el === 'O' || el === 'S'))) return null;
   return ELCOL[el] || null;
@@ -117,7 +117,7 @@ function haloSvg(side, pos, halo, s) {
 }
 
 // ------------------------------------------------------------------ Octet
-const ADV = { r: 0.33, l: 0.22, i: 0.22, I: 0.28, '–': 0.56, '-': 0.33, '+': 0.58, O: 0.78, N: 0.72 };
+export const ADV = { r: 0.33, l: 0.22, i: 0.22, I: 0.28, '–': 0.56, '-': 0.33, '+': 0.58, O: 0.78, N: 0.72 };
 function drawOctet(side, opt) {
   const idx = new Map(side.atoms.map((a, i) => [a.map, i]));
   const showLp = (a) => opt.electrons || (opt.lpAtoms && opt.lpAtoms.has(a.map));

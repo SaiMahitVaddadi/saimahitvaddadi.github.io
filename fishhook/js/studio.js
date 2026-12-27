@@ -1,10 +1,10 @@
 // The first screen: one reaction (or molecule) on a stage, four ways to look at it, and a box to bring your own.
-import { drawSide, arrowGeometry, sourceAtoms, loadOctet, octetReady, COLOURS, setDrawStyle, esc } from './mech-render.js?v=a9faddba';
-import { arrowsScene, changesScene, centerScene, pair, playScene, playPhase, playArrows, stopArrows, changeItems, forExport, still } from './scene.js?v=a9faddba';
-import { inferFlow, readSide, splitReaction } from './arrows.js?v=a9faddba';
-import { autoMap, isMapped, balanceMessage, counts } from './automap.js?v=a9faddba';
-import { FORMATS, detect, selfiesToSmiles, parseXYZ, molblockAtoms, is3D, viewer3d } from './formats.js?v=a9faddba';
-import { loadJSON, loadRDKit, rdkitStarted, apiBase, apiReady, post } from './chem.js?v=a9faddba';
+import { drawSide, arrowGeometry, sourceAtoms, loadOctet, octetReady, COLOURS, setDrawStyle, esc } from './mech-render.js?v=f17375fc';
+import { arrowsScene, changesScene, centerScene, pair, playScene, playPhase, playArrows, stopArrows, changeItems, forExport, still } from './scene.js?v=f17375fc';
+import { inferFlow, readSide, splitReaction } from './arrows.js?v=f17375fc';
+import { autoMap, isMapped, balanceMessage, counts } from './automap.js?v=f17375fc';
+import { FORMATS, detect, selfiesToSmiles, parseXYZ, molblockAtoms, is3D, viewer3d } from './formats.js?v=f17375fc';
+import { loadJSON, loadRDKit, rdkitStarted, apiBase, apiReady, post } from './chem.js?v=f17375fc';
 
 const $ = (id) => document.getElementById(id);
 const strip = (s) => String(s || '').replace(/:\d+\]/g, ']');
@@ -167,8 +167,8 @@ function whyNot(f) {
 
 // ---------- play-through
 function playFrame() {
-  const f = flowNow(); shot = playScene(f, play.t, { maps, label: spoken(f, true) });
-  canvas().innerHTML = shot;
+  const f = flowNow(); shot = playScene(f, play.t, { maps, label: spoken(f, true), width: canvas().clientWidth });
+  canvas().classList.remove('is-in'); canvas().innerHTML = shot; // no entrance: this runs on every frame
   $('t').value = Math.round(play.t * 200); $('phase').textContent = playPhase(f, play.t);
   $('go').setAttribute('aria-label', play.on ? 'Pause' : 'Play'); $('go').classList.toggle('is-on', play.on);
 }
