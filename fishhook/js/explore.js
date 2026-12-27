@@ -1,6 +1,6 @@
 // Explore: a reaction network grown from one molecule, scored with an ensemble barrier model,
 // and the paths/cost of each search strategy (data from site/build_explore.py).
-import { drawSide, loadOctet, octetReady, styleWeight, arrowGeometry, drawArrows, sourceAtoms } from './mech-render.js?v=7130b0e9';
+import { drawSide, loadOctet, octetReady, styleWeight, arrowGeometry, drawArrows, sourceAtoms } from './mech-render.js?v=8b78e33d';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

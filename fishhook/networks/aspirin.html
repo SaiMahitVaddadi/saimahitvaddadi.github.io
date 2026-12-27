@@ -3708,7 +3708,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
     payload.coverage = {
       scope: "network",
       line:
-        payload.name + ": the whole network — " + species + " of " + species + " species, " +
+        payload.name + ", the whole network: " + species + " of " + species + " species, " +
         reactions + " of " + reactions + " reactions, " + ((payload.edges || []).length) +
         " of " + ((payload.edges || []).length) + " arrows. Nothing is hidden.",
       complete: true,
@@ -4267,7 +4267,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
       return;
     }
     box.appendChild(el("div", "menu-title", "Show reactions"));
-    box.appendChild(menuRow("Only steps with a mapped centre", filters.mappedOnly, function () {
+    box.appendChild(menuRow("Only steps with a mapped center", filters.mappedOnly, function () {
       filters.mappedOnly = !filters.mappedOnly;
       afterFilterChange();
       again();
@@ -4890,7 +4890,7 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
     // Only claim the orange diamond means something if some step actually
     // matched a mapped reference.
     if (DATA.center_matches) {
-      legend.appendChild(legendItem("#B33A1A", "mapped centre", true));
+      legend.appendChild(legendItem("#B33A1A", "mapped center", true));
     }
   }
 
@@ -5581,6 +5581,6 @@ window.__RXN_DATA__ = JSON.parse(document.getElementById("rxn-payload").textCont
 });
 
 </script>
-<script id="fh-back">(function(){var t=document.querySelector('.hud-title');if(!t)return;var a=document.createElement('a');a.className='fh-back';a.href='../networks.html';a.textContent='Back to Fishhook networks';t.insertBefore(a,t.firstChild)})();</script>
+<script id="fh-back">(function(){var t=document.querySelector('.hud-title');if(!t)return;var a=document.createElement('a');a.className='fh-back';a.href='../networks.html';a.textContent='Back to Fishhook networks';t.insertBefore(a,t.firstChild);var moved=false;['pointerdown','wheel','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,capture:true})});[700,1600].forEach(function(ms){setTimeout(function(){if(moved)return;[].forEach.call(document.querySelectorAll('.hud-btn'),function(b){if(b.textContent==='Fit')b.click()})},ms)})})();</script>
 </body>
 </html>

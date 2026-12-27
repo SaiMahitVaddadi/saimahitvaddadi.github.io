@@ -1,6 +1,6 @@
 // Network explorer: one data model, six views (docs/network-view-modes.md).
-import { csvToNetwork } from './csv.js?v=7130b0e9';
-import { viewer3d } from './formats.js?v=7130b0e9';
+import { csvToNetwork } from './csv.js?v=8b78e33d';
+import { viewer3d } from './formats.js?v=8b78e33d';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -294,6 +294,7 @@ const rampB = (t) => { // barrier colour: low (dark blue) -> high (amber)
   const a = [0, 114, 115], b = [205, 110, 20];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 };
+const V = '?v=8b78e33d'; // stamp.py puts the build's tag here
 const vkey = () => S.net.id + ':' + S.mode;
 function frame(body, w, h, label) {
   S.content = { w, h };
@@ -635,7 +636,7 @@ function force() {
   const n = S.net;
   $('nx-foot').innerHTML = '';
   if (n.kind !== 'example') return msg('The free view exists for the five example networks only.');
-  return `<div class="frame" style="margin:0;border:0;width:100%;min-width:100%;height:600px"><iframe title="${esc(n.name)} — interactive network" src="networks/${n.id}.html" style="width:100%;height:100%;display:block"></iframe></div><p class="status" style="padding:0 16px 10px"><a href="networks/${n.id}.html" target="_blank" rel="noopener">Open it on its own page ↗</a></p>`;
+  return `<div class="frame" style="margin:0;border:0;width:100%;min-width:100%;height:600px"><iframe title="${esc(n.name)} — interactive network" src="networks/${n.id}.html${V}" style="width:100%;height:100%;display:block"></iframe></div><p class="status" style="padding:0 16px 10px"><a href="networks/${n.id}.html" target="_blank" rel="noopener">Open it on its own page ↗</a></p>`;
 }
 
 // The embedded export measures its size when it loads. In a hidden or still-collapsing frame that
