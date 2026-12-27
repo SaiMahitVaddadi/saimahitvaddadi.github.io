@@ -369,7 +369,7 @@
     $$(".fo-row b, .fo-crow b, .cv-nums b").forEach((e) => add(e, "roll"));
     $$(".cv-lane i").forEach((e) => add(e, "grow"));
     $$(".fo-card, .fo-door, .fo-papers li, .fo-tiles li, .fo-panel, .cv-card, .cv-repos li, .mg-steps li").forEach((e) => add(e, "rise"));
-    $$("main svg").forEach((e) => { if (!e.closest(".fo-pic,.fo-demo,button,nav,a,.fo-open,.wb") && e.getBoundingClientRect().width > 22 && !e.parentElement.closest("svg")) add(e, "trace"); });
+    $$("main svg").forEach((e) => { if (!e.closest(".fo-pic,.fo-demo,button,nav,a,.fo-open,.wb,[data-up]") && e.getBoundingClientRect().width > 22 && !e.parentElement.closest("svg")) add(e, "trace"); });
     for (const p of PHRASES) {
       const hit = phrase(p); if (!hit) continue;
       const host = hit[0].closest("[data-kin]") || hit[0];
