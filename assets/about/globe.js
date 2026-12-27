@@ -126,7 +126,7 @@
     const mark = (i) => { s.on = i; stops.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); };
     const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, back = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 
-    // i: a stop, or -1 for all of them
+    // i: a stop, or -1 for all of them. A visitor's press or drag ends the tour for good, even before it has begun (went).
     function go(i) {
       const to = i < 0 ? ALL : STOPS[i].see;
       mark(i);
@@ -154,9 +154,9 @@
     function pop(i) { born[i] ??= now; const k = Math.min(1, (now - born[i]) / 520); return Math.max(.02, back(k)); }
     function run() { if (!raf && seen && !still) raf = requestAnimationFrame(tick); }
 
-    stops.forEach((b, i) => b.addEventListener("click", () => { auto = false; go(s.on === i && !move ? -1 : i); }));
+    stops.forEach((b, i) => b.addEventListener("click", () => { const again = !auto && s.on === i; auto = false; went = true; go(again ? -1 : i); }));
     let grab = null;
-    c.addEventListener("pointerdown", (e) => { grab = [e.clientX, e.clientY, s.lon, s.lat]; auto = false; hold = true; move = null; c.setPointerCapture(e.pointerId); c.classList.add("is-held"); });
+    c.addEventListener("pointerdown", (e) => { grab = [e.clientX, e.clientY, s.lon, s.lat]; auto = false; went = true; hold = true; move = null; c.setPointerCapture(e.pointerId); c.classList.add("is-held"); });
     c.addEventListener("pointermove", (e) => {
       if (!grab) return; const k = 180 / (Math.PI * R * c.clientWidth / W);
       s.lon = grab[2] - (e.clientX - grab[0]) * k; s.lat = Math.max(-60, Math.min(75, grab[3] + (e.clientY - grab[1]) * k));
