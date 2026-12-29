@@ -1,0 +1,83 @@
+/* Filters on /papers/. The panel and every tag are built from src/content/papers.json (see Papers.dc.html).
+   One hexagon is one paper, in its field's colour; it empties when the filters leave that paper out. */
+.pf,.pl,.pf-none{--disp:'Bricolage Grotesque',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+.pf *,.pl-tags *{box-sizing:border-box}
+.pf{display:grid;grid-template-columns:minmax(232px,auto) minmax(0,1fr);gap:24px 36px;background:#fff;border-radius:16px;padding:26px 30px;margin:0 0 44px}
+.pf button,.pl-tag,.pf-none button{font:500 13px/1.2 var(--mono);color:#122323;cursor:pointer}
+.pf :focus-visible,.pl-tag:focus-visible,.pf-none :focus-visible{outline:3px solid #AF7100;outline-offset:2px}
+.pf-hex{--six:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-block;position:relative;flex:none;width:13px;height:15px;background:var(--h);clip-path:var(--six)}
+/* on a pressed (dark) chip the hexagon gets a light rim, so the dark ones still show */
+[aria-pressed=true]>.pf-hex{background:#EEF8F8}
+[aria-pressed=true]>.pf-hex:after{content:"";position:absolute;inset:2px;background:var(--h);clip-path:var(--six)}
+.pf-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* years, as stacks of papers */
+.pf-side{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+.pf-years{display:flex;align-items:flex-end;gap:6px;min-height:210px;overflow-x:auto}
+.pf .pf-year{position:relative;flex:1 0 54px;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;border-radius:10px;padding:8px 4px}
+.pf-year:hover{background:#EEF8F8}
+.pf-stack{--w:32px;display:flex;flex-wrap:wrap-reverse;gap:3px;width:calc(var(--c,1)*(var(--w) + 3px) - 3px)}
+.pf-stack .pf-hex{width:var(--w);height:calc(var(--w)*1.13);transition:transform .35s cubic-bezier(.3,1.7,.45,1)}
+.pf-stack .is-out{--h:#B4C6C6!important;transform:scale(.46)}
+.pf-year b{font:500 14px/1 var(--mono);padding:5px 8px;border-radius:999px}
+.pf-year[aria-pressed=true] b{background:#122323;color:#EEF8F8}
+
+/* more than five years: the stacks get a row of their own, above the chips */
+@media (min-width:861px){.pf.is-long{grid-template-columns:minmax(0,1fr)}.is-long .pf-years{min-height:0}.is-long .pf-stack{--w:22px}}
+
+.pf-bar{display:flex;align-items:center;gap:12px;min-height:36px}
+.pf-count{margin:0;font:700 19px/1.2 var(--disp);outline:0}
+.pf .pf-open{display:none}
+.pf-clear{border:0;border-radius:999px;padding:9px 15px;min-height:36px}
+.pf .pf-clear,.pf-none .pf-clear{background:#F6B84D;color:#0A1919}
+.pf-clear:hover{background:#122323!important;color:#EEF8F8!important}
+
+/* one row of chips for each kind of tag */
+.pf-rows{display:grid;gap:12px;align-content:center;min-width:0}
+.pf-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 10px;align-items:start}
+.pf-label{font:500 13px/32px var(--mono);color:#4D5F5F}
+.pf-chips{display:flex;flex-wrap:wrap;gap:7px}
+.pf .pf-chip,.pf .pf-more{display:inline-flex;align-items:center;gap:7px;min-height:32px;background:none;border:1px solid #C5D5D5;border-radius:999px;padding:5px 11px;transition:background .2s,color .2s,border-color .2s}
+.pf-chip:hover,.pf .pf-more:hover{border-color:#007273}
+.pf-chip .pf-n{color:#4D5F5F}
+.pf .pf-chip[aria-pressed=true]{background:#122323;border-color:#122323;color:#EEF8F8}
+.pf-chip[aria-pressed=true] .pf-n{color:#A9BDBD}
+.pf .pf-chip.is-none:not([aria-pressed=true]){border-style:dashed;color:#4D5F5F}
+.is-none .pf-hex{opacity:.4}
+.pf .pf-more{border-color:transparent;color:#007273;padding:5px 8px}
+.pf-chips:not(.is-all) .is-more:not([aria-pressed=true]){display:none}
+
+/* the list */
+.pl>li[hidden]{display:none!important}
+.pl>li{scroll-margin-top:20px}
+.pl>li>span .pf-hex{display:block;width:20px;height:23px;margin:10px 0 0 4px}
+.pl-tags{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px -8px}
+.pl-tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;background:none;border:0;border-radius:999px;padding:4px 8px;color:#4D5F5F}
+.pl-tag.is-field{color:#122323}
+.pl-tag:hover{background:#DFEDED;color:#122323}
+.pl-tag[aria-pressed=true]{background:#122323;color:#EEF8F8}
+.pf-none{padding:34px 0 30px;border-top:1px solid #C5D5D5;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.pf-none[hidden]{display:none}
+.pf-none p{margin:0;font:700 20px/1.3 var(--disp)}
+@media (prefers-reduced-motion:no-preference){.pl>li.is-back{animation:plBack .4s cubic-bezier(.16,1,.3,1)}@keyframes plBack{from{opacity:0;transform:translateY(12px)}}}
+@media (prefers-reduced-motion:reduce){.pf *{transition:none!important}}
+
+@media (max-width:860px){
+  .pf{grid-template-columns:minmax(0,1fr);padding:20px 18px;gap:16px}
+  .pf-years{min-height:0}
+  .pf-stack{--w:26px}
+  .pf .pf-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:#122323;color:#EEF8F8;border:0;border-radius:999px;padding:8px 18px}
+  .pf-open:after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .pf-open[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+  .pf-on{font-weight:500;background:#F6B84D;color:#0A1919;border-radius:999px;min-width:22px;padding:4px 6px;text-align:center}
+  .pf-on[hidden]{display:none}
+  .pf-clear{min-height:44px;margin-left:auto}
+  .pf-rows:not(.is-open){display:none}
+  .pf-row{grid-template-columns:minmax(0,1fr)}
+  .pf-label{line-height:20px}
+  .pf .pf-chip,.pf .pf-more{min-height:40px}
+  .pl-tag{min-height:36px}
+}
+/* nothing here works without a script, so then there is only the list */
+@media (scripting:none){.pf{display:none}.pl-tag{pointer-events:none}}
+@media print{.pf{display:none}}

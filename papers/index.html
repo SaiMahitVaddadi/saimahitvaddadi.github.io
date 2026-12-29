@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../assets/field.css">
 <link rel="stylesheet" href="../assets/kinetic.css">
 <link rel="stylesheet" href="../assets/footer.css">
+<link rel="stylesheet" href="../assets/papers/papers.css">
 <style>
 body{background:#EEF8F8}
 a{color:#007273}a:hover{color:#122323}
@@ -52,13 +53,14 @@ a{color:#007273}a:hover{color:#122323}
   <header style="border-bottom: 1px solid #C5D5D5">
     <nav data-mn="" style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">
       <a href="../" style="color: #122323; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 17px">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>Menu</button>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="none" stroke="#122323" stroke-width="1.8"></path></svg>Mahit Vaddadi</a><button class="mn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg>Menu</button>
       <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
         <a href="../work/" style="color: #122323; text-decoration: none">Day work</a><a href="../research/" style="color: #122323; text-decoration: none">Own AI</a>
         <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Papers</a>
         <span class="nv" data-nv=""><a href="../blog/" style="color: #122323; text-decoration: none">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../blog/"><span>All writing</span></a><a href="../blog/#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="../blog/#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="../blog/#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="../blog/#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
         <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
-        <a href="../about/" style="color: #122323; text-decoration: none">About</a><a href="../contact/" style="color: #122323; text-decoration: none">Contact</a>
+        <a href="../about/" style="color: #122323; text-decoration: none">About</a>
+        <a href="../contact/" style="color: #122323; text-decoration: none">Contact</a>
         
         
       </div>
@@ -70,122 +72,256 @@ a{color:#007273}a:hover{color:#122323}
     <h1 class="m-rise" style="margin: 10px 0 14px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Papers and talks</h1>
     <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.55; max-width: 620px">Numbered like a reference list. My name is in bold; each entry has a link and a BibTeX record you can copy.</p>
 
+    <section class="pf" aria-label="Filter the papers">
+      <div class="pf-side">
+        <div class="pf-years" role="group" aria-label="Year">
+          <button type="button" class="pf-year" aria-pressed="false" data-f="year" data-v="2023"><span class="pf-stack" style="--c:1" aria-hidden="true"><i class="pf-hex" style="--h:#007273" data-p="p-zhao2023"></i></span><b>2023</b><span class="pf-vh pf-n">, 1 paper</span></button><button type="button" class="pf-year" aria-pressed="false" data-f="year" data-v="2024"><span class="pf-stack" style="--c:1" aria-hidden="true"><i class="pf-hex" style="--h:#007273" data-p="p-vaddadi2024"></i></span><b>2024</b><span class="pf-vh pf-n">, 1 paper</span></button><button type="button" class="pf-year" aria-pressed="false" data-f="year" data-v="2025"><span class="pf-stack" style="--c:1" aria-hidden="true"><i class="pf-hex" style="--h:linear-gradient(105deg,#F6B84D 0% 50%,#007273 50% 100%)" data-p="p-thesis2025"></i></span><b>2025</b><span class="pf-vh pf-n">, 1 paper</span></button><button type="button" class="pf-year" aria-pressed="false" data-f="year" data-v="2026"><span class="pf-stack" style="--c:1" aria-hidden="true"><i class="pf-hex" style="--h:#122323" data-p="p-wu2026"></i><i class="pf-hex" style="--h:#A93415" data-p="p-kannan2026"></i><i class="pf-hex" style="--h:#F6B84D" data-p="p-chemlab2026"></i><i class="pf-hex" style="--h:#F6B84D" data-p="p-vaddadi2026"></i></span><b>2026</b><span class="pf-vh pf-n">, 4 papers</span></button>
+        </div>
+        <div class="pf-bar">
+          <button type="button" class="pf-open" aria-expanded="false" aria-controls="pf-rows">Filters<b class="pf-on" hidden="">0</b></button>
+          <p class="pf-count" role="status" tabindex="-1">7 papers</p>
+          <button type="button" class="pf-clear" hidden="">Clear</button>
+        </div>
+      </div>
+      <div class="pf-rows" id="pf-rows">
+        <div class="pf-row" role="group" aria-labelledby="pf-role">
+          <span class="pf-label" id="pf-role">Role</span>
+          <div class="pf-chips"><button type="button" class="pf-chip" aria-pressed="false" data-f="role" data-v="first-author">First author<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="role" data-v="co-author">Co-author<span class="pf-n">3</span></button></div>
+        </div><div class="pf-row" role="group" aria-labelledby="pf-affiliation">
+          <span class="pf-label" id="pf-affiliation">Affiliation</span>
+          <div class="pf-chips"><button type="button" class="pf-chip" aria-pressed="false" data-f="affiliation" data-v="purdue-university">Purdue University<span class="pf-n">4</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="affiliation" data-v="eli-lilly-and-company">Eli Lilly and Company<span class="pf-n">3</span></button></div>
+        </div><div class="pf-row" role="group" aria-labelledby="pf-field">
+          <span class="pf-label" id="pf-field">Field</span>
+          <div class="pf-chips"><button type="button" class="pf-chip" aria-pressed="false" data-f="field" data-v="reactions"><i class="pf-hex" style="--h:#007273" aria-hidden="true"></i>Reactions<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="field" data-v="molecular-properties"><i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i>Molecular properties<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="field" data-v="model-platforms"><i class="pf-hex" style="--h:#122323" aria-hidden="true"></i>Model platforms<span class="pf-n">1</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="field" data-v="antibodies"><i class="pf-hex" style="--h:#A93415" aria-hidden="true"></i>Antibodies<span class="pf-n">1</span></button></div>
+        </div><div class="pf-row" role="group" aria-labelledby="pf-keyword">
+          <span class="pf-label" id="pf-keyword">Keyword</span>
+          <div class="pf-chips"><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="multi-task-learning">Multi-task learning<span class="pf-n">4</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="graph-attention">Graph attention<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="transition-states">Transition states<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="drug-discovery">Drug discovery<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="uncertainty">Uncertainty<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="activation-energy">Activation energy<span class="pf-n">2</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="keyword" data-v="conformer-sampling">Conformer sampling<span class="pf-n">2</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="transferability">Transferability<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="open-dataset">Open dataset<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="mlops">MLOps<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="llm-agents">LLM agents<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="model-registry">Model registry<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="developability">Developability<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="thermal-stability">Thermal stability<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="zero-shot">Zero-shot<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="admet">ADMET<span class="pf-n">1</span></button><button type="button" class="pf-chip is-more" aria-pressed="false" data-f="keyword" data-v="skip-connections">Skip connections<span class="pf-n">1</span></button><button type="button" class="pf-more" aria-expanded="false" data-more="10">+10 more</button></div>
+        </div><div class="pf-row" role="group" aria-labelledby="pf-type">
+          <span class="pf-label" id="pf-type">Type</span>
+          <div class="pf-chips"><button type="button" class="pf-chip" aria-pressed="false" data-f="type" data-v="journal-article">Journal article<span class="pf-n">3</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="type" data-v="preprint">Preprint<span class="pf-n">2</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="type" data-v="thesis">Thesis<span class="pf-n">1</span></button><button type="button" class="pf-chip" aria-pressed="false" data-f="type" data-v="whitepaper">Whitepaper<span class="pf-n">1</span></button></div>
+        </div>
+      </div>
+    </section>
+
     <h2 style="margin: 0 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLISHED</h2>
-    <ol style="margin: 0; padding: 0; list-style: none">
+    <ol class="pl" style="margin: 0; padding: 0; list-style: none">
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[1]</span>
+        <li id="p-vaddadi2024" data-tags="year:2024 role:first-author affiliation:purdue-university field:reactions keyword:graph-attention keyword:activation-energy keyword:transition-states keyword:transferability type:journal-article" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[1]<i class="pf-hex" style="--h:#007273" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Graph to Activation Energy Models Easily Reach Irreducible Errors but Show Limited Transferability</h3>
             <p style="margin: 0 0 4px; font-size: 16px"><b>S. M. Vaddadi</b>, Q. Zhao, B. M. Savoie</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">J. Phys. Chem. A 128 (13), 2024</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">Several graph attention models reach the noise floor of the RGD1 data on held-out reactions (about 4 kcal/mol), but transfer poorly to new mechanisms, molecularity or molecule sizes.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="reactions"><i class="pf-hex" style="--h:#007273" aria-hidden="true"></i>Reactions</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="graph-attention">Graph attention</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="activation-energy">Activation energy</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="transition-states">Transition states</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="transferability">Transferability</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               <span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span>
+              <span style="color: #4D5F5F">Purdue University</span>
               <a href="https://doi.org/10.1021/acs.jpca.3c07240" style="padding: 8px 2px">doi:10.1021/acs.jpca.3c07240</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-vaddadi2024" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-vaddadi2024" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@article{vaddadi2024graph,
+  title   = {Graph to Activation Energy Models Easily Reach Irreducible Errors but Show Limited Transferability},
+  author  = {Vaddadi, Sai Mahit and Zhao, Qiyuan and Savoie, Brett M.},
+  journal = {The Journal of Physical Chemistry A},
+  volume  = {128}, number = {13}, year = {2024},
+  doi     = {10.1021/acs.jpca.3c07240}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[2]</span>
+        <li id="p-zhao2023" data-tags="year:2023 role:co-author affiliation:purdue-university field:reactions keyword:activation-energy keyword:transition-states keyword:conformer-sampling keyword:open-dataset type:journal-article" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[2]<i class="pf-hex" style="--h:#007273" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Comprehensive Exploration of Graphically Defined Reaction Spaces</h3>
             <p style="margin: 0 0 4px; font-size: 16px">Q. Zhao, <b>S. M. Vaddadi</b>, M. Woulfe, L. A. Ogunfowora, S. S. Garimella, O. Isayev, B. M. Savoie</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">Scientific Data 10, 145, 2023</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">RGD1: a large dataset of reactions and transition states enumerated from molecular graphs, built for training reaction models.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="reactions"><i class="pf-hex" style="--h:#007273" aria-hidden="true"></i>Reactions</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="activation-energy">Activation energy</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="transition-states">Transition states</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="conformer-sampling">Conformer sampling</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="open-dataset">Open dataset</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               
+              <span style="color: #4D5F5F">Purdue University</span>
               <a href="https://doi.org/10.1038/s41597-023-02043-z" style="padding: 8px 2px">doi:10.1038/s41597-023-02043-z</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-zhao2023" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-zhao2023" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@article{zhao2023comprehensive,
+  title   = {Comprehensive Exploration of Graphically Defined Reaction Spaces},
+  author  = {Zhao, Qiyuan and Vaddadi, Sai Mahit and Woulfe, M. and Ogunfowora, L. A. and Garimella, S. S. and Isayev, O. and Savoie, Brett M.},
+  journal = {Scientific Data},
+  volume  = {10}, pages = {145}, year = {2023},
+  doi     = {10.1038/s41597-023-02043-z}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[3]</span>
+        <li id="p-wu2026" data-tags="year:2026 role:co-author affiliation:eli-lilly-and-company field:model-platforms keyword:drug-discovery keyword:mlops keyword:llm-agents keyword:model-registry type:journal-article" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[3]<i class="pf-hex" style="--h:#122323" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Model Gateway: Management Platform for Model-Driven Drug Discovery</h3>
             <p style="margin: 0 0 4px; font-size: 16px">Y.-S. Wu, <b>S. M. Vaddadi</b>, Z. A. Rollins, N. A. Morin</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">Drug Discovery Today 31 (5), 104767, 2026</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">The platform that serves machine-learning and computational models across drug discovery: versioning, access control, asynchronous execution and autoscaling, with no failures up to 10,000 simultaneous clients in load tests.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="model-platforms"><i class="pf-hex" style="--h:#122323" aria-hidden="true"></i>Model platforms</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="drug-discovery">Drug discovery</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="mlops">MLOps</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="llm-agents">LLM agents</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="model-registry">Model registry</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               
+              <span style="color: #4D5F5F">Eli Lilly and Company</span>
               <a href="https://www.sciencedirect.com/science/article/pii/S1359644626001728" style="padding: 8px 2px">doi:10.1016/j.drudis.2026.104767</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-wu2026" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-wu2026" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@article{wu2026modelgateway,
+  title   = {Model Gateway: Management Platform for Model-Driven Drug Discovery},
+  author  = {Wu, Yan-Shiun and Vaddadi, Sai Mahit and Rollins, Zachary A. and Morin, Nathan A.},
+  journal = {Drug Discovery Today},
+  volume  = {31}, number = {5}, pages = {104767}, year = {2026},
+  doi     = {10.1016/j.drudis.2026.104767}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[4]</span>
+        <li id="p-thesis2025" data-tags="year:2025 role:first-author affiliation:purdue-university field:molecular-properties field:reactions keyword:graph-attention keyword:multi-task-learning keyword:transition-states keyword:conformer-sampling keyword:uncertainty type:thesis" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[4]<i class="pf-hex" style="--h:linear-gradient(105deg,#F6B84D 0% 50%,#007273 50% 100%)" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Can Computers Be Good Chemists? Graph Attention Networks for General Chemical Property Prediction</h3>
             <p style="margin: 0 0 4px; font-size: 16px"><b>S. M. Vaddadi</b></p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">PhD dissertation, Davidson School of Chemical Engineering, Purdue University, 2025</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">The thesis behind EGAT: edge-featured graph attention for reactions, molecular properties and mass spectra, and where those models stop transferring.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="molecular-properties"><i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i>Molecular properties</button><button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="reactions"><i class="pf-hex" style="--h:#007273" aria-hidden="true"></i>Reactions</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="graph-attention">Graph attention</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="multi-task-learning">Multi-task learning</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="transition-states">Transition states</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="conformer-sampling">Conformer sampling</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="uncertainty">Uncertainty</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               <span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span>
+              <span style="color: #4D5F5F">Purdue University</span>
               <a href="../projects/egat/" style="padding: 8px 2px">Read about the work →</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-thesis2025" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-thesis2025" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@phdthesis{vaddadi2025thesis,
+  title  = {Can Computers Be Good Chemists? Graph Attention Networks for General Chemical Property Prediction},
+  author = {Vaddadi, Sai Mahit},
+  school = {Purdue University},
+  year   = {2025}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[5]</span>
+        <li id="p-kannan2026" data-tags="year:2026 role:co-author affiliation:eli-lilly-and-company field:antibodies keyword:drug-discovery keyword:multi-task-learning keyword:developability keyword:thermal-stability keyword:zero-shot type:preprint" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[5]<i class="pf-hex" style="--h:#A93415" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">AbLab: A Multi-Instance, Multi-Task Model for Antibody Developability Predictions</h3>
             <p style="margin: 0 0 4px; font-size: 16px">D. Kannan, M. Dundar, K. McCrocklin, L. Attia, L. Rahimifard, Z. A. Rollins, A. Kanakia, <b>S. M. Vaddadi</b>, Q. Chai, S. Truhlar, A. C. Adams, E. Drysdale, P. Stojanov, S. Holo, F. Ayivor, N. Nanda, A. Apple, K. Chodavarapu</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">bioRxiv preprint, December 2026</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">A multi-task model predicting antibody developability from sequence alone: a shared encoder with one head per assay, trained on about 97,000 measurements across 35 endpoints. Modelling the constant regions improves thermal-stability prediction, multi-task training helps the endpoints with little data, and the model transfers zero-shot to public Ginkgo Datapoints sets.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="antibodies"><i class="pf-hex" style="--h:#A93415" aria-hidden="true"></i>Antibodies</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="drug-discovery">Drug discovery</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="multi-task-learning">Multi-task learning</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="developability">Developability</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="thermal-stability">Thermal stability</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="zero-shot">Zero-shot</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               
+              <span style="color: #4D5F5F">Eli Lilly and Company</span>
               <a href="https://doi.org/10.64898/2026.12.16.773401" style="padding: 8px 2px">doi:10.64898/2026.12.16.773401</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-kannan2026" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-kannan2026" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@article{kannan2026ablab,
+  title   = {AbLab: A Multi-Instance, Multi-Task Model for Antibody Developability Predictions},
+  author  = {Kannan, Deepti and Dundar, Murat and McCrocklin, Kyle and Attia, Lucas and Rahimifard, Leila and Rollins, Zach Alexander and Kanakia, Anshul and Vaddadi, Sai Mahit and Chai, Qing and Truhlar, Stephanie and Adams, Andrew Charles and Drysdale, Erik and Stojanov, Petar and Holo, Sam and Ayivor, Fredrik and Nanda, Nisha and Apple, Aliza and Chodavarapu, Krishna},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.12.16.773401}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[6]</span>
+        <li id="p-chemlab2026" data-tags="year:2026 affiliation:eli-lilly-and-company field:molecular-properties keyword:drug-discovery keyword:multi-task-learning keyword:admet keyword:uncertainty type:whitepaper" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[6]<i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">Lilly TuneLab ChemLab whitepaper</h3>
             <p style="margin: 0 0 4px; font-size: 16px">Eli Lilly and Company</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">Lilly TuneLab technical whitepaper, 2026</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">ChemLab is the TuneLab model that predicts small-molecule ADME/Tox properties from a SMILES string, across the endpoints Lilly uses in its own discovery work.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="molecular-properties"><i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i>Molecular properties</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="drug-discovery">Drug discovery</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="multi-task-learning">Multi-task learning</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="admet">ADMET</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="uncertainty">Uncertainty</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               
+              <span style="color: #4D5F5F">Eli Lilly and Company</span>
               <a href="https://e.lilly/chemlab" style="padding: 8px 2px">e.lilly/chemlab</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-chemlab2026" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-chemlab2026" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@techreport{lilly2026chemlab,
+  title       = {Lilly TuneLab ChemLab whitepaper},
+  author      = {{Eli Lilly and Company}},
+  institution = {Eli Lilly and Company},
+  year        = {2026},
+  url         = {https://e.lilly/chemlab}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[7]</span>
+        <li id="p-vaddadi2026" data-tags="year:2026 role:first-author affiliation:purdue-university field:molecular-properties keyword:graph-attention keyword:multi-task-learning keyword:uncertainty keyword:skip-connections type:preprint" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[7]<i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">ChemEGAT: A Graph Attention Network for Molecular Property Prediction</h3>
             <p style="margin: 0 0 4px; font-size: 16px"><b>S. M. Vaddadi</b>, B. V. Piguave, A. Misra, B. M. Savoie</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">ChemRxiv preprint, December 2026</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">EGAT on molecular properties, one task at a time, many at once, and as one global model. With residual connections it is competitive with Chemprop on single tasks, and errors gather where the data is sparse. Not peer reviewed yet.</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <button type="button" class="pl-tag is-field" aria-pressed="false" data-f="field" data-v="molecular-properties"><i class="pf-hex" style="--h:#F6B84D" aria-hidden="true"></i>Molecular properties</button>
+              <button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="graph-attention">Graph attention</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="multi-task-learning">Multi-task learning</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="uncertainty">Uncertainty</button><button type="button" class="pl-tag" aria-pressed="false" data-f="keyword" data-v="skip-connections">Skip connections</button>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               <span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span>
+              <span style="color: #4D5F5F">Purdue University</span>
               <a href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15013329" style="padding: 8px 2px">doi:10.26434/chemrxiv.15013329</a>
-              <button type="button" aria-expanded="false" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="bib-vaddadi2026" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            
+              <div id="bib-vaddadi2026" hidden="" style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+                <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">@article{vaddadi2026chemegat,
+  title   = {ChemEGAT: A Graph Attention Network for Molecular Property Prediction},
+  author  = {Vaddadi, Sai Mahit and Piguave, Bryan V. and Misra, Aakarsh and Savoie, Brett M.},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15013329},
+  note    = {Preprint}
+}</pre>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
+              </div>
           </div>
         </li>
       
     </ol>
+    <div class="pf-none" hidden="">
+      <svg viewBox="0 0 120 70" width="120" height="70" aria-hidden="true" fill="none" stroke="#4D5F5F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"><path d="M32 12 52 23.500v23L32 58 12 46.500v-23zM88 12l20 11.500v23L88 58 68 46.500v-23zM52 35h16"></path></svg>
+      <p>No paper has all of those yet.</p>
+      <button type="button" class="pf-clear">Clear</button>
+    </div>
 
     <h2 style="margin: 48px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">IN PREPARATION</h2>
     <p style="margin: 0; padding: 18px 0; border-top: 1px solid #C5D5D5; font-size: 16.5px; line-height: 1.5">Two manuscripts from industry work on multi-modality property prediction and antibody benchmarks. Details once they’re public.</p>
@@ -226,7 +362,8 @@ a{color:#007273}a:hover{color:#122323}
         <a href="./" style="color: #122323; text-decoration: underline; text-decoration-color: #F6B84D; text-decoration-thickness: 3px; text-underline-offset: 6px" aria-current="page">Papers</a>
         <span class="nv" data-nv><a href="../blog/" style="color: #122323; text-decoration: none">Writing</a><button class="nv-tog" type="button" aria-expanded="false" aria-controls="nv-pop" aria-label="Writing sections"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nv-pop" id="nv-pop"><a class="nv-all" href="../blog/"><span>All writing</span></a><a href="../blog/#t-data"><i style="background:#007273"></i><span>Data</span></a><a href="../blog/#t-maps"><i style="background:#B33A1A"></i><span>Atom maps</span></a><a href="../blog/#t-kinetics"><i style="background:#915B00"></i><span>Kinetics &amp; search</span></a><a href="../blog/#t-space"><i style="background:#122323"></i><span>Reaction space</span></a></div></span>
         <a href="../resume/" style="color: #122323; text-decoration: none">CV</a>
-        <a href="../about/" style="color: #122323; text-decoration: none">About</a><a href="../contact/" style="color: #122323; text-decoration: none">Contact</a>
+        <a href="../about/" style="color: #122323; text-decoration: none">About</a>
+        <a href="../contact/" style="color: #122323; text-decoration: none">Contact</a>
         
         
       </div>
@@ -238,31 +375,58 @@ a{color:#007273}a:hover{color:#122323}
     <h1 class="m-rise" style="margin: 10px 0 14px; font: 760 clamp(40px, 5vw, 62px)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em">Papers and talks</h1>
     <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.55; max-width: 620px">Numbered like a reference list. My name is in bold; each entry has a link and a BibTeX record you can copy.</p>
 
+    <section class="{{ panel }}" aria-label="Filter the papers">
+      <div class="pf-side">
+        <div class="pf-years" role="group" aria-label="Year">
+          <sc-for list="{{ years }}" as="y"><button type="button" class="pf-year" aria-pressed="false" data-f="{{ y.f }}" data-v="{{ y.v }}"><span class="pf-stack" style="{{ y.cols }}" aria-hidden="true"><sc-for list="{{ y.dots }}" as="d"><i class="pf-hex" style="{{ d.paint }}" data-p="{{ d.id }}"></i></sc-for></span><b>{{ y.label }}</b><span class="pf-vh pf-n">, {{ y.papers }}</span></button></sc-for>
+        </div>
+        <div class="pf-bar">
+          <button type="button" class="pf-open" aria-expanded="false" aria-controls="pf-rows">Filters<b class="pf-on" hidden></b></button>
+          <p class="pf-count" role="status" tabindex="-1">{{ total }}</p>
+          <button type="button" class="pf-clear" hidden>Clear</button>
+        </div>
+      </div>
+      <div class="pf-rows" id="pf-rows">
+        <sc-for list="{{ rows }}" as="r"><div class="pf-row" role="group" aria-labelledby="{{ r.id }}">
+          <span class="pf-label" id="{{ r.id }}">{{ r.label }}</span>
+          <div class="pf-chips"><sc-for list="{{ r.chips }}" as="c"><button type="button" class="{{ c.cls }}" aria-pressed="false" data-f="{{ c.f }}" data-v="{{ c.v }}"><sc-if value="{{ c.dot }}"><i class="pf-hex" style="{{ c.paint }}" aria-hidden="true"></i></sc-if>{{ c.label }}<span class="pf-n">{{ c.n }}</span></button></sc-for><sc-if value="{{ r.more }}"><button type="button" class="pf-more" aria-expanded="false" data-more="{{ r.more }}">+{{ r.more }} more</button></sc-if></div>
+        </div></sc-for>
+      </div>
+    </section>
+
     <h2 style="margin: 0 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">PUBLISHED</h2>
-    <ol style="margin: 0; padding: 0; list-style: none">
+    <ol class="pl" style="margin: 0; padding: 0; list-style: none">
       <sc-for list="{{ papers }}" as="p" hint-placeholder-count="3">
-        <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
-          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[{{ p.n }}]</span>
+        <li id="{{ p.id }}" data-tags="{{ p.tags }}" style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid #C5D5D5">
+          <span style="font: 500 15px 'IBM Plex Mono', monospace; color: #4D5F5F">[{{ p.n }}]<i class="pf-hex" style="{{ p.paint }}" aria-hidden="true"></i></span>
           <div style="min-width: 0">
             <h3 style="margin: 0 0 6px; font: 700 20px/1.3 'Bricolage Grotesque', sans-serif">{{ p.title }}</h3>
             <p style="margin: 0 0 4px; font-size: 16px">{{ p.before }}<sc-if value="{{ p.me }}" hint-placeholder-val="{{ true }}"><b>S. M. Vaddadi</b></sc-if>{{ p.after }}</p>
             <p style="margin: 0 0 8px; font-size: 16px; font-style: italic; color: #4D5F5F">{{ p.venue }}</p>
             <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">{{ p.summary }}</p>
+            <div class="pl-tags" role="group" aria-label="Tags, press one to filter by it">
+              <sc-for list="{{ p.fieldTags }}" as="t"><button type="button" class="pl-tag is-field" aria-pressed="false" data-f="{{ t.f }}" data-v="{{ t.v }}"><i class="pf-hex" style="{{ t.paint }}" aria-hidden="true"></i>{{ t.label }}</button></sc-for>
+              <sc-for list="{{ p.wordTags }}" as="t"><button type="button" class="pl-tag" aria-pressed="false" data-f="{{ t.f }}" data-v="{{ t.v }}">{{ t.label }}</button></sc-for>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px 'IBM Plex Mono', monospace">
               <sc-if value="{{ p.first }}" hint-placeholder-val="{{ false }}"><span style="background: #F6B84D; color: #0A1919; padding: 3px 8px">FIRST AUTHOR</span></sc-if>
+              <span style="color: #4D5F5F">{{ p.where }}</span>
               <a href="{{ p.url }}" style="padding: 8px 2px">{{ p.doiLabel }}</a>
-              <button type="button" onClick="{{ p.toggle }}" aria-expanded="{{ p.open }}" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
+              <button type="button" class="pl-bib" aria-expanded="false" aria-controls="{{ p.bibId }}" style="font: 500 13px 'IBM Plex Mono', monospace; background: transparent; color: #122323; border: 1px solid #C5D5D5; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">BibTeX</button>
             </div>
-            <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
+              <div id="{{ p.bibId }}" hidden style="margin-top: 12px; background: #DFEDED; border-radius: 6px; padding: 14px; position: relative">
                 <pre style="margin: 0; font: 400 13px/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">{{ p.bib }}</pre>
-                <button type="button" onClick="{{ p.copy }}" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">{{ p.copyLabel }}</button>
+                <button type="button" class="pl-copy" style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; background: #122323; color: #EEF8F8; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer">Copy BibTeX</button>
               </div>
-            </sc-if>
           </div>
         </li>
       </sc-for>
     </ol>
+    <div class="pf-none" hidden>
+      <svg viewBox="0 0 120 70" width="120" height="70" aria-hidden="true" fill="none" stroke="#4D5F5F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"><path d="M32 12 52 23.500v23L32 58 12 46.500v-23zM88 12l20 11.500v23L88 58 68 46.500v-23zM52 35h16"/></svg>
+      <p>No paper has all of those yet.</p>
+      <button type="button" class="pf-clear">Clear</button>
+    </div>
 
     <h2 style="margin: 48px 0 6px; font: 700 15px 'IBM Plex Mono', monospace; color: #007273">IN PREPARATION</h2>
     <p style="margin: 0; padding: 18px 0; border-top: 1px solid #C5D5D5; font-size: 16.5px; line-height: 1.5">Two manuscripts from industry work on multi-modality property prediction and antibody benchmarks. Details once they’re public.</p>
@@ -301,5 +465,6 @@ a{color:#007273}a:hover{color:#122323}
 <script src="../assets/dc.js"></script>
 <script src="../assets/dc/Papers--papers.js"></script>
 <script src="../assets/nav.js"></script>
+<script src="../assets/papers/papers.js"></script>
 </body>
 </html>
