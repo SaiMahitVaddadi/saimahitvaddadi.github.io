@@ -67,6 +67,7 @@
 @keyframes moPop{from{transform:scale(0)}to{transform:none}}
 
 .mo-end h2{margin-bottom:20px}
+.fo .mo-uses{padding-top:clamp(56px,7vw,100px)}
 .fo .mo-go2{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
 
 /* these bands meet edge to edge, so the shared slanted entrance would cover the pictures above them */
@@ -97,7 +98,7 @@
   .mo-art img{object-position:80% 100%}
   .fo .mo-tile p{left:10px;bottom:10px;padding:8px 11px 9px}
 }
-@media(max-width:560px){.fo .mo-mail{font-size:min(8vw,34px)}.mo-screens text{display:none}.mo-screens .ok{scale:1.6}}
+@media(max-width:560px){.fo .mo-mail{font-size:min(8vw,34px)}.mo-screens text{display:none}.mo-screens .ok>*{scale:1.6}}
 [data-still] .mo-tile img,[data-still] .mo-pick *,[data-still] .mo-pick{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.mo-tile img,.mo-ab,.mo-ab *,.mo-screens *{animation:none!important}.mo-tile img,.mo-tile canvas,.mo-mail a,.mo-art canvas{transition:none!important}}
 @media print{.mo-art{display:none}}
