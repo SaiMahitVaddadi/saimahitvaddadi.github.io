@@ -9,14 +9,20 @@
 .life-card h3{margin:0;font:760 clamp(32px,3.9vw,50px)/1.03 var(--disp);letter-spacing:-.024em;text-wrap:balance}
 .life-photo{display:block;width:100%;height:auto}
 
-.life-stops{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
-.life-stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;text-align:left;cursor:pointer;background:#fff;color:#122323;border:3px solid #122323;border-radius:16px;padding:14px 18px 15px 16px;transition:transform .35s cubic-bezier(.3,1.7,.45,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}
+/* a place: the button turns the globe, the links under it lead to where it was written about */
+.life-stops{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.life-stops>li{background:#fff;color:#122323;border:3px solid #122323;border-radius:16px;transition:transform .35s cubic-bezier(.3,1.7,.45,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}
+.life-stops>li:has([aria-pressed=true]){transform:translate(-3px,-3px);box-shadow:6px 6px 0 #122323}
+.life-stop{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;margin:0;text-align:left;cursor:pointer;background:none;color:inherit;border:0;border-radius:13px;padding:14px 18px 6px 16px}
 .life-stop svg{width:32px;height:42px;display:block}
 .life-stop b{display:block;font:720 21px/1.2 var(--disp);letter-spacing:-.012em}
 .life-stop em{font:500 13.5px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:#4D5F5F;display:block;margin-bottom:3px}
 .life-stop span{display:block;font:400 17.5px/1.38 'STIX Two Text',Georgia,serif;margin-top:2px}
-.life-stop[aria-pressed=true]{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #122323}
-.life-stop:focus-visible{outline:3px solid #AF7100;outline-offset:4px}
+.life-stop:focus-visible,.life-links a:focus-visible{outline:3px solid #AF7100;outline-offset:3px}
+.life-links{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:4px 16px 15px 64px}
+.life-links a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:1.5px solid #007273;border-radius:999px;font:600 14.5px/1 var(--disp);color:#007273;text-decoration:none;transition:background .2s,color .2s}
+.life-links a::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(22% 0,100% 0,100% 78%,82% 78%,82% 31%,13% 100%,0 87%,69% 18%,22% 18%)}
+.life-links a:hover{background:#007273;color:#fff}
 
 .life-globe{position:relative;margin:0;width:100%;max-width:540px;justify-self:center}
 .life-globe>img{display:block;width:100%;height:auto}
@@ -30,5 +36,7 @@
   .life-card.is-wide{grid-template-columns:minmax(0,1fr);padding:28px 18px 22px}
   .life-globe{order:1;max-width:460px}
   .life-stops{margin-top:22px}
+  .life-links a{min-height:44px;padding:0 16px;font-size:15.5px}
 }
-@media(prefers-reduced-motion:reduce){.life-stop{transition:none}}
+@media(max-width:480px){.life-links{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){.life-stops>li,.life-links a{transition:none}}
