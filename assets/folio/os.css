@@ -11,6 +11,11 @@
 
 .os .os-main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:56px 32px 88px}
 
+/* The folio stylesheet zeroes padding on every p, which would leave the closing band's words
+   flush against the window and the band only as tall as its line. Put its own measures back. */
+.os .fld-cap{max-width:1180px;margin:0 auto;padding:clamp(54px,8vw,104px) 32px}
+.os .fld-cap b{display:block;margin-top:12px;max-width:40ch}
+
 /* ---------------------------------------------------------------- the top */
 .os .os-hero{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
 .os .os-glyph{flex:none;line-height:0}
